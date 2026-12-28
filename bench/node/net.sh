@@ -16,6 +16,8 @@ case ${1:?} in
     tc qdisc add dev "$wan" root netem delay "${half}ms" limit 100000
     ;;
   rtt)
+    # One unmeasured ping first: with an empty neighbour cache, the first packet also waits a round trip for ARP.
+    ping -n -q -c 1 "$2" >/dev/null
     out=$(LC_ALL=C ping -n -q -c 5 -i 0.2 "$2")
     awk -F/ '/^rtt/ { print $5 }' <<<"$out"
     ;;
