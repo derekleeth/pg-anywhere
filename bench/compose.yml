@@ -1,0 +1,70 @@
+# Three stock Postgres nodes, one per simulated site, plus a client at two of the sites.
+#
+#   site_a 10.77.1.0/24   pg-a (leader), client-a     beside the leader: no added delay
+#   site_b 10.77.2.0/24   pg-b (standby), client-b    beside a standby
+#   site_c 10.77.3.0/24   pg-c (standby)
+#   wan    10.77.100.0/24 links the sites; every container delays what it sends here by half the round trip
+#
+# Nothing is published on the host, and the networks have no route out.
+name: pg-anywhere-bench
+
+x-node: &node
+  build:
+    context: node
+    args:
+      BASE_IMAGE: ${BASE_IMAGE:-postgres:19}
+  image: pg-anywhere-bench/node
+  cap_add: [NET_ADMIN] # tc netem
+  environment: &env
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run bench.sh up, or copy .env.example to .env}
+    PGPASSWORD: ${POSTGRES_PASSWORD}
+    REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?run bench.sh up, or copy .env.example to .env}
+    LEADER_WAN: 10.77.100.11
+  stop_grace_period: 5s
+
+services:
+  pg-a:
+    <<: *node
+    environment: { <<: *env, ROLE: leader }
+    networks: { site_a: { ipv4_address: 10.77.1.10 }, wan: { ipv4_address: 10.77.100.11 } }
+    volumes: ["pg-a:/var/lib/postgresql"]
+    healthcheck: &health
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+  pg-b:
+    <<: *node
+    environment: { <<: *env, ROLE: standby, SITE: site_b }
+    depends_on: { pg-a: { condition: service_healthy } }
+    networks: { site_b: { ipv4_address: 10.77.2.10 }, wan: { ipv4_address: 10.77.100.12 } }
+    volumes: ["pg-b:/var/lib/postgresql"]
+    healthcheck: *health
+  pg-c:
+    <<: *node
+    environment: { <<: *env, ROLE: standby, SITE: site_c }
+    depends_on: { pg-a: { condition: service_healthy } }
+    networks: { site_c: { ipv4_address: 10.77.3.10 }, wan: { ipv4_address: 10.77.100.13 } }
+    volumes: ["pg-c:/var/lib/postgresql"]
+    healthcheck: *health
+  client-a:
+    <<: *node
+    environment: { <<: *env, ROLE: client }
+    volumes: ["./workloads:/workloads:ro"]
+    networks: { site_a: { ipv4_address: 10.77.1.20 }, wan: { ipv4_address: 10.77.100.21 } }
+  client-b:
+    <<: *node
+    environment: { <<: *env, ROLE: client }
+    volumes: ["./workloads:/workloads:ro"]
+    networks: { site_b: { ipv4_address: 10.77.2.20 }, wan: { ipv4_address: 10.77.100.22 } }
+
+networks:
+  site_a: { internal: true, ipam: { config: [{ subnet: 10.77.1.0/24 }] } }
+  site_b: { internal: true, ipam: { config: [{ subnet: 10.77.2.0/24 }] } }
+  site_c: { internal: true, ipam: { config: [{ subnet: 10.77.3.0/24 }] } }
+  wan: { internal: true, ipam: { config: [{ subnet: 10.77.100.0/24 }] } }
+
+volumes:
+  pg-a:
+  pg-b:
+  pg-c:

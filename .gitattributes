@@ -1,0 +1,3 @@
+# LF everywhere: the scripts run in bash, inside Linux containers, from Windows checkouts.
+* text=auto eol=lf
+*.gz binary
