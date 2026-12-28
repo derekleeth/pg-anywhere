@@ -13,16 +13,17 @@ No custom code. Done when the full baseline is committed and latency targets are
 
 ## [Phase 1: Prototype with existing tools](https://github.com/derekleeth/pg-anywhere/milestone/2)
 
-Try the two combinations from docs/prior-art.md under the same benchmark and failures.
+Try the two combinations from docs/prior-art.md under the same benchmark and failures. Done when both have results, including pass or fail on the [simplicity test](docs/simplicity-test.md).
 
 - [#5](https://github.com/derekleeth/pg-anywhere/issues/5) Automate the SQLAlchemy and Alembic compatibility check
 - [#6](https://github.com/derekleeth/pg-anywhere/issues/6) Prototype A: Patroni in strict quorum mode with PgDog
 - [#7](https://github.com/derekleeth/pg-anywhere/issues/7) Prototype B: pg_replica with multi-host connection strings
 - [#8](https://github.com/derekleeth/pg-anywhere/issues/8) Compare ways to read your own writes
+- [#18](https://github.com/derekleeth/pg-anywhere/issues/18) Simplicity test: pass or fail for each prototype
 
 ## [Phase 2: Go/no-go on building our own](https://github.com/derekleeth/pg-anywhere/milestone/3)
 
-Decide from results: use existing tools, extend one, or build.
+Decide from results: use existing tools, extend one, or build. Nothing is chosen for real use until it passes the simplicity test.
 
 - [#9](https://github.com/derekleeth/pg-anywhere/issues/9) Decide: use, extend or build
 - [#10](https://github.com/derekleeth/pg-anywhere/issues/10) Choose the license

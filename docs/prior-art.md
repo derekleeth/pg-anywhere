@@ -35,7 +35,7 @@ Checked on 2026-12-28 from each project's own documentation. Nothing here has be
 - `synchronous_mode_strict` is required here. Without it, Patroni turns synchronous replication off when no standby is left, to keep writes going.
 - Documents the canceled-commit gap openly.
 - [Multi-site guidance](https://patroni.github.io/latest/ha_multi_dc.html): the store needs three sites, and etcd's timeouts must be raised above 100 ms round trips.
-- Costs simplicity: Patroni, etcd and a proxy at each site, against the goal of one binary.
+- Costs simplicity: Patroni, etcd and a proxy at each site, against the goal of one binary. As separate parts they would fail the [simplicity test](simplicity-test.md), so this route needs a bundle.
 
 ## Others
 
@@ -51,6 +51,8 @@ Checked on 2026-12-28 from each project's own documentation. Nothing here has be
 
 1. Patroni in strict quorum mode, etcd at three sites, and PgDog at each site. Expected to be safe, but more to run.
 2. pg_replica with multi-host connection strings and no proxy. Expected to be simplest, but less proven.
+
+Both also take the [simplicity test](simplicity-test.md), which is pass or fail: steps to install, services to run, steps to replace a dead site, and whether one command can say what is broken.
 
 ## Licenses
 
