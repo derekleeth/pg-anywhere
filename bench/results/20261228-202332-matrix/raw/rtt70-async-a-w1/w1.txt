@@ -1,0 +1,13 @@
+pgbench (19.0 (Debian 19.0-2.pgdg13+1))
+transaction type: /workloads/w1.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 8
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 77897
+number of failed transactions: 0 (0.000%)
+latency average = 3.080 ms
+initial connection time = 14.607 ms
+tps = 2597.530177 (without initial connection time)

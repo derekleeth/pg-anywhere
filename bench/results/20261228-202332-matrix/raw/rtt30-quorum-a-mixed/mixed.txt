@@ -1,0 +1,27 @@
+pgbench (19.0 (Debian 19.0-2.pgdg13+1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: prepared
+number of clients: 8
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 35718
+number of failed transactions: 0 (0.000%)
+latency average = 6.723 ms
+initial connection time = 16.459 ms
+tps = 1189.990923 (without initial connection time)
+SQL script 1: /workloads/read.sql
+ - weight: 80 (targets 80.0% of total)
+ - 28593 transactions (80.1% of total)
+ - number of transactions actually processed: 28593 (tps = 952.612421)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 0.132 ms
+ - latency stddev = 0.047 ms
+SQL script 2: /workloads/tx1.sql
+ - weight: 20 (targets 20.0% of total)
+ - 7121 transactions (19.9% of total)
+ - number of transactions actually processed: 7121 (tps = 237.245237)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 33.071 ms
+ - latency stddev = 7.733 ms
