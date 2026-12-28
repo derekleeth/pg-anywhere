@@ -38,6 +38,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [Prior art](docs/prior-art.md) | PgDog, pg_replica, Patroni and others compared |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |
 | [Baseline results](docs/baseline-results.md) | What quorum commit and distance cost, measured on one laptop |
+| [Four-site results](docs/four-site-results.md) | The same with uneven distances between four sites |
 | [Roadmap](ROADMAP.md) | Phases, milestones and issues |
 
 ## Run the benchmark
