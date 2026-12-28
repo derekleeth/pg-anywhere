@@ -1,0 +1,13 @@
+pgbench (19.0 (Debian 19.0-2.pgdg13+1))
+transaction type: /workloads/tx1.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 8
+number of threads: 4
+maximum number of tries: 1
+duration: 10 s
+number of transactions actually processed: 42743
+number of failed transactions: 0 (0.000%)
+latency average = 1.869 ms
+initial connection time = 16.030 ms
+tps = 4280.248690 (without initial connection time)

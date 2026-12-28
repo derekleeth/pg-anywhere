@@ -1,0 +1,17 @@
+date_utc: 2026-12-28T16:46:49Z
+command: bench.sh smoke
+git: 0610b9a
+host: MINGW64_NT-10.0-26300
+docker: 29.10.1 on Docker Desktop
+kernel: 6.18.33.1-microsoft-standard-WSL2
+cpus_for_docker: 16
+memory_for_docker_bytes: 25199005696
+cpu: AMD Ryzen 7 7735HS with Radeon Graphics
+postgres: PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+settings:
+  fsync: on
+  full_page_writes: on
+  max_connections: 100
+  shared_buffers: 256MB
+  synchronous_commit: on
+  wal_sync_method: fdatasync
