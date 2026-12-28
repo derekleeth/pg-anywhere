@@ -18,6 +18,14 @@ One set of your own:
 bench/bench.sh run --rtt 70 --mode quorum --client b --workload tx20 --clients 4 --seconds 30
 ```
 
+Four sites with a different round trip between each pair, in the order AB,AC,AD,BC,BD,CD. The leader is at A, and a third standby at site D and clients at C and D are added:
+
+```bash
+bench/bench.sh run --sites 14,30.5,71.2,31.9,57.6,64 --workload tx1,tx20
+```
+
+Run `bench/bench.sh down` before going back to `--rtt`.
+
 `bench/bench.sh cancel` shows that a commit canceled while waiting for a standby is reported as successful ([why that matters](../docs/failure-modes.md#client-disconnects-or-cancels-during-commit)).
 
 The first command creates `bench/.env` with random passwords. It is git-ignored. No port is published on your machine.
@@ -42,6 +50,7 @@ Each run makes a folder in `results/`:
 | `README.md` | Table of the measurements |
 | `results.csv` | The same with all columns |
 | `environment.txt` | Machine, versions and Postgres settings |
+| `site-rtts.txt` | With `--sites`: the measured round trip between each pair of sites |
 | `raw/<case>/*.log.gz` | pgbench's log: every transaction's latency |
 | `raw/<case>/*.txt`, `lag.csv` | pgbench's own summary, and replica lag samples |
 
