@@ -36,6 +36,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [Failure modes](docs/failure-modes.md) | Expected behavior for each kind of failure |
 | [Compatibility](docs/compatibility.md) | SQLAlchemy, Alembic, and Postgres features a proxy could break |
 | [Prior art](docs/prior-art.md) | PgDog, pg_replica, Patroni and others compared |
+| [Simplicity test](docs/simplicity-test.md) | What counts as simple enough to install, run and troubleshoot |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |
 | [Baseline results](docs/baseline-results.md) | What quorum commit and distance cost, measured on one laptop |
 | [Roadmap](ROADMAP.md) | Phases, milestones and issues |
