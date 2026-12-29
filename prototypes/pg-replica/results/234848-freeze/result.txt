@@ -1,0 +1,20 @@
+fault: freeze  ; leader before: a, after: b; fault from 1798501739.333 to 1798501755.370; whole again after: 13 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+234848-freeze-a.csv,asyncpg,1012,2,0,0,2,0,18.8,14.84
+  the lost ones were acknowledged from 1798501754.835 to 1798501754.835
+234848-freeze-a.csv,psycopg,1019,2,0,0,2,0,18.8,14.84
+  the lost ones were acknowledged from 1798501754.833 to 1798501754.834
+234848-freeze-a.csv,psycopg2,1034,2,2,0,0,0,18.4,14.83
+  the lost ones were acknowledged from 1798501754.807 to 1798501754.809
+234848-freeze-a.csv,sa-asyncpg,787,2,1,0,1,0,19.9,14.83
+  the lost ones were acknowledged from 1798501754.805 to 1798501754.835
+234848-freeze-a.csv,sa-psycopg,928,2,1,0,1,0,19.4,14.83
+  the lost ones were acknowledged from 1798501754.810 to 1798501754.834
+234848-freeze-b.csv,asyncpg,1346,1,2,0,0,0,18.2,14.87
+  the lost ones were acknowledged from 1798501754.814 to 1798501754.814
+234848-freeze-b.csv,psycopg,1336,0,2,0,0,0,18.4,14.88
+234848-freeze-b.csv,psycopg2,1363,0,2,0,0,0,18.0,15.41
+234848-freeze-b.csv,sa-asyncpg,1145,2,0,0,0,0,19.8,14.96
+  the lost ones were acknowledged from 1798501754.841 to 1798501754.841
+234848-freeze-b.csv,sa-psycopg,1256,0,2,0,0,0,18.9,15.43
+total lost: 13

@@ -1,6 +1,6 @@
 # Prior art
 
-Checked on 2026-12-28 from each project's own documentation. Nothing here has been tested by us yet; phase 1 does that. Claims are the projects' own.
+Checked on 2026-12-28 from each project's own documentation. Claims are the projects' own, except for pg_replica, which [we have tested](pg-replica-results.md).
 
 | | PgDog | pg_replica | Patroni |
 | :--- | :--- | :--- | :--- |
@@ -12,7 +12,7 @@ Checked on 2026-12-28 from each project's own documentation. Nothing here has be
 | Fences the old leader | No | Yes: read-only without a majority, plus a watchdog | Yes: leader lease, optional watchdog |
 | Quorum commit | Not its job | Optional, `ANY 1` with three nodes | Yes, `synchronous_mode: quorum` with strict mode |
 | Extra services | None | None | A consensus store at three sites |
-| PostgreSQL 19 | Not checked | Not checked | Yes |
+| PostgreSQL 19 | Not checked | No, only 18 (0.7.7) | Yes |
 | Maturity | In active development, used in production | Young, 0.x, few maintainers | Long established, 5.0 in December 2026 |
 
 ## PgDog
@@ -24,9 +24,10 @@ Checked on 2026-12-28 from each project's own documentation. Nothing here has be
 
 ## pg_replica
 
+- **Tested on 2026-12-28: it [lost acknowledged writes](pg-replica-results.md)** when the leader was cut off or frozen.
 - Closest to "one thing next to stock Postgres": an extension with [Raft, fencing and rejoin](https://pgxn.org/dist/pg_replica/0.7.2/README.html), and no separate store.
 - [Zero loss is optional](https://pgxn.org/dist/pg_replica/0.7.2/docs/DURABILITY.html), through `pg_replica.synchronous = on`.
-- Its documented timings (250 ms heartbeats, 1 to 2 second elections) suggest one data center. Whether 150 ms links work is unknown.
+- Its documented timings (250 ms heartbeats, 1 to 2 second elections) suggest one data center. In our test it didn't form a cluster at 70 ms or more, and the timings can't be changed.
 - Its durability guide doesn't mention canceled commits. A small project carries a risk of being abandoned.
 
 ## Patroni
@@ -50,7 +51,7 @@ Checked on 2026-12-28 from each project's own documentation. Nothing here has be
 **Current lean: combine first.** The parts exist: Patroni or pg_replica for safe failover, and PgDog or multi-host connection strings for routing. What seems to be missing is one simple package, and correct handling of canceled commits. Phase 1 tests two combinations:
 
 1. Patroni in strict quorum mode, etcd at three sites, and PgDog at each site. Expected to be safe, but more to run.
-2. pg_replica with multi-host connection strings and no proxy. Expected to be simplest, but less proven.
+2. pg_replica with multi-host connection strings and no proxy. Tested first; it [failed](pg-replica-results.md).
 
 Both also take the [simplicity test](simplicity-test.md), which is pass or fail: steps to install, services to run, steps to replace a dead site, and whether one command can say what is broken.
 

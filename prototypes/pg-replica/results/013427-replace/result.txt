@@ -1,0 +1,16 @@
+leader after: a; whole again after the empty server started: 6 s
+a: pg_replica node_id=1 | leader term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=primary in_recovery=false
+b: pg_replica node_id=2 | follower term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+c: pg_replica node_id=3 | follower term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+013427-replace-a.csv,asyncpg,5333,0,0,0,0,0,17.9,0.86
+013427-replace-a.csv,psycopg,5298,0,0,0,0,0,17.9,0.86
+013427-replace-a.csv,psycopg2,5432,0,0,0,0,0,17.6,0.86
+013427-replace-a.csv,sa-asyncpg,4874,0,0,0,0,0,19.4,0.85
+013427-replace-a.csv,sa-psycopg,5135,0,0,0,0,0,18.5,0.86
+013427-replace-b.csv,asyncpg,1611,0,0,0,0,0,60.1,0.86
+013427-replace-b.csv,psycopg,1611,0,0,0,0,0,60.1,0.86
+013427-replace-b.csv,psycopg2,1620,0,0,0,0,0,59.8,0.89
+013427-replace-b.csv,sa-asyncpg,756,0,0,0,0,0,118.3,0.95
+013427-replace-b.csv,sa-psycopg,1295,0,0,0,0,0,74.7,0.90
+total lost: 0
