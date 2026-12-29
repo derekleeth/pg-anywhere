@@ -1,0 +1,18 @@
+leader after: a; whole again after the empty server started: 22 s
+site a (10.77.100.11): leader, disk 17% full
+site b (10.77.100.12): standby, up to date, disk 17% full
+site c (10.77.100.13): standby, up to date, disk 17% full
+backups: off; set BACKUP_TO to turn them on
+all good
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+052506-replace-a.csv,asyncpg,6528,0,0,0,0,0,21.3,0.25
+052506-replace-a.csv,psycopg,6749,0,0,0,0,0,20.7,0.14
+052506-replace-a.csv,psycopg2,7154,0,0,0,0,0,19.7,0.13
+052506-replace-a.csv,sa-asyncpg,5399,0,0,0,0,0,25.1,0.13
+052506-replace-a.csv,sa-psycopg,6384,0,0,0,0,0,21.8,0.14
+052506-replace-b.csv,asyncpg,2307,0,0,0,0,0,62.7,0.28
+052506-replace-b.csv,psycopg,2330,0,0,0,0,0,62.3,0.24
+052506-replace-b.csv,psycopg2,2341,0,0,0,0,0,61.9,0.25
+052506-replace-b.csv,sa-asyncpg,1079,0,0,0,0,0,123.1,0.54
+052506-replace-b.csv,sa-psycopg,1873,0,0,0,0,0,77.4,0.45
+total lost: 0

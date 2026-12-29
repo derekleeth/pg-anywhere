@@ -1,0 +1,13 @@
+leader at the end: a
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+051749-switch-a.csv,asyncpg,987,0,4,4,16,0,59.7,3.82
+051749-switch-a.csv,psycopg,1059,0,2,2,17,0,55.7,3.82
+051749-switch-a.csv,psycopg2,1103,0,0,0,22,0,51.1,3.74
+051749-switch-a.csv,sa-asyncpg,722,0,2,2,19,0,66.4,3.91
+051749-switch-a.csv,sa-psycopg,949,0,2,1,16,0,57.0,3.72
+051749-switch-b.csv,asyncpg,920,0,2,2,17,0,76.7,3.80
+051749-switch-b.csv,psycopg,962,0,1,1,19,0,74.6,3.70
+051749-switch-b.csv,psycopg2,1010,0,3,2,17,0,71.6,3.81
+051749-switch-b.csv,sa-asyncpg,675,0,2,2,16,0,100.9,3.78
+051749-switch-b.csv,sa-psycopg,873,0,2,2,14,0,83.2,3.81
+total lost: 0

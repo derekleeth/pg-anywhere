@@ -1,0 +1,150 @@
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 07:48:46 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/CB5FE48
+patroni:   Min recovery ending loc's timeline: 8
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 9caf30fc7b47018e11afd415f2d6b09e452d7d145358de17e18d59c36636a555
+patroni: 
+patroni: 2026-12-29 07:49:44,865 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 07:49:44,973 INFO: starting as a secondary
+patroni: 2026-12-29 07:49:45,290 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:49:45,338 INFO: postmaster pid=355
+patroni: /var/run/postgresql:5432 - no response
+patroni: 2026-12-29 07:49:45.382 UTC [355] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 07:49:45.382 UTC [355] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 07:49:45.386 UTC [355] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 07:49:45.394 UTC [362] LOG:  database system was interrupted while in recovery at log time 2026-12-29 07:48:46 UTC
+patroni: 2026-12-29 07:49:45.394 UTC [362] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 07:49:45,576 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:49:45.577 UTC [363] FATAL:  the database system is starting up
+patroni: 2026-12-29 07:49:45.664 UTC [362] LOG:  starting backup recovery with redo LSN 0/B141CF0, checkpoint LSN 0/B141D48, on timeline ID 7
+patroni: 2026-12-29 07:49:45.664 UTC [362] LOG:  entering standby mode
+patroni: 2026-12-29 07:49:45.669 UTC [362] LOG:  redo starts at 0/B141CF0
+patroni: 2026-12-29 07:49:45.670 UTC [370] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 07:49:45.670 UTC [370] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 07:49:45.745 UTC [362] LOG:  completed backup recovery with redo LSN 0/B141CF0 and end LSN 0/CB5FE48
+patroni: 2026-12-29 07:49:45.745 UTC [362] LOG:  consistent recovery state reached at 0/CB5FE48
+patroni: 2026-12-29 07:49:45.745 UTC [362] LOG:  invalid record length at 0/CB5FE48: expected at least 24, got 0
+patroni: 2026-12-29 07:49:45.745 UTC [355] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-29 07:49:45.842 UTC [371] LOG:  started streaming WAL from primary at 0/C000000 on timeline 8
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-29 07:49:46,400 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 07:49:46,401 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:49:46,632 INFO: establishing a new patroni restapi connection to postgres
+etcd: {"level":"warn","ts":"2026-12-29T07:50:17.256046Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.12:42802->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:50:17.256032Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.12:42792->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:50:17.256176Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"bd62664b87d4a0d1","error":"failed to read bd62664b87d4a0d1 on stream Message (read tcp 10.77.100.12:42802->10.77.100.11:2380: i/o timeout)"}
+patroni: 2026-12-29 07:50:28,372 INFO: Got response from c https://10.77.100.13:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 07:43:16.814824+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 228313664, "replayed_location": 228313664, "replayed_timestamp": "2026-12-29 07:50:12.907576+00:00", "paused": false}, "quorum_standby": true, "timeline": 8, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798530628, "tags": {"failover_priority": 1}, "database_system_identifier": "7724627119065055381", "patroni": {"version": "5.0.0", "scope": "main", "name": "c"}}
+patroni: 2026-12-29 07:50:30,169 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x796fa24401a0>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 07:50:30,169 INFO: Got quorum vote from c
+patroni: 2026-12-29 07:50:30,420 INFO: Assigning synchronous_standby_names to ANY 1 (a,c)
+patroni: server signaled
+patroni: 2026-12-29 07:50:30.426 UTC [355] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 07:50:30.427 UTC [355] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,c)"
+patroni: 2026-12-29 07:50:30,570 INFO: promoted self to leader by acquiring session lock
+patroni: server promoting
+patroni: 2026-12-29 07:50:30.572 UTC [362] LOG:  received promote request
+patroni: 2026-12-29 07:50:30.572 UTC [371] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 07:50:30.572 UTC [362] LOG:  invalid record length at 0/D9BCA40: expected at least 24, got 0
+patroni: 2026-12-29 07:50:30.572 UTC [362] LOG:  redo done at 0/D9BCA18 system usage: CPU: user: 0.10 s, system: 0.11 s, elapsed: 44.90 s
+patroni: 2026-12-29 07:50:30.572 UTC [362] LOG:  last completed transaction was at log time 2026-12-29 07:50:12.907576+00
+patroni: 2026-12-29 07:50:30.581 UTC [362] LOG:  selected new timeline ID: 9
+patroni: 2026-12-29 07:50:30.609 UTC [362] LOG:  archive recovery complete
+patroni: 2026-12-29 07:50:30.619 UTC [355] LOG:  database system is ready to accept connections
+patroni: 2026-12-29 07:50:30,571 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 07:50:30,827 INFO: updated leader lock during promote
+patroni: 2026-12-29 07:50:31.198 UTC [1064] LOG:  standby "c" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 07:50:31.198 UTC [1064] STATEMENT:  START_REPLICATION SLOT "c" 0/D000000 TIMELINE 9
+patroni: 2026-12-29 07:50:31,576 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 07:50:31,830 INFO: Setting leader to b, quorum to 1 of (a, c)
+patroni: 2026-12-29 07:50:31,971 INFO: Assigning synchronous_standby_names to ANY 1 (c)
+patroni: server signaled
+patroni: 2026-12-29 07:50:31.977 UTC [355] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 07:50:31.977 UTC [355] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (c)"
+patroni: 2026-12-29 07:50:33,080 INFO: Setting leader to b, quorum to 0 of (c)
+etcd: {"level":"warn","ts":"2026-12-29T07:50:45.061088Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.115352ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:50:50.062283Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.115352ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:50:55.063033Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.115352ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:51:00.063650Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.115352ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 07:51:00.631 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:00.631 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:01.635 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:01.635 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:02.638 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:02.638 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:02.638 UTC [1069] WARNING:  archiving write-ahead log file "00000008.history" failed too many times, will try again later
+patroni: 2026-12-29 07:51:02.641 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:02.641 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:03.645 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:03.645 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:04.650 UTC [1069] LOG:  archive command failed with exit code 1
+patroni: 2026-12-29 07:51:04.650 UTC [1069] DETAIL:  The failed archive command was: /var/lib/postgresql/pgbackrest-push.sh pg_wal/00000008.history
+patroni: 2026-12-29 07:51:04.650 UTC [1069] WARNING:  archiving write-ahead log file "00000008.history" failed too many times, will try again later
+etcd: {"level":"warn","ts":"2026-12-29T07:51:05.063998Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.115352ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:51:06.373778Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1"}
+etcd: {"level":"warn","ts":"2026-12-29T07:51:06.373778Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1"}
+patroni: 2026-12-29 07:51:21.269 UTC [1270] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1269] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1268] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1265] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1269] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.269 UTC [1265] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.269 UTC [1268] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.269 UTC [1270] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.269 UTC [1263] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1263] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.269 UTC [1262] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.269 UTC [1262] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1082] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1083] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1081] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1080] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1084] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1083] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1081] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1082] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1084] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1079] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1080] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1085] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1079] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1078] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 07:51:21.338 UTC [1085] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 07:51:21.338 UTC [1078] LOG:  could not receive data from client: Connection reset by peer
+etcd: {"level":"warn","ts":"2026-12-29T07:51:33.752433Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"115.619337ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+etcd: {"level":"warn","ts":"2026-12-29T07:51:50.893925Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"112.259244ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+patroni: 2026-12-29 07:51:53,512 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 07:51:53,726 INFO: Setting leader to b, quorum to 1 of (a, c)
+patroni: 2026-12-29 07:51:53,865 INFO: Assigning synchronous_standby_names to ANY 1 (a,c)
+patroni: 2026-12-29 07:51:53.874 UTC [355] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 07:51:53.874 UTC [355] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,c)"
+patroni: 2026-12-29 07:51:54.095 UTC [1938] LOG:  standby "a" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 07:51:54.095 UTC [1938] STATEMENT:  START_REPLICATION SLOT "a" 0/E000000 TIMELINE 9

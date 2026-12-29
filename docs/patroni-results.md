@@ -97,8 +97,9 @@ In the same output, a site with a frozen etcd or Patroni still shows as "standby
 
 ## Missing before real use
 
-- **No TLS or passwords for etcd and the Patroni API.** Anyone who can reach those ports can take over the cluster. Database logins do use passwords.
-- No watchdog, backups, monitoring or alerts, and upgrades weren't tried.
+Encryption, passwords and backups were missing here and [have been added since](patroni-security-and-backups.md).
+
+- No watchdog, monitoring or alerts, and upgrades weren't tried.
 - Patroni's own [warning about canceled commits](failure-modes.md#client-disconnects-or-cancels-during-commit) applies here too.
 - `pgha` is new code that this project would have to maintain.
 

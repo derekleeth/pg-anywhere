@@ -1,0 +1,150 @@
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 9caf30fc7b47018e11afd415f2d6b09e452d7d145358de17e18d59c36636a555
+patroni: 
+patroni: 2026-12-29 07:43:16,469 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:43:16,502 INFO: starting as a secondary
+patroni: 2026-12-29 07:43:16,502 INFO: closed patroni connections to postgres
+patroni: 2026-12-29 07:43:16,553 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:43:16,768 INFO: postmaster pid=3169
+patroni: 2026-12-29 07:43:16.803 UTC [3169] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 07:43:16.803 UTC [3169] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 07:43:16.810 UTC [3169] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 07:43:16.821 UTC [3176] LOG:  database system was interrupted while in recovery at log time 2026-12-29 07:42:36 UTC
+patroni: 2026-12-29 07:43:16.821 UTC [3176] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 07:43:16.822 UTC [3177] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-29 07:43:16.828 UTC [3179] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-29 07:43:17.557 UTC [3176] LOG:  starting backup recovery with redo LSN 0/713EF58, checkpoint LSN 0/713EFB8, on timeline ID 3
+patroni: 2026-12-29 07:43:17.557 UTC [3176] LOG:  entering standby mode
+patroni: 2026-12-29 07:43:17.558 UTC [3186] FATAL:  the database system is starting up
+patroni: 2026-12-29 07:43:17.566 UTC [3176] LOG:  redo starts at 0/713EF58
+patroni: 2026-12-29 07:43:17.580 UTC [3176] LOG:  invalid record length at 0/847CF80: expected at least 24, got 0
+patroni: 2026-12-29 07:43:17,654 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:43:17.655 UTC [3188] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 07:43:17.655 UTC [3188] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 07:43:17,655 WARNING: Retry got exception: connection problems
+patroni: 2026-12-29 07:43:17.774 UTC [3187] LOG:  started streaming WAL from primary at 0/8000000 on timeline 4
+patroni: 2026-12-29 07:43:17.819 UTC [3189] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 07:43:17.819 UTC [3189] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 07:43:17.835 UTC [3191] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 07:43:17.835 UTC [3191] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-29 07:43:17,825 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:43:17,996 INFO: restarting after failure in progress
+patroni: 2026-12-29 07:43:18.027 UTC [3176] LOG:  completed backup recovery with redo LSN 0/713EF58 and end LSN 0/8485C28
+patroni: 2026-12-29 07:43:18.027 UTC [3176] LOG:  consistent recovery state reached at 0/8485C28
+patroni: 2026-12-29 07:43:18.027 UTC [3169] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-29 07:43:18,373 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 07:43:18,381 INFO: establishing a new patroni restapi connection to postgres
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-29 07:43:18,845 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:43:18,851 INFO: Local timeline=4 lsn=0/84EEAA0
+patroni: 2026-12-29 07:43:19,173 INFO: primary_timeline=4
+etcd: {"level":"warn","ts":"2026-12-29T07:43:47.302991Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":16617054198791679553,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:47.803368Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":16617054198791679554,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:48.304447Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":16617054198791679555,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:48.804513Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.002567693s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:48.804672Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T07:43:46.801898Z","time spent":"2.002765418s","remote":"10.77.100.13:49274","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/29 07:43:48 WARNING: [core] [Server #3] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+etcd: {"level":"warn","ts":"2026-12-29T07:43:48.804738Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":16617054198791679556,"retry-timeout":"500ms"}
+patroni: 2026-12-29 07:43:48,286 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:43:49,956 ERROR: Request to server https://10.77.100.13:2379 failed: ReadTimeoutError("InterruptibleHTTPSConnectionPool(host='10.77.100.13', port=2379): Read timed out. (read timeout=1.6664961226658004)")
+patroni: 2026-12-29 07:43:49,956 INFO: Reconnection allowed, looking for another server.
+patroni: 2026-12-29 07:43:49,956 INFO: Retrying on https://10.77.100.12:2379
+patroni: 2026-12-29 07:43:50,089 INFO: Selected new etcd server https://10.77.100.12:2379
+etcd: {"level":"warn","ts":"2026-12-29T07:43:50.577666Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"e9f8d79c9e1fe69b","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.13:49486->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:50.577723Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"bd62664b87d4a0d1","error":"failed to read bd62664b87d4a0d1 on stream MsgApp v2 (read tcp 10.77.100.13:49486->10.77.100.11:2380: i/o timeout)"}
+etcd: {"level":"warn","ts":"2026-12-29T07:43:51.833598Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"e9f8d79c9e1fe69b","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.13:49476->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:06.635290Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:59008->10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 07:44:11,146 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 07:41:33.820381+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 152156208, "replayed_location": 152156208, "replayed_timestamp": "2026-12-29 07:43:46.817775+00:00", "paused": false}, "quorum_standby": true, "timeline": 4, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798530250, "tags": {"failover_priority": 2}, "database_system_identifier": "7724627119065055381", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:11.636037Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:43566->10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 07:44:12,969 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ProtocolError('Connection aborted.', TimeoutError('_ssl.c:1012: The handshake operation timed out'))))
+patroni: 2026-12-29 07:44:12,970 INFO: Got quorum vote from b
+patroni: 2026-12-29 07:44:12,970 INFO: b has equally tolerable WAL position and priority 2, while this node has priority 1
+patroni: 2026-12-29 07:44:12,971 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: server signaled
+patroni: 2026-12-29 07:44:12.985 UTC [3169] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 07:44:12.986 UTC [3169] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-29 07:44:12.986 UTC [3169] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-29 07:44:12.988 UTC [3176] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-29 07:44:12.988 UTC [3187] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 07:44:12.988 UTC [3176] LOG:  invalid record length at 0/911B830: expected at least 24, got 0
+patroni: 2026-12-29 07:44:12.988 UTC [3176] LOG:  waiting for WAL to become available at 0/9002000
+patroni: 2026-12-29 07:44:12.988 UTC [3176] LOG:  waiting for WAL to become available at 0/9002000
+patroni: 2026-12-29 07:44:13,093 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-29 07:44:13,094 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 07:44:13,097 INFO: Local timeline=4 lsn=0/911B830
+patroni: 2026-12-29 07:44:13,099 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-29 07:44:13.197 UTC [3169] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 07:44:13.198 UTC [3169] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.12 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-29 07:44:13.198 UTC [3169] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-29 07:44:13.367 UTC [3548] LOG:  fetching timeline history file for timeline 5 from primary server
+etcd: {"level":"warn","ts":"2026-12-29T07:44:13.499804Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"126.754194ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+patroni: 2026-12-29 07:44:13.519 UTC [3548] LOG:  started streaming WAL from primary at 0/9000000 on timeline 4
+patroni: 2026-12-29 07:44:13,516 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 07:44:13,520 INFO: Local timeline=4 lsn=0/911B830
+patroni: 2026-12-29 07:44:13.744 UTC [3548] LOG:  replication terminated by primary server
+patroni: 2026-12-29 07:44:13.744 UTC [3548] DETAIL:  End of WAL reached on timeline 4 at 0/911B830.
+patroni: 2026-12-29 07:44:13.776 UTC [3176] LOG:  new target timeline is 5
+patroni: 2026-12-29 07:44:13.841 UTC [3548] LOG:  restarted WAL streaming at 0/9000000 on timeline 5
+patroni: 2026-12-29 07:44:14,445 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 07:44:14,448 INFO: Local timeline=5 lsn=0/911B868
+patroni: 2026-12-29 07:44:15,925 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 07:44:15,929 INFO: Local timeline=5 lsn=0/911BAC8
+patroni: 2026-12-29 07:44:16,265 INFO: primary_timeline=5
+etcd: {"level":"warn","ts":"2026-12-29T07:44:16.637205Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:43584->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:21.637782Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:57136->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:26.638354Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:57162->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:31.639329Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:36676->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:36.640303Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.507827ms","error":"read tcp 10.77.100.13:36704->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T07:44:56.105104Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"130.593578ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+etcd: {"level":"warn","ts":"2026-12-29T07:45:09.840156Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"108.289351ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+patroni: 2026-12-29 07:45:36,123 INFO: Got response from a https://10.77.100.11:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 07:44:46.677398+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 171841960, "replayed_location": 171841960, "replayed_timestamp": "2026-12-29 07:45:36.019182+00:00", "paused": false}, "quorum_standby": true, "timeline": 5, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798530335, "tags": {"failover_priority": 2}, "database_system_identifier": "7724627119065055381", "patroni": {"version": "5.0.0", "scope": "main", "name": "a"}}
+patroni: 2026-12-29 07:45:37,920 WARNING: Request failed to b: GET https://10.77.100.12:8008/patroni (HTTPSConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7ceee0795e50>, 'Connection to 10.77.100.12 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 07:45:37,921 INFO: Wal position of a is ahead of my wal position
+patroni: 2026-12-29 07:45:37,923 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: 2026-12-29 07:45:37.931 UTC [3169] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 07:45:37.932 UTC [3169] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-29 07:45:37.932 UTC [3169] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-29 07:45:37.932 UTC [3176] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-29 07:45:37.933 UTC [3548] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 07:45:37.934 UTC [3176] LOG:  invalid record length at 0/A4349A8: expected at least 24, got 0
+patroni: 2026-12-29 07:45:37.934 UTC [3176] LOG:  waiting for WAL to become available at 0/A002000
+patroni: 2026-12-29 07:45:37.934 UTC [3176] LOG:  waiting for WAL to become available at 0/A002000
+patroni: 2026-12-29 07:45:37.934 UTC [3176] LOG:  waiting for WAL to become available at 0/A002000
+patroni: 2026-12-29 07:45:38,173 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-29 07:45:41,119 INFO: Got response from a https://10.77.100.11:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 07:44:46.677398+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 172182176, "replayed_location": 172182176, "replayed_timestamp": "2026-12-29 07:45:37.915576+00:00", "paused": false}, "quorum_standby": true, "timeline": 5, "cluster_unlocked": true, "dcs_last_seen": 1798530340, "tags": {"failover_priority": 2}, "database_system_identifier": "7724627119065055381", "patroni": {"version": "5.0.0", "scope": "main", "name": "a"}}
+patroni: 2026-12-29 07:45:42,920 WARNING: Request failed to b: GET https://10.77.100.12:8008/patroni (HTTPSConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7ceee0795bd0>, 'Connection to 10.77.100.12 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 07:45:42,921 INFO: Wal position of a is ahead of my wal position
+patroni: 2026-12-29 07:45:42.936 UTC [3176] LOG:  waiting for WAL to become available at 0/A002000
+patroni: 2026-12-29 07:45:43,165 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-29 07:45:43,165 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:45:43,169 INFO: Local timeline=5 lsn=0/A4349A8
+patroni: 2026-12-29 07:45:43,170 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-29 07:45:43.177 UTC [3169] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 07:45:43.177 UTC [3169] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.11 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-29 07:45:43.178 UTC [3169] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-29 07:45:43,308 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:45:43,312 INFO: Local timeline=5 lsn=0/A4349A8
+patroni: 2026-12-29 07:45:43,317 INFO: Local timeline=5 lsn=0/A4349A8
+patroni: 2026-12-29 07:45:43.342 UTC [4136] LOG:  fetching timeline history file for timeline 6 from primary server
+patroni: 2026-12-29 07:45:43.411 UTC [4136] LOG:  started streaming WAL from primary at 0/A000000 on timeline 5
+patroni: 2026-12-29 07:45:43.657 UTC [4136] LOG:  replication terminated by primary server
+patroni: 2026-12-29 07:45:43.657 UTC [4136] DETAIL:  End of WAL reached on timeline 5 at 0/A434AA0.
+patroni: 2026-12-29 07:45:43.695 UTC [3176] LOG:  new target timeline is 6
+patroni: 2026-12-29 07:45:43.695 UTC [3176] LOG:  invalid record length at 0/A434AA0: expected at least 24, got 0
+patroni: 2026-12-29 07:45:43.758 UTC [4136] LOG:  restarted WAL streaming at 0/A000000 on timeline 6
+patroni: 2026-12-29 07:45:44,189 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:45:44,193 INFO: Local timeline=6 lsn=0/A434B30
+patroni: 2026-12-29 07:45:44,197 INFO: Local timeline=6 lsn=0/A434B30
+patroni: 2026-12-29 07:45:45,716 INFO: Lock owner: a; I am c
+patroni: 2026-12-29 07:45:45,720 INFO: Local timeline=6 lsn=0/A434D00
+patroni: 2026-12-29 07:45:46,040 INFO: primary_timeline=6

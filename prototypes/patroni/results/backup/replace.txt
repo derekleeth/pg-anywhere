@@ -1,0 +1,20 @@
+== replace, leader b
+copying from the backups
+replaying changes up to that moment
+ready: port 5433 at site b has the database as of 2026-12-29 08:47:09.951178+00; its last change is from 2026-12-29 08:47:05.119195 UTC
+stopping the database at every site
+starting it with the copy
+done; the other sites are copying it now. To look at what was replaced: pgha copy latest 9
+whole after 26 s, leader b
+PASS: site a has the restored rows (7840 rows, b4d9f2cbc84f5ec1bcea6d20ac4c12f7)
+PASS: site b has the restored rows (7840 rows, b4d9f2cbc84f5ec1bcea6d20ac4c12f7)
+PASS: site c has the restored rows (7840 rows, b4d9f2cbc84f5ec1bcea6d20ac4c12f7)
+status: all good after 1 tries
+finished (UTC)       type  database  stored
+2026-12-29 08:31:46  full     24 MB    3 MB
+2026-12-29 08:47:43  full     38 MB    8 MB
+Any moment after the first of these can be restored: pgha copy "<moment>"
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 08:47:20.317676 UTC
+PASS: what was replaced can still be copied (7847 rows, ebf6b200f50418e789cd0117f9075fcc)
+ready: port 5433 at site c has the database as of 2026-12-29 08:47:17.462846+00; its last change is from 2026-12-29 08:47:12.787592 UTC
+PASS: so can a moment in between (7845 rows, 1f70a1c719f8adff303c52a148017186)

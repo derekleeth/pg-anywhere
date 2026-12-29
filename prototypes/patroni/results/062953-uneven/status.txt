@@ -1,0 +1,8 @@
+status at the end of the fault:
+site a (10.77.100.11): not working
+site b (10.77.100.12): standby, up to date, disk 15% full
+site c (10.77.100.13): leader, disk 15% full
+backups: none yet
+PROBLEMS:
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  backups: failing at the leader, site c: [068]: archive_command '/var/lib/postgresql/archive.sh %p' must contain pgbackrest

@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
-"""Runs one site of a highly available Postgres: Postgres, Patroni and etcd as one service with one config file.
+"""Runs one site of a highly available Postgres: Postgres, Patroni, etcd and pgBackRest as one service with one config file.
 
-    pgha run             start everything and keep it running (the container or systemd unit runs this)
-    pgha status          what every site is doing, and what is wrong; works at any site
-    pgha switch <site>   move the leader to another site
+    pgha run                 start everything and keep it running (the container or systemd unit runs this)
+    pgha status              what every site is doing, and what is wrong; works at any site
+    pgha switch <site>       move the leader to another site
 
-It reads /etc/pgha.conf and nothing else. This is a prototype: etcd and the Patroni API have no TLS or passwords.
+    pgha backup              take a backup now; they are also taken daily
+    pgha backups             list the backups and the moments that can be restored
+    pgha copy <moment>       start a separate copy of the database as it was then, on port 5433 of this site.
+                             <moment> is "2026-12-31 14:05:00" (UTC unless it has an offset), or latest
+    pgha drop-copy           remove that copy
+    pgha use-copy --yes      replace the database at every site with that copy
+
+    pgha key                 print new random keys for the config file
+    pgha ca                  print the certificate with which apps can check that they reach the right servers
+
+It reads /etc/pgha.conf and nothing else.
 """
-import base64, json, os, shutil, signal, subprocess, sys, threading, time, urllib.error, urllib.request
+import base64, datetime, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, ssl, subprocess, sys, tempfile
+import threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 
+if sys.argv[1:] == ["key"]:
+    print("CLUSTER_KEY=" + secrets.token_hex(32) + "\nBACKUP_KEY=" + secrets.token_hex(32))
+    sys.exit()
 BASE = "/var/lib/postgresql"
-DATA, ETCD, YML = BASE + "/18/docker", BASE + "/etcd", BASE + "/patroni.yml"
+DATA, ETCD, YML, TLS = BASE + "/18/docker", BASE + "/etcd", BASE + "/patroni.yml", BASE + "/tls"
+COPY, COPY_INFO, GENERATION, BR_CONF, ARCHIVE = BASE + "/18/copy", BASE + "/copy.json", BASE + "/generation", BASE + "/pgbackrest.conf", BASE + "/pgbackrest-push.sh"
 BIN = "/usr/lib/postgresql/18/bin"
 conf = {}
 for line in open("/etc/pgha.conf"):
@@ -20,12 +35,68 @@ for line in open("/etc/pgha.conf"):
         conf[k] = v.strip("'\"")
 ME = conf["SITE"]
 SITES = dict(p.split("@") for p in conf["SITES"].split())  # name -> address
+if len(conf.get("CLUSTER_KEY", "")) < 32:
+    sys.exit("pgha: set CLUSTER_KEY in /etc/pgha.conf, the same at every site; `pgha key` prints new ones")
+BACKUPS = bool(conf.get("BACKUP_TO"))
+
+
+# ---- encryption between the sites ----
+# Every site derives the same certificate authority from CLUSTER_KEY and signs a certificate for itself, so there are no
+# certificate files to copy. etcd, Patroni and replication accept only certificates of that authority, in both directions.
+
+def openssl(*args, **kw):
+    return subprocess.run(["openssl", *args], check=True, capture_output=True, **kw).stdout
+
+
+def make_ca(d):
+    """Writes ca.key and ca.crt to directory d. The key comes out the same at every site.
+
+    Not Ed25519: Postgres clients can't log in with a password then, since channel binding has no digest for it."""
+    seed = hmac.new(conf["CLUSTER_KEY"].encode(), b"pgha certificate authority 1", hashlib.sha256).digest()
+    der = bytes.fromhex("30310201010420") + seed + bytes.fromhex("a00a06082a8648ce3d030107")  # a P-256 private key, RFC 5915
+    with open(d + "/ca.key", "w", opener=lambda p, f: os.open(p, f, 0o600)) as f:
+        f.write("-----BEGIN EC PRIVATE KEY-----\n" + base64.b64encode(der).decode() + "\n-----END EC PRIVATE KEY-----\n")
+    openssl("req", "-x509", "-new", "-key", d + "/ca.key", "-subj", "/CN=pgha cluster", "-set_serial", "1",
+            "-not_before", "20260101000000Z", "-not_after", "20760101000000Z",
+            "-addext", "keyUsage=critical,keyCertSign", "-out", d + "/ca.crt")
+
+
+def write_tls():
+    """A new certificate for this site at every start, valid for 10 years."""
+    os.makedirs(TLS, mode=0o700, exist_ok=True)
+    with tempfile.TemporaryDirectory() as d:
+        make_ca(d)
+        try:
+            name = f"IP:{ipaddress.ip_address(SITES[ME])}"
+        except ValueError:
+            name = "DNS:" + SITES[ME]
+        openssl("genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", d + "/site.key")
+        openssl("req", "-x509", "-new", "-key", d + "/site.key", "-CA", d + "/ca.crt", "-CAkey", d + "/ca.key",
+                "-subj", "/CN=pgha-site", "-days", "3650", "-addext", f"subjectAltName={name},IP:127.0.0.1",
+                "-addext", "basicConstraints=critical,CA:false", "-addext", "extendedKeyUsage=serverAuth,clientAuth",
+                "-out", d + "/site.crt")
+        for f in ("ca.crt", "site.key", "site.crt"):
+            shutil.copy(d + "/" + f, TLS + "/" + f)
+            os.chmod(TLS + "/" + f, 0o600)
+    subprocess.run(["chown", "-R", "postgres:postgres", TLS], check=True)
+
+
+tls_context = None
 
 
 def http(url, body=None, timeout=2):
+    global tls_context
+    if not tls_context:
+        c = ssl.create_default_context(cafile=TLS + "/ca.crt")
+        c.load_cert_chain(TLS + "/site.crt", TLS + "/site.key")
+        tls_context = c
     data = json.dumps(body).encode() if body is not None else None
-    with urllib.request.urlopen(urllib.request.Request(url, data), timeout=timeout) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, data), timeout=timeout, context=tls_context) as r:
         return json.loads(r.read() or b"{}")
+
+
+def wrong_key(e):
+    return isinstance(getattr(e, "reason", e), ssl.SSLCertVerificationError)
 
 
 def etcd(path, body, timeout=2):
@@ -33,7 +104,7 @@ def etcd(path, body, timeout=2):
     err = None
     for s in sorted(SITES, key=lambda s: s != ME):
         try:
-            return http(f"http://{SITES[s]}:2379/v3/{path}", body, timeout)
+            return http(f"https://{SITES[s]}:2379/v3/{path}", body, timeout)
         except Exception as e:
             err = e
     raise err
@@ -50,17 +121,21 @@ def get(key, prefix=False):
             for kv in etcd("kv/range", body).get("kvs", [])}
 
 
+def put(key, value, timeout=2):
+    etcd("kv/put", {"key": b64(key), "value": b64(value)}, timeout)
+
+
 # ---- run ----
 
 def start_etcd():
     """The arguments for etcd. An empty server that replaces a dead one takes over that one's place."""
-    peers, state = {s: f"http://{a}:2380" for s, a in SITES.items()}, "new"
+    peers, state = {s: f"https://{a}:2380" for s, a in SITES.items()}, "new"
     if not os.path.isdir(ETCD + "/member"):
         for s in SITES:
             if s == ME:
                 continue
             try:
-                url = f"http://{SITES[s]}:2379/v3/cluster/member/"
+                url = f"https://{SITES[s]}:2379/v3/cluster/member/"
                 old = [m for m in http(url + "list", {})["members"] if peers[ME] in m["peerURLs"]]
                 # Before the cluster has first formed, there is no leader and this fails, so the state stays "new".
                 if not get("/pgha/formed"):
@@ -75,25 +150,35 @@ def start_etcd():
                         time.sleep(1)  # etcd refuses until it has seen the removal and its members are healthy
                 state = "existing"
                 break
-            except Exception:
-                continue
+            except Exception as e:
+                if wrong_key(e):  # joining with a wrong key would leave a half-made member behind
+                    print(f"pgha: site {s} has another CLUSTER_KEY; correct /etc/pgha.conf and start again", flush=True)
+                    time.sleep(10)
+                    sys.exit(1)
     me = SITES[ME]
-    return ["etcd", "--name", ME, "--data-dir", ETCD, "--listen-peer-urls", f"http://{me}:2380",
-            "--listen-client-urls", f"http://{me}:2379,http://127.0.0.1:2379", "--advertise-client-urls", f"http://{me}:2379",
+    return ["etcd", "--name", ME, "--data-dir", ETCD, "--listen-peer-urls", f"https://{me}:2380",
+            "--listen-client-urls", f"https://{me}:2379,https://127.0.0.1:2379", "--advertise-client-urls", f"https://{me}:2379",
             "--initial-advertise-peer-urls", peers[ME], "--initial-cluster", ",".join(f"{s}={u}" for s, u in peers.items()),
             "--initial-cluster-state", state, "--heartbeat-interval", conf.get("HEARTBEAT_MS", "150"),
             "--election-timeout", str(10 * int(conf.get("HEARTBEAT_MS", "150"))), "--auto-compaction-retention", "1h",
-            "--log-level", "warn"]
+            "--log-level", "warn", "--client-cert-auth", "--trusted-ca-file", TLS + "/ca.crt", "--cert-file", TLS + "/site.crt",
+            "--key-file", TLS + "/site.key", "--peer-client-cert-auth", "--peer-trusted-ca-file", TLS + "/ca.crt",
+            "--peer-cert-file", TLS + "/site.crt", "--peer-key-file", TLS + "/site.key"]
 
 
 def write_patroni():
     ttl = int(conf.get("TTL", 20))
     step = ttl // 4
     no_vote = conf.get("LAST_RESORT", "").split()
+    ca, crt, key, allow = TLS + "/ca.crt", TLS + "/site.crt", TLS + "/site.key", conf["ALLOW"]
+    login = {"sslmode": "verify-full", "sslrootcert": ca, "sslcert": crt, "sslkey": key}
     y = {
         "scope": "main", "name": ME, "namespace": "/patroni/",
-        "restapi": {"listen": "0.0.0.0:8008", "connect_address": SITES[ME] + ":8008"},
-        "etcd3": {"hosts": [a + ":2379" for a in sorted(SITES.values(), key=lambda a: a != SITES[ME])]},
+        "restapi": {"listen": "0.0.0.0:8008", "connect_address": SITES[ME] + ":8008",
+                    "certfile": crt, "keyfile": key, "cafile": ca, "verify_client": "required"},
+        "ctl": {"cacert": ca, "certfile": crt, "keyfile": key},
+        "etcd3": {"hosts": [a + ":2379" for a in sorted(SITES.values(), key=lambda a: a != SITES[ME])],
+                  "protocol": "https", "cacert": ca, "cert": crt, "key": key},
         "tags": {"failover_priority": 1 if ME in no_vote else 2},
         "bootstrap": {
             "dcs": {
@@ -103,18 +188,28 @@ def write_patroni():
                     "use_pg_rewind": True, "use_slots": True,
                     "parameters": {"wal_log_hints": "on", "wal_keep_size": "512MB", "max_slot_wal_keep_size": "4GB",
                                    "max_wal_senders": 10, "max_replication_slots": 10, "shared_buffers": "256MB",
-                                   "wal_receiver_status_interval": "1s"},
-                    "pg_hba": ["local all all trust", f"host replication replicator {conf['ALLOW']} scram-sha-256",
-                               f"host all all {conf['ALLOW']} scram-sha-256",
-                               "host replication replicator 127.0.0.1/32 scram-sha-256", "host all all 127.0.0.1/32 scram-sha-256"]}},
+                                   "wal_receiver_status_interval": "1s"}}},
             "initdb": [{"encoding": "UTF8"}, "data-checksums"]},
         "postgresql": {
             "listen": "0.0.0.0:5432", "connect_address": SITES[ME] + ":5432", "data_dir": DATA, "bin_dir": BIN,
             "pgpass": BASE + "/.pgpass-patroni", "remove_data_directory_on_rewind_failure": True,
             "remove_data_directory_on_diverged_timelines": True,
             "basebackup": {"checkpoint": "fast"},  # the default can wait minutes for a slow checkpoint
-            "authentication": {"superuser": {"username": "postgres", "password": conf["POSTGRES_PASSWORD"]},
-                               "replication": {"username": "replicator", "password": conf["REPLICATION_PASSWORD"]}}}}
+            "use_unix_socket": True, "use_unix_socket_repl": True,
+            "parameters": {
+                "ssl": "on", "ssl_ca_file": ca, "ssl_cert_file": crt, "ssl_key_file": key, "ssl_min_protocol_version": "TLSv1.3",
+                "unix_socket_directories": "/var/run/postgresql", "password_encryption": "scram-sha-256",
+                # Always on, because changing it needs a restart. A standby doesn't archive.
+                "archive_mode": "on", "archive_timeout": "60s" if BACKUPS else "0",
+                "archive_command": f"{ARCHIVE} %p" if BACKUPS else "/bin/true"},
+            # Between sites only certificates, no passwords. Apps need TLS and a password. Nobody can log in as postgres from
+            # another machine with a password.
+            "pg_hba": ["local all postgres peer map=pgha", "local replication all peer map=pgha", "local all all scram-sha-256",
+                       f"hostssl replication replicator {allow} cert map=pgha", f"hostssl all postgres {allow} cert map=pgha",
+                       "host all postgres all reject", "host all replicator all reject",
+                       f"hostssl all all {allow} scram-sha-256"],
+            "pg_ident": ["pgha postgres postgres", "pgha postgres replicator", "pgha pgha-site postgres", "pgha pgha-site replicator"],
+            "authentication": {"superuser": {"username": "postgres", **login}, "replication": {"username": "replicator", **login}}}}
     if conf.get("AFTER_CREATE"):
         y["bootstrap"]["post_bootstrap"] = conf["AFTER_CREATE"]
     with open(YML, "w") as f:
@@ -138,20 +233,28 @@ def follow(p, name):
 def answers(site):
     """Which parts of a site answer from here. A frozen process accepts connections, so each must really reply."""
     a, r = SITES[site], {}
-    for part, url in (("etcd", f"http://{a}:2379/health?serializable=true"), ("Patroni", f"http://{a}:8008/patroni")):
+    for part, url in (("etcd", f"https://{a}:2379/health?serializable=true"), ("Patroni", f"https://{a}:8008/patroni")):
         try:
             http(url, timeout=3)
             r[part] = True
         except urllib.error.HTTPError:
             r[part] = True
-        except Exception:
+        except Exception as e:
             r[part] = False
+            if wrong_key(e):
+                r["wrong key"] = True
+    if not r["etcd"]:  # until etcd has joined the others, it answers only on the port between sites
+        try:
+            http(f"https://{a}:2380/version", timeout=3)
+        except Exception as e:
+            if wrong_key(e):
+                r["wrong key"] = True
     r["Postgres"] = subprocess.run([BIN + "/pg_isready", "-q", "-t", "3", "-h", a]).returncode in (0, 1)
     return r
 
 
-def psql(q):
-    p = subprocess.run(["gosu", "postgres", "psql", "-XAtc", q], capture_output=True, text=True, timeout=5)
+def psql(q, port=5432):
+    p = subprocess.run(["gosu", "postgres", "psql", "-p", str(port), "-XAtc", q], capture_output=True, text=True, timeout=5)
     return p.stdout.strip()
 
 
@@ -164,7 +267,7 @@ def report():
             r = {"t": time.time(), "disk": round(100 * (u.total - u.free) / u.total),
                  "sees": dict(zip(SITES, pool.map(answers, SITES)))}
             try:
-                r["copying"] = http(f"http://{SITES[ME]}:8008/patroni")["state"] == "creating replica"
+                r["copying"] = http(f"https://{SITES[ME]}:8008/patroni")["state"] == "creating replica"
             except urllib.error.HTTPError as e:
                 r["copying"] = json.loads(e.read())["state"] == "creating replica"
             except Exception:
@@ -175,11 +278,25 @@ def report():
                 r["lag"] = dict(x.split("|") for x in psql(
                     "SELECT application_name, pg_wal_lsn_diff(pg_current_wal_lsn(), flush_lsn)::bigint FROM pg_stat_replication "
                     "WHERE NOT pg_is_in_recovery() AND state = 'streaming'").split())
+                if r["leader"]:
+                    # A repaired standby can wait for the first bytes of a new WAL file before it opens, and an idle leader
+                    # never writes them. So write a harmless record while a standby has just connected.
+                    psql("SELECT pg_logical_emit_message(false, 'pgha', '', true) FROM pg_stat_replication "
+                         "WHERE backend_start > now() - interval '1 minute' LIMIT 1")
             except Exception:
                 pass
-            if last_error and time.time() - last_error["t"] < 30:
+            if time.time() - last_error.get("t", 0) < 30:
                 r["error"] = last_error["line"]
-            etcd("kv/put", {"key": b64("/pgha/site/" + ME), "value": b64(json.dumps(r))}, 3)
+            if r.get("leader"):
+                r["backup"] = dict(backup_state)
+                # Asked here, since a backup can keep the other thread busy for hours.
+                fails = psql("SELECT coalesce(last_failed_time > coalesce(last_archived_time, 'epoch'), false), "
+                             "extract(epoch FROM last_archived_time)::bigint FROM pg_stat_archiver").split("|")
+                if len(fails) == 2:
+                    r["backup"].update(archive_fails=fails[0] == "t", archived=int(fails[1] or 0))
+            if os.path.exists(COPY_INFO) and subprocess.run([BIN + "/pg_isready", "-q", "-p", "5433"]).returncode == 0:
+                r["copy"] = json.load(open(COPY_INFO))["of"]
+            put("/pgha/site/" + ME, json.dumps(r), 3)
         except Exception as e:
             print("pgha: can't store this site's report:", e, flush=True)
         time.sleep(3)
@@ -190,7 +307,9 @@ def run():
     os.makedirs(ETCD, mode=0o700, exist_ok=True)
     subprocess.run(["chown", "postgres:postgres", BASE, BASE + "/18"])
     subprocess.run(["chown", "-R", "postgres:postgres", ETCD])
+    write_tls()
     write_patroni()
+    write_pgbackrest()
     procs, stopping = {}, []
 
     def stop(*_):
@@ -223,14 +342,385 @@ def run():
         if procs["etcd"].poll() is not None:
             start("etcd", etcd_cmd)
         time.sleep(0.5)
-    start("patroni", ["patroni", YML])
+    follow_generation(start)
     threading.Thread(target=report, daemon=True).start()
+    if BACKUPS:
+        threading.Thread(target=backups, daemon=True).start()
+    paused = None
     while True:
         time.sleep(1)
+        try:  # see use_copy
+            pause = get("/pgha/pause").get("/pgha/pause")
+            if pause and not paused:
+                print("pgha: stopping the database, because it is being replaced by a copy", flush=True)
+                procs["patroni"].send_signal(signal.SIGTERM)
+                procs["patroni"].wait(120)
+            if pause and pause != paused:
+                put("/pgha/stopped/" + ME, pause)
+            if paused and not pause:
+                follow_generation(start)
+            paused = pause
+        except Exception:
+            pass
         for n, cmd in (("etcd", etcd_cmd), ("patroni", ["patroni", YML])):
-            if procs[n].poll() is not None and not stopping:
+            if procs[n].poll() is not None and not stopping and not (n == "patroni" and paused):
                 print(f"pgha: {n} exited with {procs[n].returncode}; starting it again", flush=True)
                 start(n, cmd)
+
+
+def follow_generation(start):
+    """Starts Patroni. If the database was replaced by a copy since this site last ran, its old files are removed first."""
+    mine = open(GENERATION).read() if os.path.exists(GENERATION) else ""
+    while True:
+        try:
+            now = get("/pgha/generation").get("/pgha/generation", "")
+            if now == mine:
+                break
+            if get("/patroni/main/leader"):  # the new database runs, so the old files aren't needed any more
+                print("pgha: the database was replaced by a copy; removing the old files", flush=True)
+                shutil.rmtree(DATA, ignore_errors=True)
+                set_generation(now)
+                break
+        except Exception:
+            pass
+        time.sleep(1)
+    start("patroni", ["patroni", YML])
+
+
+def set_generation(g):
+    with open(GENERATION, "w") as f:
+        f.write(g)
+
+
+# ---- backups ----
+# pgBackRest keeps encrypted backups and every WAL segment in one place that all sites can reach: an S3 bucket or a shared
+# folder. The leader does the work, whichever site that is.
+
+def write_pgbackrest():
+    if not BACKUPS:
+        return
+    if len(conf.get("BACKUP_KEY", "")) < 32:
+        sys.exit("pgha: set BACKUP_KEY in /etc/pgha.conf; `pgha key` prints new ones. Keep a copy outside these servers")
+    to = conf["BACKUP_TO"]
+    o = {"repo1-cipher-type": "aes-256-cbc", "repo1-cipher-pass": conf["BACKUP_KEY"], "repo1-bundle": "y", "repo1-block": "y",
+         "repo1-retention-full-type": "time", "repo1-retention-full": conf.get("BACKUP_KEEP_DAYS", "14"),
+         "compress-type": "zst", "start-fast": "y", "process-max": "2", "io-timeout": "15",
+         "archive-timeout": "150",  # Postgres waits up to a minute between its tries to archive "log-level-console": "warn",
+         "log-level-file": "off", "lock-path": BASE + "/pgbackrest-lock",
+         # If the storage is away for long, WAL is dropped before it fills the leader's disk. fill_wal then notices the hole.
+         "archive-push-queue-max": conf.get("BACKUP_QUEUE_GB", "8") + "GB"}
+    if to.startswith("s3://"):
+        bucket, _, path = to[5:].partition("/")
+        host, _, port = conf["BACKUP_S3_ENDPOINT"].partition(":")
+        o.update({"repo1-type": "s3", "repo1-s3-bucket": bucket, "repo1-path": "/" + path, "repo1-s3-endpoint": host,
+                  "repo1-storage-port": port or "443", "repo1-s3-region": conf.get("BACKUP_S3_REGION", "us-east-1"),
+                  "repo1-s3-key": conf["BACKUP_S3_KEY"], "repo1-s3-key-secret": conf["BACKUP_S3_SECRET"],
+                  "repo1-s3-uri-style": "path"})
+        if conf.get("BACKUP_S3_CA"):
+            o["repo1-storage-ca-file"] = conf["BACKUP_S3_CA"]
+    else:
+        o["repo1-path"] = to
+    with open(BR_CONF, "w", opener=lambda p, f: os.open(p, f, 0o600)) as f:
+        f.write("[global]\n" + "".join(f"{k}={v}\n" for k, v in o.items()) + f"[main]\npg1-path={DATA}\n")
+    shutil.chown(BR_CONF, "postgres", "postgres")
+    # (pgBackRest insists that the archive command has its name in it.)
+    # When the storage hangs, only one try in 20 s waits for it. Patroni archives file by file before an old leader may
+    # rejoin, and would otherwise wait for each one.
+    with open(ARCHIVE, "w", opener=lambda p, f: os.open(p, f, 0o755)) as f:
+        f.write(f"""#!/bin/sh
+failed={BASE}/archive-failed
+[ -n "$(find $failed -newermt '20 seconds ago' 2>/dev/null)" ] && exit 1
+timeout 30 pgbackrest --config={BR_CONF} --stanza=main archive-push "$1" && exit 0
+touch $failed
+exit 1
+""")
+
+
+def pgbackrest(*args, timeout=None):
+    p = subprocess.run(["gosu", "postgres", "pgbackrest", "--config=" + BR_CONF, "--stanza=main", *args],
+                       capture_output=True, text=True, timeout=timeout)
+    if p.returncode:
+        out = p.stdout + p.stderr
+        for sign, meaning in (("403 (Forbidden)", "the storage refuses BACKUP_S3_KEY and BACKUP_S3_SECRET"),
+                              ("[HostConnectError]", f"can't reach the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
+                              ("[042]", f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
+                              ("[049]", f"can't reach the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
+                              ("[028]", "BACKUP_TO holds the backups of another database; to get that one back here: "
+                                        "pgha copy latest, then pgha use-copy"),
+                              ("[CryptoError]", "BACKUP_KEY isn't the one that these backups were made with")):
+            if sign in out:
+                raise RuntimeError(meaning)
+        lines = out.strip().splitlines()
+        why = next((l for l in lines if "ERROR" in l), lines[-1] if lines else "no output")
+        raise RuntimeError(re.sub(r"^.*ERROR: ", "", why)[:200])
+    return p.stdout
+
+
+def backup_list():
+    """The finished backups, oldest first."""
+    i = json.loads(pgbackrest("info", "--output=json", timeout=60) or "[]")
+    # Without an answer from the storage, pgBackRest reports success and an empty list.
+    if i and (i[0]["status"]["code"] == 99 or any(r["status"]["code"] == 99 for r in i[0].get("repo", []))):
+        raise RuntimeError(f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT') or conf['BACKUP_TO']}")
+    return [b for b in i[0].get("backup", []) if not b.get("error")] if i else []
+
+
+utc = lambda t: datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+backup_state = {}  # the leader's part of the report
+
+
+SEGMENT = 16 << 20
+
+
+def needed_wal(start, tli):
+    """The names of the WAL files that must be in the storage to restore any moment from a backup that begins with file
+    `start` until now, along the timelines that led to the current one, tli."""
+    lsn = lambda x: int(x.split("/")[0], 16) << 32 | int(x.split("/")[1], 16)
+    ends = []  # (timeline, first file number that belongs to the next timeline)
+    if tli > 1:
+        for line in open(f"{DATA}/pg_wal/{tli:08X}.history"):
+            f = line.split("\t")
+            if len(f) > 1:
+                ends.append((int(f[0]), lsn(f[1]) // SEGMENT))
+    ends.append((tli, lsn(psql("SELECT pg_current_wal_flush_lsn()")) // SEGMENT))
+    names = []
+    for n in range(int(start[8:16], 16) * 256 + int(start[16:], 16), ends[-1][1]):
+        t = next(t for t, end in ends if n < end)
+        names.append(f"{t:08X}{n // 256:08X}{n % 256:08X}")
+    return names
+
+
+def fill_wal(start):
+    """Sends WAL that the storage lacks, and returns the files that this site doesn't have either.
+
+    Postgres leaves such holes: a new leader doesn't archive what the old one wrote but didn't archive any more."""
+    tli = int(psql("SELECT timeline_id FROM pg_control_checkpoint()"))
+    tli = max([tli] + [int(f[:8], 16) for f in os.listdir(DATA + "/pg_wal") if re.fullmatch(r"[0-9A-F]{8}\.history", f)])
+    archive = "archive/main/" + json.loads(pgbackrest("info", "--output=json", timeout=60))[0]["archive"][-1]["id"]
+    have = {f[:16] for f in pgbackrest("repo-ls", archive, timeout=60).split()}
+    needed = needed_wal(start, tli)
+    for d in {n[:16] for n in needed}:
+        have |= {f[:24] for f in pgbackrest("repo-ls", f"{archive}/{d}", timeout=60).split() if f[24:25] == "-"}  # not .partial or .backup
+    lost = []
+    for f in [f"{t:08X}.history" for t in range(2, tli + 1)] + needed:
+        path = f"{DATA}/pg_wal/{f}"
+        if f in have or os.path.exists(f"{DATA}/pg_wal/archive_status/{f}.ready"):  # Postgres will send the latter itself
+            continue
+        if not os.path.exists(path):
+            lost.append(f)
+            continue
+        print(f"pgha: sending {f}, which the backup storage lacks", flush=True)
+        try:
+            pgbackrest("archive-push", path, timeout=60)
+        except RuntimeError as e:
+            if "[045]" not in str(e):  # 045: it has arrived in the meantime
+                raise
+    return [f for f in lost if ".history" not in f]
+
+
+def due(done, now):
+    """Returns the type of the backup to take now, or None. Daily after BACKUP_AT (UTC), and a full one every week."""
+    full = [b for b in done if b["type"] == "full"]
+    if not full:
+        return "full"
+    h, m = map(int, conf.get("BACKUP_AT", "02:00").split(":"))
+    slot = now - (now - h * 3600 - m * 60) % 86400
+    if done[-1]["timestamp"]["start"] >= slot:
+        return None
+    return "full" if now - full[-1]["timestamp"]["start"] > 6.5 * 86400 else "incr"
+
+
+full_start = lambda done: max(b["timestamp"]["start"] for b in done if b["type"] == "full")
+
+
+def gaps(since):
+    """The stretches in which some moments can't be restored, as text."""
+    g = sorted((json.loads(v) for v in get("/pgha/gap/", True).values()), key=lambda g: g["until"])
+    return "".join(f", except some moments between {utc(x['from'])} and {utc(x['until'])}" for x in g if x["until"] > since)
+
+
+def backups():
+    ready, retry, checked = False, 0, 0
+    while True:
+        time.sleep(5)
+        try:
+            if psql("SELECT NOT pg_is_in_recovery()") != "t":
+                ready = False
+                backup_state.clear()
+                continue
+            if time.time() < retry:
+                continue
+            if time.time() - checked < 30 and ready and not get("/pgha/backup-now"):
+                continue
+            checked = time.time()
+            if not ready:
+                pgbackrest("stanza-create", timeout=120)
+                if os.path.exists(BASE + "/archive-failed"):
+                    os.remove(BASE + "/archive-failed")
+                ready = True
+            done = backup_list()
+            want = get("/pgha/backup-now").get("/pgha/backup-now")
+            kind = due(done, time.time())
+            lost = fill_wal(done[-1]["archive"]["start"]) if done else []
+            # A new full backup if WAL is gone for good, or if the database was replaced by a copy since the last one.
+            replaced = float(get("/pgha/generation").get("/pgha/generation", "0:").split(":")[0])
+            if lost or done and full_start(done) < replaced:
+                kind = "full"
+            if kind or want:
+                backup_state["running"] = True
+                if lost:  # stored before the backup, so that it isn't forgotten if the backup fails
+                    print(f"pgha: {len(lost)} WAL files are missing in the backups, the first is {lost[0]}", flush=True)
+                    put("/pgha/open-gap", str(done[-1]["timestamp"]["stop"]))
+                pgbackrest("backup", "--type=" + (kind or "incr"))
+                if want:
+                    etcd("kv/deleterange", {"key": b64("/pgha/backup-now")})
+                done = backup_list()
+            gap = get("/pgha/open-gap").get("/pgha/open-gap")
+            if gap and done[-1]["timestamp"]["stop"] > int(gap):
+                put(f"/pgha/gap/{gap}", json.dumps({"from": int(gap), "until": done[-1]["timestamp"]["stop"]}))
+                etcd("kv/deleterange", {"key": b64("/pgha/open-gap")})
+            first = next(b for b in done if b["type"] == "full")
+            backup_state.update(first=first["timestamp"]["stop"], last=done[-1]["timestamp"]["stop"], error=None)
+        except Exception as e:
+            backup_state["error"] = str(e)[:250]
+            retry = time.time() + 30
+        finally:
+            backup_state.pop("running", None)
+
+
+def show_backups():
+    done = backup_list()
+    if not done:
+        sys.exit("no backups yet")
+    print("finished (UTC)       type  database  stored")
+    for b in done:
+        size = lambda n: f"{n / 1e9:.1f} GB" if n > 1e9 else f"{n / 1e6:.0f} MB"
+        print(f"{utc(b['timestamp']['stop'])}  {b['type']}  {size(b['info']['size']):>8}  {size(b['info']['repository']['delta']):>6}")
+    print(f"Any moment after the first of these can be restored{gaps(done[0]['timestamp']['stop'])}: pgha copy \"<moment>\"")
+
+
+def backup_now():
+    before = len(backup_list())
+    put("/pgha/backup-now", str(time.time()))
+    print("asked the leader for a backup; waiting for it", flush=True)
+    while get("/pgha/backup-now"):
+        time.sleep(2)
+    print("done" if len(backup_list()) > before else "done, and older backups were removed")
+
+
+def stop_copy():
+    if os.path.exists(COPY + "/postmaster.pid"):
+        subprocess.run(["gosu", "postgres", BIN + "/pg_ctl", "-D", COPY, "-m", "fast", "-w", "stop"], capture_output=True)
+
+
+def drop_copy():
+    stop_copy()
+    shutil.rmtree(COPY, ignore_errors=True)
+    if os.path.exists(COPY_INFO):
+        os.remove(COPY_INFO)
+
+
+def copy(moment, timeline=None):
+    args, done, t = ["--type=default"], backup_list(), None
+    if not done:
+        sys.exit("no backups yet")
+    if moment != "latest":
+        t = datetime.datetime.fromisoformat(moment)
+        t = t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+        moment = t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f+00")
+        if t.timestamp() < min(b["timestamp"]["stop"] for b in done):
+            sys.exit("that is before the oldest backup; see `pgha backups`")
+        args = ["--type=time", "--target=" + moment, "--target-action=promote"]
+        # Was it a moment that `pgha use-copy` has since replaced? Then it's on the old timeline.
+        for r in map(json.loads, get("/pgha/replaced/", True).values()):
+            if r["from"] and r["from"] < t.timestamp() < r["until"]:
+                timeline = str(r["timeline"])
+    if timeline:
+        args.append("--target-timeline=" + timeline)
+        if not t:
+            old = [b for b in done if int(b["archive"]["start"][:8], 16) <= int(timeline)]
+            if not old:
+                sys.exit(f"there are no backups from timeline {timeline} any more")
+            args.append("--set=" + old[-1]["label"])
+    need, free = done[-1]["info"]["size"], shutil.disk_usage(BASE).free
+    if need * 1.1 > free:
+        sys.exit(f"the copy needs {need >> 20} MB, and this site has {free >> 20} MB free")
+    drop_copy()
+    print("copying from the backups", flush=True)
+    os.makedirs(COPY, mode=0o700)
+    shutil.chown(COPY, "postgres", "postgres")
+    pgbackrest("restore", "--pg1-path=" + COPY, "--archive-mode=off", *args)
+    print("replaying changes up to that moment", flush=True)
+    # The copy must never archive, follow a leader or wait for a standby.
+    opts = "-c port=5433 -c archive_mode=off -c synchronous_standby_names= -c primary_conninfo= -c primary_slot_name= -c cluster_name=copy"
+    log = COPY + "/copy.log"
+    subprocess.run(["gosu", "postgres", BIN + "/pg_ctl", "-D", COPY, "-l", log, "-W", "-o", opts, "start"], capture_output=True)
+    time.sleep(1)
+    while True:
+        try:
+            if psql("SELECT pg_is_in_recovery()", 5433) == "f":
+                break
+        except subprocess.TimeoutExpired:
+            pass
+        if subprocess.run(["gosu", "postgres", BIN + "/pg_ctl", "-D", COPY, "status"], capture_output=True).returncode:
+            tail = [l for l in open(log, errors="replace") if "FATAL" in l or "PANIC" in l][-1:] or ["see " + log]
+            if "before configured recovery target" in tail[0]:
+                sys.exit("nothing was changed after that moment, or its changes aren't in the backups yet; use an earlier one, or latest")
+            sys.exit("the copy didn't start: " + tail[0].strip())
+        time.sleep(0.5)
+    with open(COPY_INFO, "w") as f:
+        json.dump({"of": moment, "t": t.timestamp() if t else None}, f)
+    last = psql("SELECT pg_last_xact_replay_timestamp() AT TIME ZONE 'UTC'", 5433)
+    print(f"ready: port 5433 at site {ME} has the database as of {moment}; its last change is from {last or 'before the backup'} UTC")
+
+
+def use_copy():
+    """Every site stops its database, this one puts the copy in its place, and the others then copy it from here."""
+    if not os.path.exists(COPY_INFO):
+        sys.exit("there is no copy at this site; make one with `pgha copy`")
+    moment = json.load(open(COPY_INFO))["t"]
+    now = [s for s in SITES if any(answers(s).values())]
+    if len(now) < 2:
+        sys.exit("at least two sites must work")
+    tli = lambda port: int(psql("SELECT timeline_id FROM pg_control_checkpoint()", port))
+    ident = lambda port: psql("SELECT system_identifier FROM pg_control_system()", port)
+    same = ident(5432) == ident(5433)  # not after the loss of all sites, when the database here is a new empty one
+    psql("CHECKPOINT", 5433)
+    old = tli(5432)
+    if same and tli(5433) < old:
+        sys.exit("the leader has changed since this copy was made; make it again")
+    for k in psql("SELECT name FROM pg_settings WHERE name ~ '^recovery_target' OR name IN ('restore_command', 'archive_mode')", 5433).split():
+        psql(f"ALTER SYSTEM RESET {k}", 5433)
+    gen = f"{time.time():.0f}:{uuid.uuid4().hex[:8]}"
+    put("/pgha/pause", gen)
+    try:
+        print("stopping the database at every site", flush=True)
+        end = time.time() + 150
+        while not all(get("/pgha/stopped/" + s).get("/pgha/stopped/" + s) == gen for s in now):
+            if time.time() > end:
+                raise RuntimeError("a site didn't stop its database")
+            time.sleep(0.5)
+        stop_copy()
+        if os.path.exists(COPY + "/postmaster.pid"):
+            raise RuntimeError("the copy didn't stop")
+        shutil.rmtree(DATA, ignore_errors=True)
+        os.rename(COPY, DATA)
+        os.remove(COPY_INFO)
+        set_generation(gen)
+        # In one step: forget the old database, keep Patroni's settings, and let every site go on.
+        drop = [{"requestDeleteRange": {"key": b64("/patroni/main/" + k), "range_end": b64("/patroni/main/" + k + "~")}}
+                for k in ("initialize", "leader", "history", "status", "sync", "failover", "members/")]
+        etcd("kv/txn", {"success": drop + [{"requestPut": {"key": b64("/pgha/generation"), "value": b64(gen)}},
+                                           {"requestPut": {"key": b64(("/pgha/replaced/" if same else "/pgha/began/") + gen), "value": b64(json.dumps(
+                                               {"from": moment, "until": time.time(), "timeline": old}))}},
+                                           {"requestDeleteRange": {"key": b64("/pgha/pause")}}]}, 10)
+    except Exception as e:
+        etcd("kv/deleterange", {"key": b64("/pgha/pause")}, 10)
+        sys.exit(f"stopped, and the old database runs again: {e}")
+    print("starting it with the copy", flush=True)
+    while not get("/patroni/main/leader"):
+        time.sleep(0.5)
+    print("done; the other sites are copying it now." + (f" To look at what was replaced: pgha copy latest {old}" if same else ""))
 
 
 # ---- status ----
@@ -243,10 +733,23 @@ def status():
         reports = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True).items()}
     except Exception:
         problems.append("etcd has no majority: at least two sites are down or cut off, so no writes are accepted")
+    try:
+        if get("/pgha/pause"):
+            problems.append("the database is stopped, because `pgha use-copy` is replacing it")
+    except Exception:
+        pass
     fresh = {s: r for s, r in reports.items() if now - r["t"] < 15}
     fresh.setdefault(ME, {})["sees"] = here
+    if sum(bool(v.get("wrong key")) for v in here.values()) > 1:
+        problems.append(f"site {ME}: CLUSTER_KEY in /etc/pgha.conf differs from the other sites")
     for s in SITES:
         seen = {o: r["sees"][s] for o, r in fresh.items() if o != s and s in r.get("sees", {})}
+        if any(v.get("wrong key") for v in seen.values()):
+            if s != ME and all(here[o].get("wrong key") or not any(here[o].values()) for o in SITES if o != ME) and len(SITES) > 2 \
+                    and sum(bool(v.get("wrong key")) for v in here.values()) > 1:
+                continue  # this site is the odd one; reported below
+            problems.append(f"site {s}: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites")
+            continue
         blind = [o for o, v in seen.items() if not any(v.values())]
         r = fresh.get(s)
         if seen and len(blind) == len(seen):
@@ -277,10 +780,35 @@ def status():
         for s, lag in fresh[l].get("lag", {}).items():
             if int(lag) > int(conf.get("LAG_ALERT_MB", 16)) << 20:
                 problems.append(f"site {s}: its Postgres is {int(lag) >> 20} MB behind the leader")
+    for l in leaders if len(leaders) == 1 else []:
+        b = fresh[l].get("backup") or {}
+        if not BACKUPS:
+            continue
+        if b.get("error"):
+            problems.append(f"backups: failing at the leader, site {l}: {b['error']}")
+        elif b.get("archive_fails"):
+            problems.append(f"backups: the leader, site {l}, can't send changes to the storage")
+        elif b.get("last") and now - b["last"] > 26 * 3600:
+            problems.append(f"backups: the last one is from {utc(b['last'])} UTC")
     for s in SITES:
         r = fresh.get(s, {})
         role = "leader" if r.get("leader") else "standby, up to date" if r.get("streaming") else "not working"
         print(f"site {s} ({SITES[s]}): {role}" + (f", disk {r['disk']}% full" if "disk" in r else ""))
+    b = next((fresh[l].get("backup") or {} for l in leaders), {})
+    if not BACKUPS:
+        print("backups: off; set BACKUP_TO to turn them on")
+    elif b.get("last"):
+        try:
+            except_for = gaps(b["first"])
+        except Exception:
+            except_for = ""
+        print(f"backups: can restore {utc(b['first'])} to {utc(b['archived'])} UTC{except_for}, last backup {utc(b['last'])}"
+              + (", another is running" if b.get("running") else ""))
+    elif b:
+        print("backups: " + ("the first one is running" if b.get("running") else "none yet"))
+    for s, r in fresh.items():
+        if r.get("copy"):
+            print(f"site {s}: a copy of the database from {r['copy']} runs on port 5433")
     print("\n".join(["PROBLEMS:"] + ["  " + p for p in problems]) if problems else "all good")
     sys.exit(bool(problems))
 
@@ -298,5 +826,24 @@ elif cmd == ["status"]:
     status()
 elif cmd[0] == "switch" and len(cmd) == 2 and cmd[1] in SITES:
     switch(cmd[1])
+elif cmd == ["ca"]:
+    with tempfile.TemporaryDirectory() as tmp:
+        make_ca(tmp)
+        print(open(tmp + "/ca.crt").read(), end="")
+elif cmd[0] in ("backup", "backups", "copy", "drop-copy", "use-copy") and not BACKUPS:
+    sys.exit("backups are off; set BACKUP_TO in /etc/pgha.conf")
+elif cmd == ["backup"]:
+    backup_now()
+elif cmd == ["backups"]:
+    show_backups()
+elif cmd[0] == "copy" and len(cmd) in (2, 3):
+    copy(*cmd[1:])
+elif cmd == ["drop-copy"]:
+    drop_copy()
+elif cmd == ["use-copy", "--yes"]:
+    use_copy()
+elif cmd == ["use-copy"]:
+    sys.exit("This replaces the database at every site with the copy on port 5433 and disconnects all apps.\n"
+             "Changes made since then stay only in the backups. To do it: pgha use-copy --yes")
 else:
     sys.exit(__doc__)

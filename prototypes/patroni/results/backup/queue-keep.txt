@@ -1,0 +1,12 @@
+== queue, leader a
+WAL files dropped: 48
+1808 MB in pg_wal
+status: all good after 1 tries
+storage back at 2026-12-29 09:04:26
+finished (UTC)       type  database  stored
+2026-12-29 09:02:16  full     24 MB    3 MB
+Any moment after the first of these can be restored: pgha copy "<moment>"
+files sent again from the leader's disk: 77; 
+PASS: status names a missing stretch (no)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 09:05:14.141441 UTC
+PASS: the latest moment can be restored (100 rows, 5b14ae6c1adbd37977f1fea86f01ab7b)

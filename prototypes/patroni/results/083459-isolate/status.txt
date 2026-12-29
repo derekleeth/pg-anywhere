@@ -1,0 +1,7 @@
+status at the end of the fault:
+site a (10.77.100.11): leader, disk 15% full
+site b (10.77.100.12): standby, up to date, disk 15% full
+site c (10.77.100.13): not working
+backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:35:39 UTC, last backup 2026-12-29 08:31:46
+PROBLEMS:
+  site c: nothing there answers; the server is down, frozen or cut off from every site

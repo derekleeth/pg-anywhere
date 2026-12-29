@@ -1,0 +1,150 @@
+patroni: 2026-12-29 06:07:42,219 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724600978481508496
+patroni:   Database cluster state: in production
+patroni:   pg_control last modified: Tue Dec 29 06:05:38 2026
+patroni:   Latest checkpoint location: 0/B159D38
+patroni:   Latest checkpoint's REDO location: 0/B14F350
+patroni:   Latest checkpoint's REDO WAL file: 00000007000000000000000B
+patroni:   Latest checkpoint's TimeLineID: 7
+patroni:   Latest checkpoint's PrevTimeLineID: 7
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:78708
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 78699
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 06:05:38 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/0
+patroni:   Min recovery ending loc's timeline: 0
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: dceada9e3b168eb5c232f3ccfcda94103e9a23b92314e22f7eb0db7b930915b6
+patroni: 
+patroni: 2026-12-29 06:07:42,384 INFO: doing crash recovery in a single user mode
+patroni: 2026-12-29 06:07:43,029 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:43,191 INFO: doing crash recovery in a single user mode in progress
+patroni: 2026-12-29 06:07:43,246 WARNING: Postgresql is not running.
+patroni: 2026-12-29 06:07:43,246 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:43,248 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724600978481508496
+patroni:   Database cluster state: shut down
+patroni:   pg_control last modified: Tue Dec 29 06:07:43 2026
+patroni:   Latest checkpoint location: 0/D000028
+patroni:   Latest checkpoint's REDO location: 0/D000028
+patroni:   Latest checkpoint's REDO WAL file: 00000007000000000000000D
+patroni:   Latest checkpoint's TimeLineID: 7
+patroni:   Latest checkpoint's PrevTimeLineID: 7
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:102588
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 0
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 06:07:43 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/0
+patroni:   Min recovery ending loc's timeline: 0
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: dceada9e3b168eb5c232f3ccfcda94103e9a23b92314e22f7eb0db7b930915b6
+patroni: 
+patroni: 2026-12-29 06:07:43,248 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:43,250 INFO: Local timeline=7 lsn=0/D000028
+patroni: 2026-12-29 06:07:43,408 INFO: primary_timeline=8
+patroni: 2026-12-29 06:07:43,423 INFO: primary: history=4	0/9119660	no recovery target specified
+patroni: 5	0/A43E4E8	no recovery target specified
+patroni: 6	0/B0E6C40	no recovery target specified
+patroni: 7	0/C26ABF8	no recovery target specified
+patroni: 2026-12-29 06:07:43,527 INFO: running pg_rewind from a
+patroni: 2026-12-29 06:07:43,552 INFO: Trying to archive 00000007000000000000000C: pgbackrest --config=/var/lib/postgresql/pgbackrest.conf --stanza=main archive-push /var/lib/postgresql/18/docker/pg_wal/00000007000000000000000C
+patroni: 2026-12-29 06:07:48,030 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:48,168 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:07:53,031 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:53,168 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:07:53,168 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:53,308 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:07:58,025 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:07:58,164 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:03,025 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:03,309 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:03,310 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:03,407 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:08,310 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:08,448 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:13,026 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:13,168 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:18,026 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:18,171 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:18,172 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:18,313 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:23,172 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:23,312 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:28,029 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:28,172 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:33,029 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:33,169 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:38,029 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:38,168 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 06:08:43,029 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:08:43,168 INFO: running pg_rewind from a in progress

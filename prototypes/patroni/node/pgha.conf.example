@@ -1,0 +1,21 @@
+# /etc/pgha.conf: the one file per site. Only SITE differs between sites. Keep it private, and keep a copy elsewhere.
+SITE=a
+SITES="a@192.0.2.11 b@192.0.2.12 c@192.0.2.13"
+# The site that creates the database the first time, and sites that should lead only when no other can.
+HOME=a
+LAST_RESORT="c"
+# From where servers and apps may connect to Postgres.
+ALLOW=192.0.2.0/24
+# `pgha key` prints both keys.
+CLUSTER_KEY=
+BACKUP_KEY=
+
+# Backups. Without BACKUP_TO they are off. The storage must not be at one of the sites.
+BACKUP_TO=s3://bucket/folder
+BACKUP_S3_ENDPOINT=s3.example.com
+BACKUP_S3_REGION=us-east-1
+BACKUP_S3_KEY=
+BACKUP_S3_SECRET=
+BACKUP_KEEP_DAYS=14
+# When the daily backup starts, in UTC.
+BACKUP_AT=02:00

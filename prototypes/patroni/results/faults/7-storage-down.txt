@@ -1,0 +1,15 @@
+## 7. Backup storage down
+at a:
+  site a (10.77.100.11): standby, up to date, disk 16% full
+  site b (10.77.100.12): leader, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:54:27 UTC, last backup 2026-12-29 08:53:26
+  PROBLEMS:
+    backups: failing at the leader, site b: no answer from the storage at 10.77.100.31
+at b:
+  site a (10.77.100.11): standby, up to date, disk 16% full
+  site b (10.77.100.12): leader, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:54:27 UTC, last backup 2026-12-29 08:53:26
+  PROBLEMS:
+    backups: failing at the leader, site b: no answer from the storage at 10.77.100.31
