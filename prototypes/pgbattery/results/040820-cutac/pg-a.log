@@ -1,0 +1,200 @@
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:19.210434Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 3, [1;32mleader_timeline[0m[32m: 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T04:08:19.302502Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:08:19.302 UTC [1492] LOG:  started streaming WAL from primary at 0/5000000 on timeline 7[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:19.612870Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:08:19.612 UTC [1492] LOG:  replication terminated by primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:19.612910Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:08:19.612 UTC [1492] DETAIL:  End of WAL reached on timeline 7 at 0/597D5C0.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:19.643828Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:08:19.643 UTC [1473] LOG:  new target timeline is 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:19.705569Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:08:19.705 UTC [1492] LOG:  restarted WAL streaming at 0/5000000 on timeline 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:08:35.315935Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: true, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T04:08:38.003207Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:38.003262Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:39.423609Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:39.423695Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:40.889154Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:40.889204Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:42.288167Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:42.288226Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:44.131159Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:44.131229Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:45.764963Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:45.765019Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:47.634442Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:47.634498Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:49.417810Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:49.417858Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:50.836058Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:50.836120Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:52.650396Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:52.650453Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:54.530695Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:54.530756Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:55.689950Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:55.690006Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:57.367526Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:57.367568Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:08:58.368583Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:08:58.368632Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:00.176555Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:00.176609Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:01.344263Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:01.344312Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:02.592315Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:02.592353Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:04.150935Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:04.150987Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:05.437895Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:05.437941Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:06.577306Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:06.577361Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:07.895818Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:07.895873Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:09.534382Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:09.534438Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:10.946285Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:10.946337Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:12.892485Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:12.892540Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:14.192215Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:14.192264Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:15.698645Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T04:09:15.698689Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T04:09:18.366047Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 41.80051394, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T04:09:18.366101Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mLeader changed, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:675
+
+  [2m2026-12-29T04:09:18.566216Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T04:09:18.700098Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mtimeout while requesting pre-vote: timeout after 1s when PreVote 1->3; the request stays in flight until it ends[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1747
+
+  [2m2026-12-29T04:09:34.444868Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 04:09:34.444 UTC [1492] FATAL:  terminating walreceiver due to timeout[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T04:09:34.445053Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:34.445 UTC [1473] LOG:  invalid record length at 0/5BD6EE8: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:34.606379Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:34.606 UTC [1675] LOG:  started streaming WAL from primary at 0/5000000 on timeline 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+

@@ -1,0 +1,200 @@
+
+  [2m2026-12-29T03:37:01.623939Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:01.623 UTC [1435] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:01.623948Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:01.623 UTC [1432] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:01.624019Z[0m [33m WARN[0m [1;33mpgbattery::governor::fence[0m[33m: [33mTerminated client backends after emergency fence, [1;33mterminated[0m[33m: "4"[0m
+    [2;3mat[0m src/governor/fence.rs:289
+
+  [2m2026-12-29T03:37:03.724069Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:03.723 UTC [1448] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:03.724109Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:03.723 UTC [1450] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:03.724108Z[0m [33m WARN[0m [1;33mpgbattery::governor::fence[0m[33m: [33mTerminated client backends after emergency fence, [1;33mterminated[0m[33m: "4"[0m
+    [2;3mat[0m src/governor/fence.rs:289
+
+  [2m2026-12-29T03:37:03.724118Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:03.723 UTC [1449] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:03.724123Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:03.724 UTC [1451] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:03.924002Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::opening[0m[32m: [32mPrimary stays closed to clients, [1;32mreason[0m[32m: CommitsUnheld[0m
+    [2;3mat[0m src/governor/reconciler/opening.rs:79
+
+  [2m2026-12-29T03:37:04.610715Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:37:04.644030Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mThis node lost leadership, [1;32mnode_id[0m[32m: 2, [1;32mnew_leader[0m[32m: None[0m
+    [2;3mat[0m src/governor/raft.rs:669
+
+  [2m2026-12-29T03:37:08.306994Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:37:08.307050Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Failed to connect to 10.77.100.13:5433: Invalid argument (os error 22); source: Invalid argument (os error 22), target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T03:37:14.228381Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 9.584356023, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T03:37:14.228435Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mLeader changed, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:675
+
+  [2m2026-12-29T03:37:14.237792Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:14.237 UTC [679] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:14.238213Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:14.238 UTC [679] LOG:  parameter "synchronous_standby_names" changed to "FIRST 1 (pgbattery_no_standby)"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:14.339696Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::replication[0m[32m: [32mUpdated synchronous_standby_names (reload confirmed), [1;32mnames[0m[32m: FIRST 1 (pgbattery_no_standby)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/replication.rs:557
+
+  [2m2026-12-29T03:37:14.348680Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 28, [1;32manswer[0m[32m: Settled(Some(WalEnd { timeline: 22, lsn: 1040443704 }))[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:37:14.377464Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:37:15.257404Z[0m [33m WARN[0m [1;33mpgbattery::governor::network[0m[33m: [33mRPC connection error, [1;33mpeer_addr[0m[33m: 10.77.100.11:40874, [1;33merror[0m[33m: I/O error: Connection reset by peer (os error 104)[0m
+    [2;3mat[0m src/governor/network.rs:511
+
+  [2m2026-12-29T03:37:16.066885Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mDemoting to replica, [1;32mnew_leader[0m[32m: 10.77.100.13:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1000
+
+  [2m2026-12-29T03:37:16.210296Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 22, [1;32mleader_timeline[0m[32m: 23[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T03:37:16.352394Z[0m [33m WARN[0m [1;33mpgbattery_supervisor::process::standing[0m[33m: [33mThis node's WAL runs past the leader's history, [1;33mleader[0m[33m: 10.77.100.13:5434, [1;33mheld[0m[33m: WalEnd { timeline: 22, lsn: 1040443704 }, [1;33mfork[0m[33m: WalEnd { timeline: 22, lsn: 1040443280 }[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/standing.rs:193
+
+  [2m2026-12-29T03:37:16.356468Z[0m [33m WARN[0m [1;33mpgbattery_supervisor::process::rewind[0m[33m: [33mDiscarding local WAL past the fork with pg_rewind, [1;33mlocal_lsn[0m[33m: 1040443704, [1;33mfork[0m[33m: WalEnd { timeline: 22, lsn: 1040443280 }, [1;33mdivergence_bytes[0m[33m: 424, [1;33mpadding[0m[33m: 0, [1;33masync_through[0m[33m: 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/rewind.rs:388
+
+  [2m2026-12-29T03:37:16.493937Z[0m [33m WARN[0m [1;33mpgbattery_supervisor::process::clone[0m[33m: [33mCloning the leader's data directory beside this one, to replace it, [1;33msource[0m[33m: 10.77.100.13:5434, [1;33mdata_dir[0m[33m: /var/lib/postgresql/state/data[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/clone.rs:121
+
+  [2m2026-12-29T03:37:16.640051Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::upstream[0m[32m: [32mLeft the former primary, [1;32mnew_leader[0m[32m: None[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/upstream.rs:67
+
+server signaled
+  [2m2026-12-29T03:37:16.641292Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:16.641 UTC [679] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:16.641641Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:16.641 UTC [679] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.622447Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mStopping PostgreSQL, [1;32mmode[0m[32m: "fast"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:570
+
+waiting for server to shut down....  [2m2026-12-29T03:37:18.623820Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.623 UTC [679] LOG:  received fast shutdown request[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.626357Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.626 UTC [679] LOG:  aborting any active transactions[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.626511Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:18.626 UTC [695] FATAL:  terminating connection due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:18.628873Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.628 UTC [679] LOG:  background worker "logical replication launcher" (PID 863) exited with exit code 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.629969Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.629 UTC [684] LOG:  shutting down[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.632257Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.632 UTC [684] LOG:  checkpoint starting: shutdown immediate[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.714025Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.713 UTC [684] LOG:  checkpoint complete: wrote 4225 buffers (25.8%), wrote 11 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.053 s, sync=0.009 s, total=0.084 s; sync files=9, longest=0.003 s, average=0.001 s; distance=49398 kB, estimate=49398 kB; lsn=0/3E03E938, redo lsn=0/3E03E938[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:18.722617Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:18.722 UTC [1534] FATAL:  the database system is shutting down[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:18.745593Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:18.745 UTC [679] LOG:  database system is shut down[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+ done
+server stopped
+  [2m2026-12-29T03:37:18.824559Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mPostgreSQL stopped[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:641
+
+  [2m2026-12-29T03:37:18.966367Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mStarting PostgreSQL, [1;32mdata_dir[0m[32m: /var/lib/postgresql/state/data, [1;32mport[0m[32m: 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:300
+
+  [2m2026-12-29T03:37:19.058326Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.058 UTC [1537] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.058514Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.058 UTC [1537] LOG:  listening on IPv4 address "0.0.0.0", port 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.058547Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.058 UTC [1537] LOG:  listening on IPv6 address "::", port 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.062984Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.062 UTC [1537] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5434"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.070355Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.070 UTC [1544] LOG:  database system was interrupted; last known up at 2026-12-29 03:37:17 UTC[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.079440Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:19.079 UTC [1546] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:19.122279Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:19.122 UTC [1547] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:19.222795Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:19.222 UTC [1548] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:19.287015Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:19.286 UTC [1550] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:19.322857Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:19.322 UTC [1551] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:19.363374Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.363 UTC [1544] LOG:  starting backup recovery with redo LSN 0/400002E8, checkpoint LSN 0/40000370, on timeline ID 23[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.363425Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.363 UTC [1544] LOG:  entering standby mode[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.369648Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.369 UTC [1544] LOG:  redo starts at 0/400002E8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.373470Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.373 UTC [1544] LOG:  completed backup recovery with redo LSN 0/400002E8 and end LSN 0/400B7528[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.373501Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.373 UTC [1544] LOG:  consistent recovery state reached at 0/400B7528[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.373557Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.373 UTC [1537] LOG:  database system is ready to accept read-only connections[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.541624Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.541 UTC [1552] LOG:  started streaming WAL from primary at 0/41000000 on timeline 23[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.697514Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mPostgreSQL started successfully, [1;32mdata_dir[0m[32m: /var/lib/postgresql/state/data, [1;32mport[0m[32m: 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:372
+
+server signaled
+  [2m2026-12-29T03:37:19.999865Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:19.999 UTC [1537] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:19.999957Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::clone[0m[32m: [32mRe-provisioned from the leader and restarted as a standby, [1;32msource[0m[32m: 10.77.100.13:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/clone.rs:88
+
+  [2m2026-12-29T03:37:20.000683Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:20.000 UTC [1537] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.13 port=5434 user=postgres application_name=pgbattery_node_2"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:20.001681Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:20.001 UTC [1544] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:37:20.001738Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:37:20.001 UTC [1552] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:37:20.169453Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:37:20.169 UTC [1564] LOG:  started streaming WAL from primary at 0/41000000 on timeline 23[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+

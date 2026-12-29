@@ -1,0 +1,200 @@
+  [2m2026-12-29T03:22:13.204022Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mtimeout while requesting vote: timeout after 1s when Vote 2->3; the request stays in flight until it ends[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1747
+
+  [2m2026-12-29T03:22:14.207286Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mThis node is now the leader[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:145
+
+  [2m2026-12-29T03:22:14.207321Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mRunning promotion safety check (pg_controldata)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:196
+
+  [2m2026-12-29T03:22:14.208595Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mPostgreSQL timeline info, [1;32mtimeline_id[0m[32m: 8, [1;32mredo_lsn[0m[32m: , [1;32mcheckpoint_lsn[0m[32m: 0/12001288[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:235
+
+  [2m2026-12-29T03:22:14.208928Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mTimeline difference detected (expected after pg_rewind) - proceeding with promotion, [1;32mlocal_timeline[0m[32m: 8, [1;32mreceiver_timeline[0m[32m: 11[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:250
+
+  [2m2026-12-29T03:22:14.208952Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mPromotion safety check PASSED, [1;32mtimeline_id[0m[32m: 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:259
+
+  [2m2026-12-29T03:22:14.208957Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mTimeline check passed, [1;32mtimeline_id[0m[32m: 8[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:154
+
+  [2m2026-12-29T03:22:14.209129Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mClaiming the timeline this promotion will create, [1;32mtimeline[0m[32m: 12, [1;32mterm[0m[32m: 15[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:187
+
+  [2m2026-12-29T03:22:14.232909Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler[0m[32m: [32mCommitted to cluster state, [1;32mcommand[0m[32m: ClaimTimeline { term: 15, timeline: 12 }[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:1293
+
+  [2m2026-12-29T03:22:14.338041Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mThis node is now the leader[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:145
+
+  [2m2026-12-29T03:22:14.338075Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mRunning promotion safety check (pg_controldata)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:196
+
+  [2m2026-12-29T03:22:14.339207Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mPostgreSQL timeline info, [1;32mtimeline_id[0m[32m: 8, [1;32mredo_lsn[0m[32m: , [1;32mcheckpoint_lsn[0m[32m: 0/12001288[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:235
+
+  [2m2026-12-29T03:22:14.339574Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mTimeline difference detected (expected after pg_rewind) - proceeding with promotion, [1;32mlocal_timeline[0m[32m: 8, [1;32mreceiver_timeline[0m[32m: 11[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:250
+
+  [2m2026-12-29T03:22:14.339600Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::controldata[0m[32m: [32mPromotion safety check PASSED, [1;32mtimeline_id[0m[32m: 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/controldata.rs:259
+
+  [2m2026-12-29T03:22:14.339605Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mTimeline check passed, [1;32mtimeline_id[0m[32m: 8[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:154
+
+  [2m2026-12-29T03:22:14.365979Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mPromoting standby to primary[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:328
+
+  [2m2026-12-29T03:22:14.371598Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.371 UTC [1781] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.372455Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.372 UTC [1781] LOG:  parameter "synchronous_standby_names" changed to "FIRST 1 (pgbattery_node_1, pgbattery_node_3)"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.473322Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::replication[0m[32m: [32mUpdated synchronous_standby_names (reload confirmed), [1;32mnames[0m[32m: FIRST 1 (pgbattery_node_1, pgbattery_node_3)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/replication.rs:557
+
+waiting for server to promote....  [2m2026-12-29T03:22:14.476140Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.476 UTC [1788] LOG:  received promote request[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.476336Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:22:14.476 UTC [2261] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:22:14.476472Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.476 UTC [1788] LOG:  invalid record length at 0/1AB10F48: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.476495Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.476 UTC [1788] LOG:  redo done at 0/1AB10F20 system usage: CPU: user: 0.96 s, system: 0.95 s, elapsed: 246.29 s[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.476601Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.476 UTC [1788] LOG:  last completed transaction was at log time 2026-12-29 03:22:08.358931+00[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.521377Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.521 UTC [1788] LOG:  selected new timeline ID: 12[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.556438Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.556 UTC [1788] LOG:  archive recovery complete[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.560017Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.559 UTC [1786] LOG:  checkpoint starting: force[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:14.563531Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:14.563 UTC [1781] LOG:  database system is ready to accept connections[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+ done
+server promoted
+  [2m2026-12-29T03:22:14.576748Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mPromotion phase complete, [1;32mpromotion_secs[0m[32m: 0.101801413[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:387
+
+  [2m2026-12-29T03:22:14.576916Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mPromotion complete, now primary[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:419
+
+  [2m2026-12-29T03:22:14.576946Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::follow[0m[32m: [32mFailover total duration recorded, [1;32mtotal_secs[0m[32m: 2.136889024, [1;32mtimeline[0m[32m: Some(12)[0m
+    [2;3mat[0m src/governor/reconciler/follow.rs:218
+
+  [2m2026-12-29T03:22:14.591855Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::replication[0m[32m: [32mCreated replication slot, [1;32mslot[0m[32m: replica_1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/replication.rs:217
+
+  [2m2026-12-29T03:22:14.603892Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::replication[0m[32m: [32mCreated replication slot, [1;32mslot[0m[32m: replica_3[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/replication.rs:217
+
+  [2m2026-12-29T03:22:14.611676Z[0m [32m INFO[0m [1;32mtokio_postgres::connection[0m[32m: [32mWARNING: canceling wait for synchronous replication due to user request[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/connection.rs:351
+
+  [2m2026-12-29T03:22:14.611742Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::list_in_force[0m[32m: [32mCommits wait for the sync list, [1;32mnames[0m[32m: "FIRST 1 (pgbattery_node_1, pgbattery_node_3)"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/list_in_force.rs:78
+
+  [2m2026-12-29T03:22:14.615135Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::opening[0m[32m: [32mPrimary stays closed to clients, [1;32mreason[0m[32m: TooFewSync[0m
+    [2;3mat[0m src/governor/reconciler/opening.rs:79
+
+  [2m2026-12-29T03:22:15.126893Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.126 UTC [2455] LOG:  standby "pgbattery_node_1" is now a synchronous standby with priority 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.126948Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.126 UTC [2455] STATEMENT:  START_REPLICATION SLOT "replica_1" 0/1A000000 TIMELINE 11[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.206310Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.206 UTC [2455] LOG:  standby "pgbattery_node_1" is now a synchronous standby with priority 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.206390Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.206 UTC [2455] STATEMENT:  START_REPLICATION SLOT "replica_1" 0/1A000000 TIMELINE 12[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.317957Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.317 UTC [1781] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.318525Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.318 UTC [1781] LOG:  parameter "default_transaction_read_only" changed to "off"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.346825Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::session[0m[32m: [32mPostgreSQL read-only mode changed, [1;32mreadonly[0m[32m: false[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/session.rs:421
+
+  [2m2026-12-29T03:22:15.351755Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(2)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:22:15.373494Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler[0m[32m: [32mCommitted to cluster state, [1;32mcommand[0m[32m: PrimaryOpened { term: 15 }[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:1293
+
+  [2m2026-12-29T03:22:15.373561Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 399[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:22:15.373645Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 398[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:22:15.373656Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 396[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:22:15.373766Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 397[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:22:15.543076Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2476] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.543116Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2475] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.543190Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2479] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.543257Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2478] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.543365Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2474] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:15.543389Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:15.543 UTC [2477] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:22.203084Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Connection timeout to 10.77.100.13:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:22:22.203133Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.13:5433, target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T03:22:22.235151Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: Vote, [1;33merror[0m[33m: Connection timeout to 10.77.100.13:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:22:22.235202Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting vote, error: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.13:5433, target: 3[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T03:22:22.298046Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Connection timeout to 10.77.100.13:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:22:22.298097Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.13:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Connection timeout to 10.77.100.13:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:22:22.298278Z[0m [33m WARN[0m [1;33mopenraft::engine::handler::replication_handler[0m[33m: [33mupdate progress error: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.13:5433[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/engine/handler/replication_handler/mod.rs:473
+
+  [2m2026-12-29T03:22:24.695253Z[0m [33m WARN[0m [1;33mpgbattery::governor::network[0m[33m: [33mRPC connection error, [1;33mpeer_addr[0m[33m: 10.77.100.13:45270, [1;33merror[0m[33m: I/O error: Connection reset by peer (os error 104)[0m
+    [2;3mat[0m src/governor/network.rs:511
+
+  [2m2026-12-29T03:22:25.846397Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:25.846 UTC [1786] LOG:  checkpoint complete: wrote 3136 buffers (19.1%), wrote 29 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=11.266 s, sync=0.011 s, total=11.287 s; sync files=12, longest=0.003 s, average=0.001 s; distance=142399 kB, estimate=142399 kB; lsn=0/1C001270, redo lsn=0/1AB10F80[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:25.846440Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:25.846 UTC [1786] LOG:  checkpoint starting: immediate force wait[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:22:25.880747Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:22:25.880 UTC [1786] LOG:  checkpoint complete: wrote 72 buffers (0.4%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.006 s, total=0.035 s; sync files=4, longest=0.003 s, average=0.002 s; distance=21440 kB, estimate=130303 kB; lsn=0/1C01B938, redo lsn=0/1C0012E8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+

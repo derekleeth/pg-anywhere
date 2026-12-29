@@ -1,0 +1,13 @@
+fault: freeze  ; leader before: b, after: c; fault from 1798517515.624 to 1798517560.003; whole again after: 8 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+041143-freeze-a.csv,asyncpg,1068,0,2,2,4,0,127.3,7.15
+041143-freeze-a.csv,psycopg,1076,0,2,0,0,0,127.3,6.90
+041143-freeze-a.csv,psycopg2,1076,0,2,1,0,0,127.3,6.91
+041143-freeze-a.csv,sa-asyncpg,540,0,0,0,6,0,253.0,7.21
+041143-freeze-a.csv,sa-psycopg,878,0,0,0,0,0,158.2,7.16
+041143-freeze-b.csv,asyncpg,1007,0,2,2,36,0,19.1,43.55
+041143-freeze-b.csv,psycopg,1009,0,2,2,0,0,19.3,43.56
+041143-freeze-b.csv,psycopg2,1023,0,2,2,0,0,18.8,43.56
+041143-freeze-b.csv,sa-asyncpg,767,0,2,2,34,0,21.1,43.57
+041143-freeze-b.csv,sa-psycopg,923,0,2,2,0,0,19.9,43.56
+total lost: 0

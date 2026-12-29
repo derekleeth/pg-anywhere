@@ -1,0 +1,200 @@
+    [2;3mat[0m src/governor/roster.rs:316
+
+  [2m2026-12-29T03:38:11.041169Z[0m [33m WARN[0m [1;33mopenraft::core::heartbeat::failure_log[0m[33m: [33mid=1 target=2 heartbeat failed; until the target replies in time, failures log at debug level: no response within 250ms[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/heartbeat/failure_log.rs:31
+
+  [2m2026-12-29T03:38:20.580413Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:20.580 UTC [142] LOG:  terminating walsender process due to replication timeout[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:20.580459Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:20.580 UTC [142] STATEMENT:  START_REPLICATION SLOT "replica_2" 0/5000000 TIMELINE 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:20.791431Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:20.791519Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:20.836151Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:20.866225Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:20.866 UTC [153] LOG:  standby "pgbattery_node_3" is now a synchronous standby with priority 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:20.866257Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:20.866 UTC [153] STATEMENT:  START_REPLICATION SLOT "replica_3" 0/5000000 TIMELINE 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:21.086897Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:21.338530Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:21.589370Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:21.839904Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:22.091200Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:22.341903Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:22.593009Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:22.844023Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:23.095743Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:23.346148Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:23.597004Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:23.848930Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:24.100004Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:24.350938Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:24.603017Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:24.854778Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:25.105524Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:25.356168Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:25.607210Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:25.857931Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:26.108959Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:26.360026Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.12:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Failed to connect to 10.77.100.12:5433: Invalid argument (os error 22)[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:38:27.702294Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.702 UTC [254] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.702333Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.702 UTC [255] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.770259Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.770 UTC [327] LOG:  standby "pgbattery_node_2" is now a synchronous standby with priority 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.770331Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.770 UTC [327] STATEMENT:  START_REPLICATION SLOT "replica_2" 0/5000000 TIMELINE 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.880952Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.880 UTC [338] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.880993Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.880 UTC [350] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881017Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.880 UTC [335] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881022Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [352] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881115Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [345] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881155Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [340] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881164Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [330] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881281Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [351] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881300Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [339] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881308Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [343] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.881339Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [354] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884050Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [332] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884071Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [348] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884075Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [334] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884079Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.881 UTC [329] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884090Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [333] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884095Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [353] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884099Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [346] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884103Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [328] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884106Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [344] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884114Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [355] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.884124Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.884 UTC [347] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.886509Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.886 UTC [342] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:27.886551Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:27.886 UTC [336] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.720800Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.720 UTC [244] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.720836Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.720 UTC [244] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.737122Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.737 UTC [256] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.737153Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.737 UTC [245] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.737623Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.737 UTC [246] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.737681Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.737 UTC [257] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:38.737686Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:38:38.737 UTC [247] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:38:39.225303Z[0m [33m WARN[0m [1;33mpgbattery::governor::network[0m[33m: [33mRPC connection error, [1;33mpeer_addr[0m[33m: 10.77.100.12:45044, [1;33merror[0m[33m: I/O error: Connection reset by peer (os error 104)[0m
+    [2;3mat[0m src/governor/network.rs:511
+

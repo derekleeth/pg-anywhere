@@ -1,0 +1,54 @@
+## 4. C falls behind (its WAL receiver frozen)
+status at a:
+
+ pgbattery 0.1.0-alpha.1    HEALTHY            Term 1   2026-12-29 03:43:03 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/0C946060      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/0C946060        0B      0
+    3  10.77.100.13:9090    FOLLOWER     ASYNC      0/07054648    93.2MB      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                        Active 0   Held 0   Migrated 0
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+status at b:
+
+ pgbattery 0.1.0-alpha.1    HEALTHY            Term 1   2026-12-29 03:43:04 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/0C946060      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/0C946060        0B      0
+    3  10.77.100.13:9090    FOLLOWER     ASYNC      0/07054648    93.2MB      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                        Active 0   Held 0   Migrated 0
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+doctor at a:
+
+ pgbattery doctor
+ ─────────────────────────────────────────────────
+
+ [PASS] Node 10.77.100.11:9090 reachable (0ms)
+ [PASS] Node 10.77.100.12:9090 reachable (29ms)
+ [PASS] Node 10.77.100.13:9090 reachable (61ms)
+ [PASS] Exactly one leader elected
+ [PASS] 3 voter(s) report Raft quorum
+ [PASS] Synchronous replication in force: 1 of 1 required standbys report sync (zero data loss)
+ [WARN] Max replication lag: 93.2 MB
+        └─ High lag may indicate slow disk or network issues
+ [PASS] Reachability latency from this host: 0ms
+ [PASS] Reachability latency from this host: 29ms
+ [PASS] Reachability latency from this host: 61ms
+ [SKIP] Disk checks skipped: pgbattery nodes do not export disk metrics
+        └─ Monitor WAL/disk usage externally (e.g. node_exporter)
+ [PASS] Node 10.77.100.11:9090 runs PostgreSQL 18 (180006)
+ [PASS] Node 10.77.100.12:9090 runs PostgreSQL 18 (180006)
+ [PASS] Node 10.77.100.13:9090 runs PostgreSQL 18 (180006)
+
+ ─────────────────────────────────────────────────
+ Summary: 12pass 1warn 0fail 1skip
+
+ Cluster operational with warnings
+

@@ -1,0 +1,13 @@
+fault: dead  ; leader before: a, after: b; fault from 1798516521.222 to 1798516564.161; whole again after: 7 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+035509-dead-a.csv,asyncpg,172,0,2,2,32,0,606.1,35.85
+035509-dead-a.csv,psycopg,175,0,2,2,2,0,1056.8,12.43
+035509-dead-a.csv,psycopg2,176,0,2,2,2,0,1055.1,12.43
+035509-dead-a.csv,sa-asyncpg,122,0,2,2,32,0,246.9,35.99
+035509-dead-a.csv,sa-psycopg,152,0,2,2,2,0,1356.1,12.43
+035509-dead-b.csv,asyncpg,651,0,1,1,5,0,170.9,10.97
+035509-dead-b.csv,psycopg,387,0,0,0,3,0,182.7,11.19
+035509-dead-b.csv,psycopg2,660,0,0,0,2,0,168.3,11.19
+035509-dead-b.csv,sa-asyncpg,638,0,0,0,10,0,170.7,11.76
+035509-dead-b.csv,sa-psycopg,94,0,2,2,2,0,1382.4,13.31
+total lost: 0

@@ -1,0 +1,2 @@
+## 1. Postgres stopped at C, nothing else wrong
+whole again after 6 s

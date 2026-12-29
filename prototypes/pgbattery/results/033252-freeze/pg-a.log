@@ -1,0 +1,200 @@
+  [2m2026-12-29T03:31:33.626907Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.626 UTC [3264] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.627731Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.627 UTC [3271] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.627872Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:31:33.627 UTC [5086] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:31:33.628056Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.628 UTC [3271] LOG:  invalid record length at 0/2FC4BAF0: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.628066Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.628 UTC [3271] LOG:  waiting for WAL to become available at 0/2F002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.628157Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.628 UTC [3271] LOG:  waiting for WAL to become available at 0/2F002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+server signaled
+  [2m2026-12-29T03:31:33.628554Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.628 UTC [3264] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.629582Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:33.629 UTC [3271] LOG:  waiting for WAL to become available at 0/2F002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:33.653304Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 25, [1;32manswer[0m[32m: Settled(Some(WalEnd { timeline: 19, lsn: 801422064 }))[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:31:36.044818Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 15, [1;32mleader_timeline[0m[32m: 20[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T03:31:36.114659Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mRe-pointing standby to new primary, [1;32mnew_leader[0m[32m: 10.77.100.12:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:705
+
+server signaled
+  [2m2026-12-29T03:31:36.172486Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.172 UTC [3264] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.173006Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.172 UTC [3264] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.12 port=5434 user=postgres application_name=pgbattery_node_1"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.236750Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.236 UTC [5342] LOG:  fetching timeline history file for timeline 20 from primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.298073Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.298 UTC [5342] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 19[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.442230Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.442 UTC [5342] LOG:  replication terminated by primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.442269Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.442 UTC [5342] DETAIL:  End of WAL reached on timeline 19 at 0/2FC4BAF0.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.456807Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.456 UTC [3271] LOG:  new target timeline is 20[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:36.485726Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:31:36.485 UTC [5342] LOG:  restarted WAL streaming at 0/2F000000 on timeline 20[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:31:37.038085Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(2)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:31:37.038150Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 904[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038176Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 903[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038261Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 901[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038278Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 902[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038309Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 908[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038410Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 906[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038453Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 910[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038411Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 905[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038506Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 907[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:31:37.038419Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 909[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:05.829822Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: true, [1;32mcurrent_leader[0m[32m: Some(2)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:33:08.334307Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 1.2541398209999999, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T03:33:08.334345Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mLeader changed, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:675
+
+  [2m2026-12-29T03:33:08.339200Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::upstream[0m[32m: [32mLeft the former primary, [1;32mnew_leader[0m[32m: Some(10.77.100.13:5434)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/upstream.rs:67
+
+server signaled
+  [2m2026-12-29T03:33:08.340341Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.340 UTC [3264] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.340739Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.340 UTC [3264] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.341454Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.341 UTC [3271] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.341600Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:33:08.341 UTC [5342] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:33:08.341726Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.341 UTC [3271] LOG:  invalid record length at 0/358C76D0: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.341750Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.341 UTC [3271] LOG:  waiting for WAL to become available at 0/35002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.341766Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.341 UTC [3271] LOG:  waiting for WAL to become available at 0/35002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+server signaled
+  [2m2026-12-29T03:33:08.342077Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.342 UTC [3264] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.342925Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:08.342 UTC [3271] LOG:  waiting for WAL to become available at 0/35002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:08.364141Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 26, [1;32manswer[0m[32m: Settled(Some(WalEnd { timeline: 20, lsn: 898397904 }))[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:33:10.823090Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 15, [1;32mleader_timeline[0m[32m: 21[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T03:33:10.958276Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mRe-pointing standby to new primary, [1;32mnew_leader[0m[32m: 10.77.100.13:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:705
+
+server signaled
+  [2m2026-12-29T03:33:10.971662Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:10.971 UTC [3264] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:10.972618Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:10.972 UTC [3264] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.13 port=5434 user=postgres application_name=pgbattery_node_1"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.101560Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.101 UTC [5590] LOG:  fetching timeline history file for timeline 21 from primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.207947Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.207 UTC [5590] LOG:  started streaming WAL from primary at 0/35000000 on timeline 20[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.517837Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.517 UTC [5590] LOG:  replication terminated by primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.517880Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.517 UTC [5590] DETAIL:  End of WAL reached on timeline 20 at 0/358C76D0.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.548859Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.548 UTC [3271] LOG:  new target timeline is 21[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:11.610864Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:33:11.610 UTC [5590] LOG:  restarted WAL streaming at 0/35000000 on timeline 21[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:33:12.080656Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:33:12.081159Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 943[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081225Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 942[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081334Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 954[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081353Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 953[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081430Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 940[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081453Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 951[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081567Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 945[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081645Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 950[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081673Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 952[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:33:12.081781Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 955[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+

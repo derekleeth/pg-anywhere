@@ -1,0 +1,200 @@
+
+  [2m2026-12-29T03:48:55.943694Z[0m [33m WARN[0m [1;33mpgbattery::governor::reconciler[0m[33m: [33mCould not start this standby to tell the leader what it holds, [1;33merror[0m[33m: PostgreSQL refused to open the data directory: no PostgreSQL database at /var/lib/postgresql/state/data[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:640
+
+  [2m2026-12-29T03:48:55.943781Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 1, [1;32manswer[0m[32m: Gone(None)[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:48:55.944281Z[0m [33m WARN[0m [1;33mpgbattery::governor::reconciler[0m[33m: [33mCould not start this standby to tell the leader what it holds, [1;33merror[0m[33m: PostgreSQL refused to open the data directory: no PostgreSQL database at /var/lib/postgresql/state/data[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:640
+
+  [2m2026-12-29T03:48:56.132657Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mRemoved node from ClusterState (no longer in membership), [1;32mnode_id[0m[32m: 2[0m
+    [2;3mat[0m src/governor/raft.rs:1392
+
+  [2m2026-12-29T03:48:56.132720Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mRemoved node from ClusterState (no longer in membership), [1;32mnode_id[0m[32m: 3[0m
+    [2;3mat[0m src/governor/raft.rs:1392
+
+  [2m2026-12-29T03:48:56.136442Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 1, [1;32mnodes[0m[32m: 1, [1;32mlog_index[0m[32m: 0, [1;32mis_joint[0m[32m: false[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:48:56.210478Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 1, [1;32mnodes[0m[32m: 2, [1;32mlog_index[0m[32m: 9, [1;32mis_joint[0m[32m: false[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:48:56.212396Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 1, [1;32mnodes[0m[32m: 3, [1;32mlog_index[0m[32m: 12, [1;32mis_joint[0m[32m: false[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:48:56.369677Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(1)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:48:56.660753Z[0m [33m WARN[0m [1;33mpgbattery_supervisor::process::clone[0m[33m: [33mCloning the leader's data directory beside this one, to replace it, [1;33msource[0m[33m: 10.77.100.11:5434, [1;33mdata_dir[0m[33m: /var/lib/postgresql/state/data[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/clone.rs:121
+
+  [2m2026-12-29T03:48:59.822029Z[0m [33m WARN[0m [1;33mpgbattery_supervisor::process::config_files[0m[33m: [33mpg_auth_mode is 'trust': any client that can reach the PostgreSQL port has unauthenticated superuser access — run the cluster on an isolated network[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/config_files.rs:330
+
+  [2m2026-12-29T03:48:59.838671Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mStarting PostgreSQL, [1;32mdata_dir[0m[32m: /var/lib/postgresql/state/data, [1;32mport[0m[32m: 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:300
+
+  [2m2026-12-29T03:48:59.878020Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:48:59.877 UTC [69] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:48:59.878183Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:48:59.878 UTC [69] LOG:  listening on IPv4 address "0.0.0.0", port 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:48:59.878220Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:48:59.878 UTC [69] LOG:  listening on IPv6 address "::", port 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:48:59.883624Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:48:59.883 UTC [69] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5434"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:48:59.890106Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:48:59.890 UTC [76] LOG:  database system was interrupted; last known up at 2026-12-29 03:48:57 UTC[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:48:59.949478Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:48:59.949 UTC [78] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:48:59.963449Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:48:59.963 UTC [79] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:49:00.063412Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:49:00.063 UTC [80] FATAL:  the database system is starting up[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:49:00.134518Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.134 UTC [76] LOG:  starting backup recovery with redo LSN 0/3000028, checkpoint LSN 0/3000080, on timeline ID 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.134580Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.134 UTC [76] LOG:  entering standby mode[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.141855Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.141 UTC [76] LOG:  redo starts at 0/3000028[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.144807Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.144 UTC [76] LOG:  completed backup recovery with redo LSN 0/3000028 and end LSN 0/4000050[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.144844Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.144 UTC [76] LOG:  consistent recovery state reached at 0/4000050[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.144936Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.144 UTC [69] LOG:  database system is ready to accept read-only connections[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.164267Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mPostgreSQL started successfully, [1;32mdata_dir[0m[32m: /var/lib/postgresql/state/data, [1;32mport[0m[32m: 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:372
+
+  [2m2026-12-29T03:49:00.504478Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.504 UTC [81] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+server signaled
+  [2m2026-12-29T03:49:00.767736Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.767 UTC [69] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.767893Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::clone[0m[32m: [32mRe-provisioned from the leader and restarted as a standby, [1;32msource[0m[32m: 10.77.100.11:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/clone.rs:88
+
+  [2m2026-12-29T03:49:00.768358Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.768 UTC [69] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.11 port=5434 user=postgres application_name=pgbattery_node_2"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.769145Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:00.769 UTC [76] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:00.769588Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:49:00.769 UTC [81] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:49:01.129147Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:49:01.129 UTC [94] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:49:01.775882Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler[0m[32m: [32mPostgreSQL version supported, [1;32mserver_version_num[0m[32m: 180006, [1;32mmajor[0m[32m: 18[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:1400
+
+  [2m2026-12-29T03:49:02.966773Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 2, [1;32mnodes[0m[32m: 3, [1;32mlog_index[0m[32m: 14, [1;32mis_joint[0m[32m: true[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:49:03.112499Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 1, [1;32mnodes[0m[32m: 3, [1;32mlog_index[0m[32m: 15, [1;32mis_joint[0m[32m: false[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:50:25.576850Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:50:25.576 UTC [94] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:50:25.576896Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m		This probably means the server terminated abnormally[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:50:25.576901Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m		before or while processing the request.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:50:25.577097Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:25.577 UTC [76] LOG:  invalid record length at 0/529CF28: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:26.012052Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: true, [1;32mcurrent_leader[0m[32m: Some(1)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:50:29.122277Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 1.359813266, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T03:50:29.122318Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mLeader changed, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:675
+
+  [2m2026-12-29T03:50:29.127440Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::upstream[0m[32m: [32mLeft the former primary, [1;32mnew_leader[0m[32m: Some(10.77.100.13:5434)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/upstream.rs:67
+
+server signaled
+  [2m2026-12-29T03:50:29.128811Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.128 UTC [69] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.129258Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.129 UTC [69] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.130236Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.130 UTC [76] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.130273Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:50:29.130 UTC [195] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:50:29.130420Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.130 UTC [76] LOG:  waiting for WAL to become available at 0/529CF40[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.130445Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.130 UTC [76] LOG:  waiting for WAL to become available at 0/5002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+server signaled
+  [2m2026-12-29T03:50:29.131052Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.131 UTC [69] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.132013Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:29.131 UTC [76] LOG:  waiting for WAL to become available at 0/5002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:29.156534Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 2, [1;32manswer[0m[32m: Settled(Some(WalEnd { timeline: 1, lsn: 86626088 }))[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:50:31.514942Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 1, [1;32mleader_timeline[0m[32m: 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T03:50:31.807232Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mRe-pointing standby to new primary, [1;32mnew_leader[0m[32m: 10.77.100.13:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:705
+
+server signaled
+  [2m2026-12-29T03:50:31.818893Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:31.818 UTC [69] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:31.819423Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:31.819 UTC [69] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.13 port=5434 user=postgres application_name=pgbattery_node_2"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.106408Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.106 UTC [226] LOG:  fetching timeline history file for timeline 2 from primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.256964Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.256 UTC [226] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.749921Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.749 UTC [226] LOG:  replication terminated by primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.749952Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.749 UTC [226] DETAIL:  End of WAL reached on timeline 1 at 0/529CF28.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.820414Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.820 UTC [76] LOG:  new target timeline is 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:32.961319Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:50:32.961 UTC [226] LOG:  restarted WAL streaming at 0/5000000 on timeline 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:50:33.511729Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+

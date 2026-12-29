@@ -1,0 +1,53 @@
+## 1. Postgres stopped at C and can't start
+status at a:
+
+ pgbattery 0.1.0-alpha.1    HEALTHY           Term 14   2026-12-29 04:17:11 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/0E005450      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/0E005450        0B      0
+    3  10.77.100.13:9090    FOLLOWER     ASYNC               -        0B      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                     Active 0   Held 348   Migrated 79
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+status at b:
+
+ pgbattery 0.1.0-alpha.1    HEALTHY           Term 14   2026-12-29 04:17:11 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/0E005450      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/0E005450        0B      0
+    3  10.77.100.13:9090    FOLLOWER     ASYNC               -        0B      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                     Active 0   Held 348   Migrated 79
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+doctor at a:
+
+ pgbattery doctor
+ ─────────────────────────────────────────────────
+
+ [PASS] Node 10.77.100.11:9090 reachable (0ms)
+ [PASS] Node 10.77.100.12:9090 reachable (29ms)
+ [PASS] Node 10.77.100.13:9090 reachable (61ms)
+ [PASS] Exactly one leader elected
+ [PASS] 3 voter(s) report Raft quorum
+ [PASS] Synchronous replication in force: 1 of 1 required standbys report sync (zero data loss)
+ [PASS] Reachability latency from this host: 0ms
+ [PASS] Reachability latency from this host: 29ms
+ [PASS] Reachability latency from this host: 61ms
+ [SKIP] Disk checks skipped: pgbattery nodes do not export disk metrics
+        └─ Monitor WAL/disk usage externally (e.g. node_exporter)
+ [PASS] Node 10.77.100.11:9090 runs PostgreSQL 18 (180006)
+ [PASS] Node 10.77.100.12:9090 runs PostgreSQL 18 (180006)
+ [SKIP] Node 10.77.100.13:9090 has not reported its PostgreSQL version yet
+        └─ The gauge appears after the first successful health probe
+
+ ─────────────────────────────────────────────────
+ Summary: 11pass 0warn 0fail 2skip
+
+ All checks passed
+

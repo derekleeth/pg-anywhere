@@ -1,0 +1,200 @@
+
+  [2m2026-12-29T03:09:09.489763Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.489 UTC [72] LOG:  redo starts at 0/2000028[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.492233Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.492 UTC [72] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/3000120[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.492278Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.492 UTC [72] LOG:  consistent recovery state reached at 0/3000120[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.492338Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.492 UTC [64] LOG:  database system is ready to accept read-only connections[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.571601Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.571 UTC [82] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.696826Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::postmaster[0m[32m: [32mPostgreSQL started successfully, [1;32mdata_dir[0m[32m: /var/lib/postgresql/state/data, [1;32mport[0m[32m: 5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:372
+
+server signaled
+  [2m2026-12-29T03:09:09.853324Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.853 UTC [64] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.853542Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::clone[0m[32m: [32mRe-provisioned from the leader and restarted as a standby, [1;32msource[0m[32m: 10.77.100.11:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/clone.rs:88
+
+  [2m2026-12-29T03:09:09.854197Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.854 UTC [64] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.11 port=5434 user=postgres application_name=pgbattery_node_2"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.855060Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.855 UTC [72] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:09.855168Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:09:09.855 UTC [82] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:09:09.934511Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:09.934 UTC [93] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:10.862558Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler[0m[32m: [32mPostgreSQL version supported, [1;32mserver_version_num[0m[32m: 180006, [1;32mmajor[0m[32m: 18[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:1400
+
+  [2m2026-12-29T03:09:11.945171Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 2, [1;32mnodes[0m[32m: 3, [1;32mlog_index[0m[32m: 14, [1;32mis_joint[0m[32m: true[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:09:11.976115Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mApplied membership configuration, [1;32mconfigs[0m[32m: 1, [1;32mnodes[0m[32m: 3, [1;32mlog_index[0m[32m: 15, [1;32mis_joint[0m[32m: false[0m
+    [2;3mat[0m src/governor/raft.rs:1328
+
+  [2m2026-12-29T03:09:46.101348Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: true, [1;32mcurrent_leader[0m[32m: Some(1)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:09:48.609366Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 1.507591981, [1;32mnew_leader[0m[32m: Some(2)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T03:09:48.609402Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mThis node is now the leader, [1;32mnode_id[0m[32m: 2[0m
+    [2;3mat[0m src/governor/raft.rs:667
+
+  [2m2026-12-29T03:09:48.612663Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::opening[0m[32m: [32mPrimary stays closed to clients, [1;32mreason[0m[32m: NotCleared[0m
+    [2;3mat[0m src/governor/reconciler/opening.rs:79
+
+  [2m2026-12-29T03:09:48.680598Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mNot cleared to open: waits for all the WAL of a majority, [1;32mterm[0m[32m: 2, [1;32mwal[0m[32m: Some(WalEnd { timeline: 1, lsn: 85206600 }), [1;32manswers[0m[32m: {3: NotYet(Unseen)}[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:304
+
+  [2m2026-12-29T03:09:48.696856Z[0m [32m INFO[0m [1;32mpgbattery::governor::lease[0m[32m: [32mLease granted, [1;32mis_leader[0m[32m: true, [1;32mhas_quorum[0m[32m: true[0m
+    [2;3mat[0m src/governor/lease.rs:249
+
+  [2m2026-12-29T03:09:48.748704Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mNot cleared to open: waits for all the WAL of a majority, [1;32mterm[0m[32m: 2, [1;32mwal[0m[32m: Some(WalEnd { timeline: 1, lsn: 85206600 }), [1;32manswers[0m[32m: {3: Settled(Some(WalEnd { timeline: 1, lsn: 85207056 }))}[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:304
+
+  [2m2026-12-29T03:09:48.860978Z[0m [33m WARN[0m [1;33mopenraft::core::heartbeat::failure_log[0m[33m: [33mid=2 target=1 heartbeat failed; until the target replies in time, failures log at debug level: no response within 250ms[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/heartbeat/failure_log.rs:31
+
+  [2m2026-12-29T03:09:49.116482Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mNot cleared to open: waits for all the WAL of a majority, [1;32mterm[0m[32m: 2, [1;32mwal[0m[32m: Some(WalEnd { timeline: 1, lsn: 85206600 }), [1;32manswers[0m[32m: {1: Silent, 3: Settled(Some(WalEnd { timeline: 1, lsn: 85207056 }))}[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:304
+
+  [2m2026-12-29T03:09:49.116522Z[0m [33m WARN[0m [1;33mpgbattery::governor::reconciler[0m[33m: [33mVoter holds WAL this leader lacks; handing over, [1;33mtarget[0m[33m: 3[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:747
+
+  [2m2026-12-29T03:09:49.221264Z[0m [33m WARN[0m [1;33mpgbattery::governor::reconciler[0m[33m: [33mVoter holds WAL this leader lacks; handing over, [1;33mtarget[0m[33m: 3[0m
+    [2;3mat[0m src/governor/reconciler/mod.rs:747
+
+  [2m2026-12-29T03:09:49.224160Z[0m [33m WARN[0m [1;33mpgbattery::governor::lease[0m[33m: [33mLease EXPIRED, [1;33mis_leader[0m[33m: false, [1;33mhas_quorum[0m[33m: false[0m
+    [2;3mat[0m src/governor/lease.rs:255
+
+  [2m2026-12-29T03:09:49.224186Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mThis node lost leadership, [1;32mnode_id[0m[32m: 2, [1;32mnew_leader[0m[32m: None[0m
+    [2;3mat[0m src/governor/raft.rs:669
+
+  [2m2026-12-29T03:09:49.298440Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFailover election phase complete, [1;32melection_secs[0m[32m: 0.074273474, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:442
+
+  [2m2026-12-29T03:09:49.298495Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mLeader changed, [1;32mnew_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:675
+
+  [2m2026-12-29T03:09:49.304067Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::upstream[0m[32m: [32mLeft the former primary, [1;32mnew_leader[0m[32m: Some(10.77.100.13:5434)[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/upstream.rs:67
+
+server signaled
+  [2m2026-12-29T03:09:49.305156Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.305 UTC [64] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.305579Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.305 UTC [64] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.306463Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.306 UTC [72] LOG:  WAL receiver process shutdown requested[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.306557Z[0m [33m WARN[0m [1;33mpostgres[0m[33m: [33m2026-12-29 03:09:49.306 UTC [93] FATAL:  terminating walreceiver process due to administrator command[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:104
+
+  [2m2026-12-29T03:09:49.306683Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.306 UTC [72] LOG:  invalid record length at 0/5142648: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.306708Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.306 UTC [72] LOG:  waiting for WAL to become available at 0/5002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.306712Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.306 UTC [72] LOG:  waiting for WAL to become available at 0/5002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+server signaled
+  [2m2026-12-29T03:09:49.306996Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.306 UTC [64] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.308009Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:49.307 UTC [72] LOG:  waiting for WAL to become available at 0/5002000[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:49.329346Z[0m [32m INFO[0m [1;32mpgbattery::governor::reconciler::clearance[0m[32m: [32mTakes WAL from no older leader, [1;32mterm[0m[32m: 3, [1;32manswer[0m[32m: Settled(Some(WalEnd { timeline: 1, lsn: 85206600 }))[0m
+    [2;3mat[0m src/governor/reconciler/clearance.rs:217
+
+  [2m2026-12-29T03:09:49.465891Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mtimeout while requesting pre-vote: timeout after 1s when PreVote 2->1; the request stays in flight until it ends[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1747
+
+  [2m2026-12-29T03:09:49.537456Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mtimeout while requesting vote: timeout after 1s when Vote 2->1; the request stays in flight until it ends[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1747
+
+  [2m2026-12-29T03:09:50.117993Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mtimeout sending transfer_leader: deadline has elapsed, target: 1; it stays in flight[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1821
+
+  [2m2026-12-29T03:09:51.844234Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mTimeline mismatch detected, [1;32mlocal_timeline[0m[32m: 1, [1;32mleader_timeline[0m[32m: 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:1151
+
+  [2m2026-12-29T03:09:51.985357Z[0m [32m INFO[0m [1;32mpgbattery_supervisor::process::follow[0m[32m: [32mRe-pointing standby to new primary, [1;32mnew_leader[0m[32m: 10.77.100.13:5434[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/follow.rs:705
+
+server signaled
+  [2m2026-12-29T03:09:52.012027Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.011 UTC [64] LOG:  received SIGHUP, reloading configuration files[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.012801Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.012 UTC [64] LOG:  parameter "primary_conninfo" changed to "host=10.77.100.13 port=5434 user=postgres application_name=pgbattery_node_2"[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.147392Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.147 UTC [187] LOG:  fetching timeline history file for timeline 2 from primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.218757Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.218 UTC [187] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.605505Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.605 UTC [187] LOG:  replication terminated by primary server[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.605548Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.605 UTC [187] DETAIL:  End of WAL reached on timeline 1 at 0/5142810.[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.642796Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.642 UTC [72] LOG:  new target timeline is 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.642829Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.642 UTC [72] LOG:  invalid record length at 0/5142810: expected at least 24, got 0[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:52.707480Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 03:09:52.707 UTC [187] LOG:  restarted WAL streaming at 0/5000000 on timeline 2[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T03:09:53.101457Z[0m [32m INFO[0m [1;32mpgbattery::governor::raft[0m[32m: [32mFence state changed, [1;32mhas_quorum[0m[32m: true, [1;32mfenced[0m[32m: false, [1;32mcurrent_leader[0m[32m: Some(3)[0m
+    [2;3mat[0m src/governor/raft.rs:601
+
+  [2m2026-12-29T03:09:53.101575Z[0m [33m WARN[0m [1;33mpgbattery::gateway::handlers::failover[0m[33m: [33mSevering connection: idle but not migratable during failover, [1;33mconn_id[0m[33m: 3[0m
+    [2;3mat[0m src/gateway/handlers/failover.rs:559
+
+  [2m2026-12-29T03:09:58.465726Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.11:5433, [1;33mrpc[0m[33m: PreVote, [1;33merror[0m[33m: Connection timeout to 10.77.100.11:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:09:58.465794Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting pre-vote, error: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.11:5433, target: 1[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T03:09:58.537285Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.11:5433, [1;33mrpc[0m[33m: Vote, [1;33merror[0m[33m: Connection timeout to 10.77.100.11:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:09:58.537326Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33mwhile requesting vote, error: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.11:5433, target: 1[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1778
+
+  [2m2026-12-29T03:09:58.610903Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.11:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Connection timeout to 10.77.100.11:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:09:58.610894Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.11:5433, [1;33mrpc[0m[33m: AppendEntries, [1;33merror[0m[33m: Connection timeout to 10.77.100.11:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:09:59.117377Z[0m [33m WARN[0m [1;33mpgbattery::governor::raft[0m[33m: [33mRaft RPC failed, [1;33maddr[0m[33m: 10.77.100.11:5433, [1;33mrpc[0m[33m: TransferLeader, [1;33merror[0m[33m: Connection timeout to 10.77.100.11:5433[0m
+    [2;3mat[0m src/governor/raft.rs:1585
+
+  [2m2026-12-29T03:09:59.117436Z[0m [33m WARN[0m [1;33mopenraft::core::raft_core[0m[33m: [33merror sending transfer_leader: Unreachable node: pgbattery_core::error::Error: Connection timeout to 10.77.100.11:5433, target: 1[0m
+    [2;3mat[0m /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openraft-0.10.2/src/core/raft_core.rs:1832
+

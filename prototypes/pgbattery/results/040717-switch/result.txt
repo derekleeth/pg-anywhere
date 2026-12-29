@@ -1,0 +1,15 @@
+{"success":true,"message":"Leadership transferred to node 2","new_leader_id":2}
+{"success":true,"message":"Leadership transferred to node 1","new_leader_id":1}
+leader at the end: a
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+040717-switch-a.csv,asyncpg,3108,0,3,3,7,0,17.8,4.44
+040717-switch-a.csv,psycopg,1409,0,3,2,0,0,20.7,4.12
+040717-switch-a.csv,psycopg2,1524,0,3,3,0,0,23.0,4.08
+040717-switch-a.csv,sa-asyncpg,2566,0,0,0,6,0,19.9,5.63
+040717-switch-a.csv,sa-psycopg,1324,0,2,2,0,0,21.5,4.11
+040717-switch-b.csv,asyncpg,1044,0,2,0,2,0,60.4,4.46
+040717-switch-b.csv,psycopg,2168,0,4,3,0,0,18.1,4.05
+040717-switch-b.csv,psycopg2,1405,0,2,2,1,0,59.0,4.05
+040717-switch-b.csv,sa-asyncpg,520,0,0,0,6,0,119.2,4.56
+040717-switch-b.csv,sa-psycopg,492,0,2,0,0,0,130.6,4.86
+total lost: 0
