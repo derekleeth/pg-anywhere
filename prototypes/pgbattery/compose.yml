@@ -1,0 +1,52 @@
+# Three sites with pgBattery, and an app client beside A and B. Same address plan as the other prototypes and bench.sh, so
+# only one of them can run at a time. pgBattery has no passwords, so nothing is published outside this internal network.
+name: pg-anywhere-pgb
+
+x-node: &node
+  build: node
+  image: pg-anywhere-pgb/node
+  init: true
+  cap_add: [NET_ADMIN]
+  stop_grace_period: 30s
+x-client: &client
+  build: ../pg-replica/client
+  image: pg-anywhere-pgr/client
+  init: true
+  cap_add: [NET_ADMIN]
+
+services:
+  pg-a:
+    <<: *node
+    environment: { NODE_ID: 1, PGBATTERY_MANAGEMENT_API_TOKEN: "${TOKEN:?run proto.sh up}", DELAYS: "${AB:-14} 2 ${AC:-30.5} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.11 } }
+    volumes: ["pg-a:/var/lib/postgresql", "cluster:/cluster", "./run/site-a.toml:/etc/pgbattery.toml:ro", "../../bench/node/net.sh:/net.sh:ro"]
+  pg-b:
+    <<: *node
+    environment: { NODE_ID: 2, PGBATTERY_MANAGEMENT_API_TOKEN: "${TOKEN:?run proto.sh up}", DELAYS: "${AB:-14} 1 ${BC:-31.9} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.12 } }
+    volumes: ["pg-b:/var/lib/postgresql", "cluster:/cluster", "./run/site-b.toml:/etc/pgbattery.toml:ro", "../../bench/node/net.sh:/net.sh:ro"]
+  pg-c:
+    <<: *node
+    environment: { NODE_ID: 3, PGBATTERY_MANAGEMENT_API_TOKEN: "${TOKEN:?run proto.sh up}", DELAYS: "${AC:-30.5} 1 ${BC:-31.9} 2" }
+    networks: { wan: { ipv4_address: 10.77.100.13 } }
+    volumes: ["pg-c:/var/lib/postgresql", "cluster:/cluster", "./run/site-c.toml:/etc/pgbattery.toml:ro", "../../bench/node/net.sh:/net.sh:ro"]
+  client-a:
+    <<: *client
+    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3", APP_PASSWORD: unused }
+    networks: { wan: { ipv4_address: 10.77.100.21 } }
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs"]
+  client-b:
+    <<: *client
+    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3", APP_PASSWORD: unused }
+    networks: { wan: { ipv4_address: 10.77.100.22 } }
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs"]
+
+networks:
+  wan: { internal: true, ipam: { config: [{ subnet: 10.77.100.0/24 }] } }
+
+volumes:
+  pg-a:
+  pg-b:
+  pg-c:
+  cluster:
+  logs:

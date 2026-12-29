@@ -1,0 +1,37 @@
+## healthy
+
+ pgbattery 0.1.0-alpha.1    HEALTHY           Term 14   2026-12-29 04:16:37 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/0E005340      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/0E005340        0B      0
+    3  10.77.100.13:9090    FOLLOWER     READY      0/0E005340        0B      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                     Active 0   Held 348   Migrated 79
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+
+ pgbattery doctor
+ ─────────────────────────────────────────────────
+
+ [PASS] Node 10.77.100.11:9090 reachable (0ms)
+ [PASS] Node 10.77.100.12:9090 reachable (28ms)
+ [PASS] Node 10.77.100.13:9090 reachable (61ms)
+ [PASS] Exactly one leader elected
+ [PASS] 3 voter(s) report Raft quorum
+ [PASS] Synchronous replication in force: 1 of 1 required standbys report sync (zero data loss)
+ [PASS] Reachability latency from this host: 0ms
+ [PASS] Reachability latency from this host: 28ms
+ [PASS] Reachability latency from this host: 61ms
+ [SKIP] Disk checks skipped: pgbattery nodes do not export disk metrics
+        └─ Monitor WAL/disk usage externally (e.g. node_exporter)
+ [PASS] Node 10.77.100.11:9090 runs PostgreSQL 18 (180006)
+ [PASS] Node 10.77.100.12:9090 runs PostgreSQL 18 (180006)
+ [PASS] Node 10.77.100.13:9090 runs PostgreSQL 18 (180006)
+
+ ─────────────────────────────────────────────────
+ Summary: 12pass 0warn 0fail 1skip
+
+ All checks passed
+

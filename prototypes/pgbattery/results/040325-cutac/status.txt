@@ -1,0 +1,13 @@
+status at the end of the fault:
+
+ pgbattery 0.1.0-alpha.1    DEGRADED           Term 4   2026-12-29 04:04:21 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+    1  10.77.100.11:9090    FOLLOWER         ?      0/046B4508         -     44
+    2  10.77.100.12:9090    FOLLOWER         ?      0/04749878         -     16
+    3  10.77.100.13:9090    UNREACHABLE      -               -         -      -
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader none                                  Active 60   Held 90   Migrated 30
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+

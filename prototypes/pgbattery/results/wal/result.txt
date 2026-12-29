@@ -1,0 +1,21 @@
+before:
+128 MB in pg_wal; wal_keep_size 1GB, max_wal_size 1GB
+slot replica_2: active true, holds back 0 bytes
+slot replica_3: active true, holds back 0 bytes
+pgbattery_node_2: 0 bytes behind
+pgbattery_node_3: 0 bytes behind
+CREATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+CHECKPOINT
+CHECKPOINT
+after:
+1504 MB in pg_wal; wal_keep_size 1GB, max_wal_size 1GB
+slot replica_2: active true, holds back 0 bytes
+slot replica_3: active true, holds back 566 MB
+pgbattery_node_2: 0 bytes behind
+pgbattery_node_3: 540565320 bytes behind

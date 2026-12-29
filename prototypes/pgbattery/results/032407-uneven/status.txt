@@ -1,0 +1,13 @@
+status at the end of the fault:
+
+ pgbattery 0.1.0-alpha.1    HEALTHY           Term 18   2026-12-29 03:24:36 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+    1  10.77.100.11:9090    FOLLOWER      SYNC      0/21469D08    13.9KB     10
+ ▸  2  10.77.100.12:9090    LEADER           -      0/214CC900      HEAD     10
+    3  10.77.100.13:9090    UNREACHABLE      -               -         -      -
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.12:9090                    Active 20   Held 436   Migrated 27
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+

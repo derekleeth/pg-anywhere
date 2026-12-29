@@ -1,0 +1,200 @@
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.582311Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [798] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586869Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [773] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586917Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [787] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586924Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [788] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586929Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [791] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586933Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.582 UTC [806] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586937Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [761] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586941Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [781] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586945Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [796] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586949Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [803] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586953Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [782] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586958Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [786] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586962Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [765] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586967Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [790] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586971Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [771] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586975Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [808] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586979Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [762] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586983Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [760] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586987Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [802] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586991Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.584 UTC [768] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586995Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.585 UTC [769] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.586999Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.586 UTC [784] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.587003Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.586 UTC [766] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.587018Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.586 UTC [795] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589216Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.587 UTC [797] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589264Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.587 UTC [785] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589273Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.587 UTC [780] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589279Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.587 UTC [778] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589286Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.588 UTC [799] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589294Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.588 UTC [767] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589300Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.588 UTC [805] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589306Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.588 UTC [792] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589312Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.588 UTC [812] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589317Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.589 UTC [811] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589324Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.589 UTC [810] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.589343Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.589 UTC [779] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.590271Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.590 UTC [800] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.590300Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.590 UTC [757] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.590865Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.590 UTC [783] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.590886Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.590 UTC [764] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.591368Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.591 UTC [794] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.591392Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.591 UTC [775] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.592075Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.592 UTC [801] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.592110Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.592 UTC [789] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.592117Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.592 UTC [774] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:18.592121Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:18.592 UTC [776] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:34.961258Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:34.961 UTC [913] LOG:  standby "pgbattery_node_1" is now a synchronous standby with priority 1[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:34.961293Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:34.961 UTC [913] STATEMENT:  START_REPLICATION SLOT "replica_1" 0/5000000 TIMELINE 8[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771023Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.770 UTC [630] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771081Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.770 UTC [622] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771088Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.770 UTC [622] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771092Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.770 UTC [630] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771109Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.771 UTC [629] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.771116Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.771 UTC [629] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.774906Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [618] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.774970Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [616] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775000Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [623] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775014Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [623] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775026Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [626] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775037Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [615] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775049Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [614] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775061Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [631] LOG:  could not receive data from client: Connection reset by peer[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775070Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [626] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775082Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [615] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775102Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [614] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+
+  [2m2026-12-29T04:09:36.775116Z[0m [32m INFO[0m [1;32mpostgres[0m[32m: [32m2026-12-29 04:09:36.774 UTC [631] LOG:  unexpected EOF on client connection with an open transaction[0m
+    [2;3mat[0m crates/pgbattery-supervisor/src/process/postmaster.rs:105
+

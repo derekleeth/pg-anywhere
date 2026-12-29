@@ -1,6 +1,6 @@
 # Prior art
 
-Checked on 2026-12-28 from each project's own documentation. Claims are the projects' own, except for [pg_replica](pg-replica-results.md) and [Patroni](patroni-results.md), which we have tested.
+Checked on 2026-12-28 from each project's own documentation. Claims are the projects' own, except for [pg_replica](pg-replica-results.md), [Patroni](patroni-results.md) and [pgBattery](pgbattery-results.md), which we have tested.
 
 | | PgDog | pg_replica | Patroni |
 | :--- | :--- | :--- | :--- |
@@ -44,6 +44,7 @@ Checked on 2026-12-28 from each project's own documentation. Claims are the proj
 | :--- | :--- |
 | pgEdge and other active-active replication | Conflicts, the problem this project starts from |
 | [Datadog PG Proxy](https://www.datadoghq.com/blog/open-source-pg-proxy.md) | New (December 2026) proxy in Go with read routing. Same role as PgDog; worth a look in phase 1 |
+| [pgBattery](https://github.com/electricapp/pgbattery) | One Rust program per site with failover and routing. [Tested](pgbattery-results.md): lost nothing and was faster than Patroni, but it is an alpha without passwords. The one to watch |
 | Multi-host connection strings | Not a tool but built into libpq drivers. Finds the leader without any proxy. The simplest option to beat |
 
 ## Build, extend or combine

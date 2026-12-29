@@ -1,0 +1,25 @@
+leader after: a; whole again after the empty server started: 10 s
+
+ pgbattery 0.1.0-alpha.1    HEALTHY            Term 1   2026-12-29 03:44:34 UTC
+ ──────────────────────────────────────────────────────────────────────────────
+   ID  ADDRESS              ROLE          SYNC             LSN       LAG  CONNS
+ ──────────────────────────────────────────────────────────────────────────────
+ ▸  1  10.77.100.11:9090    LEADER           -      0/06910908      HEAD      0
+    2  10.77.100.12:9090    FOLLOWER      SYNC      0/06910908        0B      0
+    3  10.77.100.13:9090    FOLLOWER     READY      0/06910908        0B      0
+ ──────────────────────────────────────────────────────────────────────────────
+ Leader 10.77.100.11:9090                        Active 0   Held 0   Migrated 0
+ RPO        SYNC zero data loss · READY sync-capable · ASYNC data loss possible
+
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+034327-replace-a.csv,asyncpg,6365,0,0,0,0,0,18.1,0.70
+034327-replace-a.csv,psycopg,6332,0,0,0,0,0,18.2,0.70
+034327-replace-a.csv,psycopg2,6476,0,0,0,0,0,17.8,0.70
+034327-replace-a.csv,sa-asyncpg,5641,0,0,0,0,0,20.2,0.71
+034327-replace-a.csv,sa-psycopg,6106,0,0,0,0,0,18.8,0.70
+034327-replace-b.csv,asyncpg,1938,0,0,0,0,0,60.4,0.71
+034327-replace-b.csv,psycopg,1941,0,0,0,0,0,60.3,0.73
+034327-replace-b.csv,psycopg2,1947,0,0,0,0,0,60.1,0.74
+034327-replace-b.csv,sa-asyncpg,909,0,0,0,0,0,119.2,0.78
+034327-replace-b.csv,sa-psycopg,1562,0,0,0,0,0,75.1,0.70
+total lost: 0
