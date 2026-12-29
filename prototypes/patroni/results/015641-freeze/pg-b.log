@@ -1,0 +1,150 @@
+etcd: {"level":"warn","ts":"2026-12-29T01:57:44.019521Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"ccb941229e7a903b","remote-peer-id":"1fbb2151cb9071db"}
+patroni: 2026-12-29 01:57:43,933 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 01:57:44,215 ERROR: failed to update leader lock
+patroni: 2026-12-29 01:57:44,215 INFO: Demoting self (immediate-nolock)
+patroni: 2026-12-29 01:57:44.241 UTC [169] LOG:  received immediate shutdown request
+patroni: 2026-12-29 01:57:44.301 UTC [1243] FATAL:  the database system is shutting down
+patroni: 2026-12-29 01:57:44.309 UTC [169] LOG:  database system is shut down
+patroni: 2026-12-29 01:57:45,335 INFO: demoted self because failed to update leader lock in DCS
+patroni: 2026-12-29 01:57:45,336 INFO: closed patroni connections to postgres
+patroni: 2026-12-29 01:57:45,336 WARNING: Loop time exceeded, rescheduling immediately.
+patroni: 2026-12-29 01:57:45,336 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:45,430 INFO: starting after demotion in progress
+patroni: 2026-12-29 01:57:45,430 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:45,491 INFO: starting after demotion in progress
+patroni: 2026-12-29 01:57:45,610 INFO: postmaster pid=1248
+patroni: 2026-12-29 01:57:45.642 UTC [1248] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 01:57:45.642 UTC [1248] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 01:57:45.648 UTC [1248] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 01:57:45.658 UTC [1254] LOG:  database system was interrupted; last known up at 2026-12-29 01:55:46 UTC
+patroni: 2026-12-29 01:57:45.675 UTC [1256] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 01:57:45.681 UTC [1258] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 01:57:46.146 UTC [1254] LOG:  entering standby mode
+patroni: 2026-12-29 01:57:46.146 UTC [1254] LOG:  database system was not properly shut down; automatic recovery in progress
+patroni: 2026-12-29 01:57:46.156 UTC [1254] LOG:  redo starts at 0/55087A0
+patroni: 2026-12-29 01:57:46.180 UTC [1254] LOG:  invalid record length at 0/5C46198: expected at least 24, got 0
+patroni: 2026-12-29 01:57:46.183 UTC [1254] LOG:  consistent recovery state reached at 0/5C46198
+patroni: 2026-12-29 01:57:46.183 UTC [1248] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-29 01:57:46.279 UTC [1259] LOG:  fetching timeline history file for timeline 3 from primary server
+patroni: 2026-12-29 01:57:46.314 UTC [1259] LOG:  started streaming WAL from primary at 0/5000000 on timeline 2
+patroni: 2026-12-29 01:57:46.457 UTC [1259] LOG:  replication terminated by primary server
+patroni: 2026-12-29 01:57:46.457 UTC [1259] DETAIL:  End of WAL reached on timeline 2 at 0/5B265C8.
+patroni: 2026-12-29 01:57:46.472 UTC [1254] LOG:  new timeline 3 forked off current database system timeline 2 before current recovery point 0/5C46198
+patroni: 2026-12-29 01:57:46.501 UTC [1259] LOG:  restarted WAL streaming at 0/5000000 on timeline 2
+patroni: 2026-12-29 01:57:46.532 UTC [1259] LOG:  replication terminated by primary server
+patroni: 2026-12-29 01:57:46.532 UTC [1259] DETAIL:  End of WAL reached on timeline 2 at 0/5B265C8.
+patroni: 2026-12-29 01:57:46.546 UTC [1254] LOG:  new timeline 3 forked off current database system timeline 2 before current recovery point 0/5C46198
+patroni: 2026-12-29 01:57:46.546 UTC [1254] LOG:  waiting for WAL to become available at 0/5002000
+patroni: localhost:5432 - accepting connections
+patroni: 2026-12-29 01:57:46,692 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:46,692 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 01:57:46,714 INFO: Local timeline=2 lsn=0/5C46198
+patroni: 2026-12-29 01:57:46,899 INFO: primary_timeline=3
+patroni: 2026-12-29 01:57:46,914 INFO: primary: history=1	0/5508638	no recovery target specified
+patroni: 2	0/5B265C8	no recovery target specified
+patroni: 2026-12-29 01:57:47,157 INFO: running pg_rewind from a
+patroni: 2026-12-29 01:57:47.158 UTC [1248] LOG:  received fast shutdown request
+patroni: 2026-12-29 01:57:47.160 UTC [1248] LOG:  aborting any active transactions
+patroni: 2026-12-29 01:57:47.160 UTC [1262] FATAL:  terminating connection due to administrator command
+patroni: 2026-12-29 01:57:47.160 UTC [1259] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 01:57:47.163 UTC [1252] LOG:  shutting down
+patroni: 2026-12-29 01:57:47.180 UTC [1248] LOG:  database system is shut down
+patroni: 2026-12-29 01:57:48,276 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.11 port=5432 target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+patroni: 2026-12-29 01:57:48,738 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:48,933 INFO: running pg_rewind from a in progress
+patroni: 2026-12-29 01:57:49,827 INFO: pg_rewind exit code=0
+patroni: 2026-12-29 01:57:49,827 INFO:  stdout=
+patroni: 2026-12-29 01:57:49,827 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/5B265C8 on timeline 2
+patroni: pg_rewind: rewinding from last common checkpoint at 0/55087F8 on timeline 2
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-29 01:57:49,828 WARNING: Postgresql is not running.
+patroni: 2026-12-29 01:57:49,828 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:49,829 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724538580186161293
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Tue Dec 29 01:57:49 2026
+patroni:   Latest checkpoint location: 0/5B26788
+patroni:   Latest checkpoint's REDO location: 0/5B26730
+patroni:   Latest checkpoint's REDO WAL file: 000000030000000000000005
+patroni:   Latest checkpoint's TimeLineID: 3
+patroni:   Latest checkpoint's PrevTimeLineID: 3
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:36259
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 745
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 36259
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 01:57:16 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/5D916C0
+patroni:   Min recovery ending loc's timeline: 3
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: becd4d67af1adb6f9b7d7062430319920d50e68bb558fd17606eaade3229de5e
+patroni: 
+patroni: 2026-12-29 01:57:49,830 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:49,893 INFO: starting as a secondary
+patroni: 2026-12-29 01:57:49,894 INFO: closed patroni connections to postgres
+patroni: 2026-12-29 01:57:50,184 INFO: postmaster pid=1296
+patroni: 2026-12-29 01:57:50.218 UTC [1296] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 01:57:50.218 UTC [1296] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 01:57:50.224 UTC [1296] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 01:57:50.232 UTC [1302] LOG:  database system was interrupted while in recovery at log time 2026-12-29 01:57:16 UTC
+patroni: 2026-12-29 01:57:50.232 UTC [1302] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 01:57:50.244 UTC [1304] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 01:57:50.253 UTC [1306] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 01:57:50.734 UTC [1302] LOG:  starting backup recovery with redo LSN 0/55087A0, checkpoint LSN 0/55087F8, on timeline ID 2
+patroni: 2026-12-29 01:57:50.734 UTC [1302] LOG:  entering standby mode
+patroni: 2026-12-29 01:57:50.741 UTC [1302] LOG:  redo starts at 0/55087A0
+patroni: 2026-12-29 01:57:50.769 UTC [1302] LOG:  invalid record length at 0/5D8FD78: expected at least 24, got 0
+patroni: 2026-12-29 01:57:50,779 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 01:57:50.780 UTC [1308] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 01:57:50.780 UTC [1308] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 01:57:50.877 UTC [1307] LOG:  started streaming WAL from primary at 0/5000000 on timeline 3
+patroni: 2026-12-29 01:57:50,994 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 01:57:50.996 UTC [1311] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 01:57:50.996 UTC [1311] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 01:57:51.041 UTC [1302] LOG:  completed backup recovery with redo LSN 0/55087A0 and end LSN 0/5D916C0
+patroni: 2026-12-29 01:57:51.041 UTC [1302] LOG:  consistent recovery state reached at 0/5D916C0
+patroni: 2026-12-29 01:57:51.042 UTC [1296] LOG:  database system is ready to accept read-only connections
+patroni: localhost:5432 - accepting connections
+patroni: 2026-12-29 01:57:51,262 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:57:51,262 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 01:57:51,284 INFO: Local timeline=3 lsn=0/5DCF4F0
+patroni: 2026-12-29 01:57:51,301 INFO: establishing a new patroni restapi connection to postgres
+patroni: 2026-12-29 01:57:51,466 INFO: primary_timeline=3

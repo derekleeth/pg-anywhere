@@ -23,7 +23,12 @@ healthy() { # one writable leader, both standbys streaming, and a new row reache
   done
 }
 wait_healthy() { local end=$((SECONDS + ${1:-60})); while [ $SECONDS -lt $end ]; do healthy && return; sleep 1; done; return 1; }
-statuses() { local s; for s in a b c; do echo "$s: $(sql $s 'SELECT replica.status()')"; done; }
+statuses() { # [site to ask] [site to leave out]: pg_replica's status covers one site only, so this asks each one
+  local s; for s in a b c; do [ $s = "${2:-}" ] || echo "$s: $(sql $s 'SELECT replica.status()')"; done | sed 's/ raft_port.*]//'
+}
+site_log() { dc exec -T "pg-$1" sh -c "grep -a pg_replica /var/lib/postgresql/18/docker.log | tail -n 60"; }
+elections() { dc exec -T "pg-$1" grep -acE "candidate|FENCE|DECISION" /var/lib/postgresql/18/docker.log | tr -d '\r'; }
+VOLUMES=pg-anywhere-pgr
 now() { dc exec -T client-a date +%s.%3N | tr -d '\r'; }
 # Cuts or restores the link between two sites, on both ends and for their clients.
 cut_link() { route_link add "$1" "$2"; }

@@ -1,0 +1,17 @@
+leader after: a; whole again after the empty server started: 21 s
+site a (10.77.100.11): leader, disk 15% full
+site b (10.77.100.12): standby, up to date, disk 15% full
+site c (10.77.100.13): standby, up to date, disk 15% full
+all good
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+023911-replace-a.csv,asyncpg,6506,0,0,0,0,0,18.0,0.10
+023911-replace-a.csv,psycopg,6439,0,0,0,0,0,18.1,0.10
+023911-replace-a.csv,psycopg2,6622,0,0,0,0,0,17.7,0.10
+023911-replace-a.csv,sa-asyncpg,5887,0,0,0,0,0,19.7,0.10
+023911-replace-a.csv,sa-psycopg,6197,0,0,0,0,0,18.7,0.10
+023911-replace-b.csv,asyncpg,1972,0,0,0,0,0,60.2,0.14
+023911-replace-b.csv,psycopg,1973,0,0,0,0,0,60.2,0.14
+023911-replace-b.csv,psycopg2,1982,0,0,0,0,0,59.8,0.15
+023911-replace-b.csv,sa-asyncpg,915,0,0,0,0,0,118.6,0.40
+023911-replace-b.csv,sa-psycopg,1586,0,0,0,0,0,74.9,0.27
+total lost: 0

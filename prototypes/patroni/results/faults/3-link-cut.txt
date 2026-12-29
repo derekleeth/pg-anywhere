@@ -1,0 +1,13 @@
+## 3. Link between A and C cut
+at a:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  PROBLEMS:
+    link between sites c and a: down, although both sites work
+at b:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  PROBLEMS:
+    link between sites c and a: down, although both sites work

@@ -4,12 +4,13 @@
 #   failover.sh isolate     cut the leader's site off from the other sites for 15 s; its local app keeps trying
 #   failover.sh uneven      the same, but one link comes back GAP (3) seconds before the other, the new leader's last
 #   failover.sh freeze      freeze the leader's server for 15 s
+#   failover.sh hang        freeze only the failover manager at the leader, while its Postgres keeps running (not for pg_replica)
 #   failover.sh cut <x> <y> cut only the link between two sites for 15 s
 #   failover.sh dead        kill the leader's server and leave it dead for FAULT seconds (default 150)
 # WRITE (40) and FAULT (13) change the seconds of writing and of the fault.
 # Then waits for the cluster to be whole and looks for every acknowledged write. Takes about a minute.
 set -uo pipefail
-. "$(dirname "$0")/lib.sh"
+. "${LIB:-$(dirname "$0")/lib.sh}"
 what=${1:?}
 [ $what = dead ] && : "${FAULT:=150}" "${WRITE:=185}"
 name="$(date -u +%H%M%S)-$what${2:-}${3:-}"
@@ -29,12 +30,13 @@ t0=$(now)
 case $what in
   kill | dead) dc kill "pg-$old" >/dev/null 2>&1 ;;
   isolate | uneven) cut_site "$old" ;;
+  hang) dc exec -T "pg-$old" pkill -STOP -f "$HANG" ;;
   freeze) dc pause "pg-$old" >/dev/null 2>&1 ;;
   cut) cut_link "$2" "$3" ;;
 esac
 sleep ${FAULT:-13}
 echo "status at the end of the fault:" | tee "$out/status.txt"
-for s in $others; do echo "$s: $(sql $s 'SELECT replica.status()')"; done | sed 's/ raft_port.*]//' | tee -a "$out/status.txt"
+statuses "$(echo $others | cut -d" " -f1)" "$old" | tee -a "$out/status.txt"
 case $what in
   kill | dead) dc start "pg-$old" >/dev/null 2>&1 ;;
   isolate) heal_site "$old" ;;
@@ -44,6 +46,7 @@ case $what in
     sleep "${GAP:-3}"
     dc exec -T "pg-$old" sh -c "ip route del blackhole 10.77.100.1$(num $new); ip route del blackhole 10.77.100.2$(num $new)"
     ;;
+  hang) dc exec -T "pg-$old" pkill -CONT -f "$HANG" ;;
   freeze) dc unpause "pg-$old" >/dev/null 2>&1 ;;
   cut) heal_link "$2" "$3" ;;
 esac
@@ -57,4 +60,4 @@ wait_healthy 3
   dc exec -T client-a python /app/check.py "/logs/$name-a.csv" "/logs/$name-b.csv"
 } | tr -d '\r' | tee "$out/result.txt"
 for x in a b; do dc cp "client-$x:/logs/$name-$x.csv" "$out/" >/dev/null 2>&1 && gzip -9f "$out/$name-$x.csv"; done
-for s in a b c; do dc exec -T "pg-$s" sh -c "grep -a pg_replica /var/lib/postgresql/18/docker.log | tail -n 60" >"$out/pg-$s.log" 2>/dev/null; done
+for s in a b c; do site_log $s >"$out/pg-$s.log" 2>/dev/null; done

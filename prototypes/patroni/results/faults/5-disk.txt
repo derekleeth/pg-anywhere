@@ -1,0 +1,17 @@
+## 5. Disk full at C
+at a:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): not working, disk 100% full
+  PROBLEMS:
+    site c: etcd is stopped or frozen; last error: OSError: [Errno 28] No space left on device
+    site c: Postgres is stopped or frozen; last error: OSError: [Errno 28] No space left on device
+    site c: the disk is 100% full
+at b:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): not working, disk 100% full
+  PROBLEMS:
+    site c: etcd is stopped or frozen; last error: OSError: [Errno 28] No space left on device
+    site c: Postgres is stopped or frozen; last error: OSError: [Errno 28] No space left on device
+    site c: the disk is 100% full

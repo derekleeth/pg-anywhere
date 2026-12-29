@@ -1,0 +1,7 @@
+status at the end of the fault:
+site a (10.77.100.11): standby, up to date, disk 15% full
+site b (10.77.100.12): leader, disk 15% full
+site c (10.77.100.13): leader, disk 15% full
+PROBLEMS:
+  site b: Patroni is stopped or frozen
+  more than one leader: b, c

@@ -1,0 +1,13 @@
+fault: cut a c; leader before: c, after: c; fault from 1798511094.843 to 1798511141.399; whole again after: 5 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+022441-cutac-a.csv,asyncpg,194,0,0,0,0,0,127.1,61.18
+022441-cutac-a.csv,psycopg,196,0,0,0,0,0,127.1,61.18
+022441-cutac-a.csv,psycopg2,197,0,0,0,0,0,126.3,61.18
+022441-cutac-a.csv,sa-asyncpg,102,0,0,0,0,0,251.8,61.31
+022441-cutac-a.csv,sa-psycopg,160,0,0,0,0,0,157.4,61.17
+022441-cutac-b.csv,asyncpg,1087,0,0,0,0,0,131.7,0.43
+022441-cutac-b.csv,psycopg,1088,0,0,0,0,0,131.7,0.39
+022441-cutac-b.csv,psycopg2,1088,0,0,0,0,0,131.6,0.38
+022441-cutac-b.csv,sa-asyncpg,520,0,0,0,0,0,262.9,0.88
+022441-cutac-b.csv,sa-psycopg,874,0,0,0,0,0,164.6,0.68
+total lost: 0

@@ -1,0 +1,150 @@
+patroni: 2026-12-29 01:50:18,448 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:50:18,480 INFO: Got response from c http://10.77.100.13:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 01:49:20.017672+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 68415360, "replayed_location": 68415360, "replayed_timestamp": "2026-12-29 01:49:54.331599+00:00", "paused": false}, "quorum_standby": true, "timeline": null, "cluster_unlocked": true, "dcs_last_seen": 1798509018, "tags": {"failover_priority": 1}, "database_system_identifier": "7724537124789112993", "patroni": {"version": "5.0.0", "scope": "main", "name": "c"}}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:18.862306Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"http://10.77.100.11:2380/version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:18.862406Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 01:50:20,414 WARNING: Request failed to a: GET http://10.77.100.11:8008/patroni (HTTPConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x74f1e25a9400>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 01:50:20,415 INFO: Got quorum vote from c
+patroni: 2026-12-29 01:50:20.458 UTC [790] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:50:20,458 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:50:20,749 INFO: Assigning synchronous_standby_names to ANY 1 (a,c)
+patroni: server signaled
+patroni: 2026-12-29 01:50:20.754 UTC [175] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 01:50:20.755 UTC [175] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,c)"
+patroni: 2026-12-29 01:50:20.757 UTC [795] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:50:20,757 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: server promoting
+patroni: 2026-12-29 01:50:20.892 UTC [182] LOG:  received promote request
+patroni: 2026-12-29 01:50:20,890 INFO: promoted self to leader by acquiring session lock
+patroni: 2026-12-29 01:50:20.892 UTC [585] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 01:50:20.892 UTC [182] LOG:  redo done at 0/413EF58 system usage: CPU: user: 0.08 s, system: 0.06 s, elapsed: 60.89 s
+patroni: 2026-12-29 01:50:20.893 UTC [182] LOG:  last completed transaction was at log time 2026-12-29 01:49:54.331599+00
+patroni: 2026-12-29 01:50:21.010 UTC [799] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:50:20,892 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 01:50:21,010 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:50:21.033 UTC [182] LOG:  selected new timeline ID: 2
+patroni: 2026-12-29 01:50:21.060 UTC [182] LOG:  archive recovery complete
+patroni: 2026-12-29 01:50:21.066 UTC [175] LOG:  database system is ready to accept connections
+patroni: 2026-12-29 01:50:21,288 INFO: updated leader lock during promote
+patroni: 2026-12-29 01:50:21.398 UTC [796] LOG:  standby "c" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 01:50:21.398 UTC [796] STATEMENT:  START_REPLICATION SLOT "c" 0/4000000 TIMELINE 2
+patroni: 2026-12-29 01:50:21,897 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 01:50:22,175 INFO: Setting leader to b, quorum to 1 of (a, c)
+patroni: 2026-12-29 01:50:22,308 INFO: Assigning synchronous_standby_names to ANY 1 (c)
+patroni: 2026-12-29 01:50:22.316 UTC [175] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 01:50:22.317 UTC [175] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (c)"
+etcd: {"level":"warn","ts":"2026-12-29T01:50:22.849161Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:22.849180Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 01:50:23,419 INFO: Setting leader to b, quorum to 0 of (c)
+etcd: {"level":"warn","ts":"2026-12-29T01:50:25.428246Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"http://10.77.100.11:2380/version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:25.428319Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:27.849479Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:27.849524Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:31.961831Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"http://10.77.100.11:2380/version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:31.961896Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:32.849842Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:32.849813Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:37.850411Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:37.850433Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:38.495094Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"http://10.77.100.11:2380/version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:38.495147Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:42.851417Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:42.851452Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:43.752232Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"http://10.77.100.11:2380/version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:43.752284Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"b40926b711579174","error":"Get \"http://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:44.457399Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"f471e56edec0ed60","remote-peer-id":"b40926b711579174"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:44.457442Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"f471e56edec0ed60","remote-peer-id":"b40926b711579174"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:47.852015Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"b40926b711579174","rtt":"29.140458ms","error":"dial tcp 10.77.100.11:2380: connect: connection refused"}
+etcd: {"level":"warn","ts":"2026-12-29T01:50:47.852004Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"b40926b711579174","rtt":"18.432131ms","error":"dial tcp 10.77.100.11:2380: connect: connection refused"}
+patroni: 2026-12-29 01:50:53,818 INFO: Lock owner: b; I am b
+patroni: 2026-12-29 01:50:54,081 INFO: Setting leader to b, quorum to 1 of (a, c)
+patroni: 2026-12-29 01:50:54,195 INFO: Assigning synchronous_standby_names to ANY 1 (a,c)
+patroni: server signaled
+patroni: 2026-12-29 01:50:54.203 UTC [175] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 01:50:54.204 UTC [175] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,c)"
+patroni: 2026-12-29 01:50:54.206 UTC [971] LOG:  standby "a" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 01:50:54.206 UTC [971] STATEMENT:  START_REPLICATION SLOT "a" 0/4000000 TIMELINE 2

@@ -1,0 +1,150 @@
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 8a8bcd7f23ff74a5834ae18463b03b6a58d1b721642d64cff24639b47c790569
+patroni: 
+patroni: 2026-12-29 02:55:40,604 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:40,606 INFO: Local timeline=1 lsn=0/6000028
+patroni: 2026-12-29 02:55:42,423 INFO: primary_timeline=2
+patroni: 2026-12-29 02:55:42,573 INFO: primary: history=1	0/51A4D38	no recovery target specified
+patroni: 2026-12-29 02:55:42,883 INFO: running pg_rewind from b
+patroni: 2026-12-29 02:55:42,884 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:43,226 INFO: running pg_rewind from b in progress
+etcd: {"level":"warn","ts":"2026-12-29T02:55:43.508758Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:55:43.120747Z","time spent":"387.993482ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":298,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:281 "}
+patroni: 2026-12-29 02:55:43,817 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.12 port=5432 target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+patroni: 2026-12-29 02:55:46,589 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:46,934 INFO: running pg_rewind from b in progress
+etcd: {"level":"warn","ts":"2026-12-29T02:55:47.992251Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:55:47.658642Z","time spent":"333.590832ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":299,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:282 "}
+patroni: 2026-12-29 02:55:51,001 INFO: pg_rewind exit code=0
+patroni: 2026-12-29 02:55:51,002 INFO:  stdout=
+patroni: 2026-12-29 02:55:51,002 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/51A4D38 on timeline 1
+patroni: pg_rewind: rewinding from last common checkpoint at 0/5007720 on timeline 1
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-29 02:55:51,002 WARNING: Postgresql is not running.
+patroni: 2026-12-29 02:55:51,002 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:51,003 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724553599941841024
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Tue Dec 29 02:55:50 2026
+patroni:   Latest checkpoint location: 0/51B4980
+patroni:   Latest checkpoint's REDO location: 0/51B4910
+patroni:   Latest checkpoint's REDO WAL file: 000000020000000000000005
+patroni:   Latest checkpoint's TimeLineID: 2
+patroni:   Latest checkpoint's PrevTimeLineID: 2
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:5174
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 745
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 5167
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 02:55:18 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/5235B98
+patroni:   Min recovery ending loc's timeline: 2
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 8a8bcd7f23ff74a5834ae18463b03b6a58d1b721642d64cff24639b47c790569
+patroni: 
+patroni: 2026-12-29 02:55:51,004 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:51,346 INFO: starting as a secondary
+patroni: 2026-12-29 02:55:51,704 INFO: postmaster pid=195
+patroni: localhost:5432 - no response
+patroni: 2026-12-29 02:55:51.806 UTC [195] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 02:55:51.806 UTC [195] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 02:55:51.810 UTC [195] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 02:55:51.817 UTC [202] LOG:  database system was interrupted while in recovery at log time 2026-12-29 02:55:18 UTC
+patroni: 2026-12-29 02:55:51.817 UTC [202] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 02:55:52,057 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:55:52.059 UTC [203] FATAL:  the database system is starting up
+patroni: 2026-12-29 02:55:52.096 UTC [202] LOG:  starting backup recovery with redo LSN 0/50076C8, checkpoint LSN 0/5007720, on timeline ID 1
+patroni: 2026-12-29 02:55:52.096 UTC [202] LOG:  entering standby mode
+patroni: 2026-12-29 02:55:52.105 UTC [202] LOG:  redo starts at 0/50076C8
+patroni: 2026-12-29 02:55:52.113 UTC [202] LOG:  invalid record length at 0/5232540: expected at least 24, got 0
+patroni: 2026-12-29 02:55:52,187 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:55:52.189 UTC [205] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:52.189 UTC [205] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:51,590 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:52,520 INFO: restarting after failure in progress
+patroni: 2026-12-29 02:55:52.753 UTC [207] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:52.753 UTC [207] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:55:52.758 UTC [209] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:52.758 UTC [209] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:55:53.173 UTC [204] LOG:  started streaming WAL from primary at 0/5000000 on timeline 2
+patroni: 2026-12-29 02:55:53.292 UTC [216] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.292 UTC [216] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53,599 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:55:53.601 UTC [217] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.601 UTC [217] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53,601 WARNING: Retry got exception: connection problems
+patroni: 2026-12-29 02:55:53.631 UTC [224] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.631 UTC [224] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53.670 UTC [231] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.670 UTC [231] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53.705 UTC [238] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.705 UTC [238] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53,719 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:55:53.721 UTC [239] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.721 UTC [239] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:53,721 WARNING: Retry got exception: connection problems
+patroni: 2026-12-29 02:55:53.765 UTC [241] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:53.765 UTC [241] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: localhost:5432 - rejecting connections
+etcd: {"level":"warn","ts":"2026-12-29T02:55:54.075951Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:55:53.707138Z","time spent":"368.794665ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":299,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:282 "}
+patroni: 2026-12-29 02:55:54.178 UTC [242] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:55:54.178 UTC [242] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: 2026-12-29 02:55:54.382 UTC [202] LOG:  completed backup recovery with redo LSN 0/50076C8 and end LSN 0/5235B98
+patroni: 2026-12-29 02:55:54.382 UTC [202] LOG:  consistent recovery state reached at 0/5235B98
+patroni: 2026-12-29 02:55:54.382 UTC [195] LOG:  database system is ready to accept read-only connections
+patroni: localhost:5432 - accepting connections
+patroni: 2026-12-29 02:55:54,781 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:55:54,782 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:55:55,110 INFO: establishing a new patroni restapi connection to postgres
+etcd: {"level":"warn","ts":"2026-12-29T02:55:58.531913Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:55:58.227160Z","time spent":"304.732411ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":297,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:280 "}
+etcd: {"level":"warn","ts":"2026-12-29T02:56:03.058883Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:56:02.709304Z","time spent":"349.556554ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":297,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:280 "}
+etcd: {"level":"warn","ts":"2026-12-29T02:56:07.578013Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:56:07.221423Z","time spent":"356.57078ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":295,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:278 "}
+etcd: {"level":"warn","ts":"2026-12-29T02:56:12.073654Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-29T02:56:11.747273Z","time spent":"326.355925ms","remote":"10.77.100.11:40124","response type":"/etcdserverpb.KV/Put","request count":1,"request size":297,"response count":0,"response size":28,"request content":"key:\"/pgha/site/a\" value_size:280 "}
