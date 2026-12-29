@@ -40,6 +40,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [pg_replica results](docs/pg-replica-results.md) | The first prototype: it lost acknowledged writes |
 | [Patroni bundle results](docs/patroni-results.md) | The second prototype: it lost nothing and passed the simplicity test |
 | [pgBattery results](docs/pgbattery-results.md) | The third prototype: it lost nothing and fails over faster, but has no passwords yet and failed one simplicity check |
+| [Patroni bundle: encryption and backups](docs/patroni-security-and-backups.md) | The same bundle with both added: still nothing lost, and every restore exact |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |
 | [Baseline results](docs/baseline-results.md) | What quorum commit and distance cost, measured on one laptop |
 | [Four-site results](docs/four-site-results.md) | The same with uneven distances between four sites |

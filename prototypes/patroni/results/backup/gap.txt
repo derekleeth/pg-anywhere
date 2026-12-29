@@ -1,0 +1,11 @@
+== gap, leader a
+waiting in pg_wal at the leader: 4 files
+status with the storage away:
+backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:40:46 UTC, last backup 2026-12-29 08:31:46
+killed leader: a, new leader: b
+copying from the backups
+replaying changes up to that moment
+ready: port 5433 at site c has the database as of 2026-12-29 08:41:15.621975+00; its last change is from 2026-12-29 08:41:12.113903 UTC
+PASS: the copy has every row up to that moment (3000 rows, d11914fa073639e1f2ce5b4cd64aeebf)
+cluster whole
+status: all good after 1 tries

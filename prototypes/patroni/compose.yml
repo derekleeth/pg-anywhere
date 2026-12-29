@@ -1,4 +1,5 @@
-# Three sites with the bundle (node/), and an app client beside A and B. Same address plan as the pg_replica prototype and
+# Three sites with the bundle (node/), an app client beside A and B, and a small S3 server (MinIO) that stands in for the
+# backup storage outside the sites. Same address plan as the pg_replica prototype and
 # bench.sh, so only one of them can run at a time. proto.sh writes run/site-*.conf, the one config file per site.
 name: pg-anywhere-pat
 
@@ -19,27 +20,34 @@ services:
     <<: *node
     environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3" }
     networks: { wan: { ipv4_address: 10.77.100.11 } }
-    volumes: ["pg-a:/var/lib/postgresql", "./run/site-a.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro"]
+    volumes: ["pg-a:/var/lib/postgresql", "./run/site-a.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   pg-b:
     <<: *node
     environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3" }
     networks: { wan: { ipv4_address: 10.77.100.12 } }
-    volumes: ["pg-b:/var/lib/postgresql", "./run/site-b.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro"]
+    volumes: ["pg-b:/var/lib/postgresql", "./run/site-b.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   pg-c:
     <<: *node
     environment: { DELAYS: "${AC:-30.5} 1 ${BC:-31.9} 2" }
     networks: { wan: { ipv4_address: 10.77.100.13 } }
-    volumes: ["pg-c:/var/lib/postgresql", "./run/site-c.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro"]
+    volumes: ["pg-c:/var/lib/postgresql", "./run/site-c.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   client-a:
     <<: *client
-    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3", APP_PASSWORD: "${APP_PASSWORD:?run proto.sh up}" }
+    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3", APP_PASSWORD: "${APP_PASSWORD:?run proto.sh up}", PGSSLMODE: verify-full, PGSSLROOTCERT: /public/ca.crt }
     networks: { wan: { ipv4_address: 10.77.100.21 } }
-    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs"]
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs", "./run/public:/public:ro"]
   client-b:
     <<: *client
-    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3", APP_PASSWORD: "${APP_PASSWORD:?run proto.sh up}" }
+    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3", APP_PASSWORD: "${APP_PASSWORD:?run proto.sh up}", PGSSLMODE: verify-full, PGSSLROOTCERT: /public/ca.crt }
     networks: { wan: { ipv4_address: 10.77.100.22 } }
-    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs"]
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs", "./run/public:/public:ro"]
+  store:
+    image: cgr.dev/chainguard/minio
+    user: "0"
+    command: server /data --address :443 --certs-dir /certs
+    environment: { MINIO_ROOT_USER: pgha, MINIO_ROOT_PASSWORD: "${BACKUP_S3_SECRET:-}" }
+    networks: { wan: { ipv4_address: 10.77.100.31 } }
+    volumes: ["store:/data", "./run/store:/certs:ro"]
 
 networks:
   wan: { internal: true, ipam: { config: [{ subnet: 10.77.100.0/24 }] } }
@@ -49,3 +57,4 @@ volumes:
   pg-b:
   pg-c:
   logs:
+  store:

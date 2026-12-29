@@ -1,0 +1,18 @@
+leader after: b; whole again after the empty server started: 17 s
+site a (10.77.100.11): standby, up to date, disk 15% full
+site b (10.77.100.12): leader, disk 15% full
+site c (10.77.100.13): standby, up to date, disk 15% full
+backups: can restore 2026-12-29 06:50:06 to 2026-12-29 07:23:55 UTC, last backup 2026-12-29 07:21:57
+all good
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+072313-replace-a.csv,asyncpg,2432,0,0,0,0,0,60.5,0.34
+072313-replace-a.csv,psycopg,2447,0,0,0,0,0,60.3,0.34
+072313-replace-a.csv,psycopg2,2454,0,0,0,0,0,60.0,0.34
+072313-replace-a.csv,sa-asyncpg,1126,0,0,0,0,0,119.2,0.42
+072313-replace-a.csv,sa-psycopg,1967,0,0,0,0,0,75.0,0.34
+072313-replace-b.csv,asyncpg,7878,0,0,0,0,0,18.4,0.31
+072313-replace-b.csv,psycopg,7992,0,0,0,0,0,18.1,0.31
+072313-replace-b.csv,psycopg2,8185,0,0,0,0,0,17.8,0.32
+072313-replace-b.csv,sa-asyncpg,7061,0,0,0,0,0,20.3,0.31
+072313-replace-b.csv,sa-psycopg,7753,0,0,0,0,0,18.6,0.31
+total lost: 0

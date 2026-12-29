@@ -1,13 +1,15 @@
 ## 2. etcd frozen at C
 at a:
-  site a (10.77.100.11): leader, disk 15% full
-  site b (10.77.100.12): standby, up to date, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
+  site a (10.77.100.11): standby, up to date, disk 16% full
+  site b (10.77.100.12): leader, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  backups: can restore 2026-12-29 07:38:30 to 2026-12-29 08:07:42 UTC, last backup 2026-12-29 08:06:41
   PROBLEMS:
     site c: etcd is stopped or frozen
 at b:
-  site a (10.77.100.11): leader, disk 15% full
-  site b (10.77.100.12): standby, up to date, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
+  site a (10.77.100.11): standby, up to date, disk 16% full
+  site b (10.77.100.12): leader, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  backups: can restore 2026-12-29 07:38:30 to 2026-12-29 08:07:42 UTC, last backup 2026-12-29 08:06:41
   PROBLEMS:
     site c: etcd is stopped or frozen

@@ -1,0 +1,17 @@
+refused: etcd without encryption
+refused: etcd without a certificate
+refused: etcd between sites (port 2380) without a certificate
+refused: Patroni API without encryption
+refused: Patroni API without a certificate
+refused: etcd with a certificate from another key
+refused: Patroni API with a certificate from another key
+refused: replication with a certificate from another key
+refused: a site with another key accepting our servers
+refused: an app without encryption
+refused: an app with a wrong password
+refused: the superuser from another machine, with a password
+refused: replication from another machine, with a password
+accepted: an app with its password, checking the server's certificate
+replication connections at the leader:
+  b: TLSv1.3, TLS_AES_256_GCM_SHA384, client certificate /CN=pgha-site
+  c: TLSv1.3, TLS_AES_256_GCM_SHA384, client certificate /CN=pgha-site

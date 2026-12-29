@@ -1,0 +1,150 @@
+patroni: 2026-12-29 06:29:28,088 INFO: pg_rewind exit code=0
+patroni: 2026-12-29 06:29:28,088 INFO:  stdout=
+patroni: 2026-12-29 06:29:28,088 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/E3E7340 on timeline 9
+patroni: pg_rewind: rewinding from last common checkpoint at 0/CAD4FA8 on timeline 9
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-29 06:29:28,089 WARNING: Postgresql is not running.
+patroni: 2026-12-29 06:29:28,089 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:29:28,090 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724606100990894194
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Tue Dec 29 06:29:27 2026
+patroni:   Latest checkpoint location: 0/E3E7500
+patroni:   Latest checkpoint's REDO location: 0/E3E74A8
+patroni:   Latest checkpoint's REDO WAL file: 0000000A000000000000000E
+patroni:   Latest checkpoint's TimeLineID: 10
+patroni:   Latest checkpoint's PrevTimeLineID: 10
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:130146
+patroni:   Latest checkpoint's NextOID: 49152
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 130146
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 06:29:02 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/EA5D740
+patroni:   Min recovery ending loc's timeline: 10
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: dd05cb64295e0cf93eb4a3c86722f879d9bec42ef4f4dbb4fae5582619ebd5a4
+patroni: 
+patroni: 2026-12-29 06:29:28,090 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:29:28,353 INFO: starting as a secondary
+patroni: 2026-12-29 06:29:28,648 INFO: postmaster pid=8837
+patroni: 2026-12-29 06:29:28.685 UTC [8837] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 06:29:28.685 UTC [8837] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 06:29:28.691 UTC [8837] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 06:29:28.700 UTC [8843] LOG:  database system was interrupted while in recovery at log time 2026-12-29 06:29:02 UTC
+patroni: 2026-12-29 06:29:28.700 UTC [8843] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 06:29:28.706 UTC [8845] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-29 06:29:28.711 UTC [8847] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-29 06:29:29.187 UTC [8843] LOG:  starting backup recovery with redo LSN 0/CAD2338, checkpoint LSN 0/CAD4FA8, on timeline ID 9
+patroni: 2026-12-29 06:29:29.187 UTC [8843] LOG:  entering standby mode
+patroni: 2026-12-29 06:29:29.195 UTC [8843] LOG:  redo starts at 0/CAD2338
+patroni: 2026-12-29 06:29:29.272 UTC [8843] LOG:  invalid record length at 0/EA52CD8: expected at least 24, got 0
+patroni: 2026-12-29 06:29:29.366 UTC [8848] LOG:  started streaming WAL from primary at 0/E000000 on timeline 10
+patroni: 2026-12-29 06:29:29.531 UTC [8843] LOG:  completed backup recovery with redo LSN 0/CAD2338 and end LSN 0/EA5D740
+patroni: 2026-12-29 06:29:29.531 UTC [8843] LOG:  consistent recovery state reached at 0/EA5D740
+patroni: 2026-12-29 06:29:29.531 UTC [8837] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-29 06:29:29,393 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:29:29,649 INFO: restarting after failure in progress
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-29 06:29:29,725 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 06:29:29,726 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 06:29:29,736 INFO: Local timeline=10 lsn=0/EB013A0
+patroni: 2026-12-29 06:29:29,891 INFO: primary_timeline=10
+patroni: 2026-12-29 06:29:31,191 INFO: establishing a new patroni restapi connection to postgres
+etcd: {"level":"warn","ts":"2026-12-29T06:30:09.988826Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.12:46736->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:09.988895Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"bd62664b87d4a0d1","error":"failed to read bd62664b87d4a0d1 on stream MsgApp v2 (read tcp 10.77.100.12:46736->10.77.100.11:2380: i/o timeout)"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:10.178590Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.12:46734->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:15.812667Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:15.812711Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:22.413010Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:22.413082Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 06:30:24,732 INFO: Got response from c https://10.77.100.13:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 06:23:16.162559+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 256730416, "replayed_location": 256730416, "replayed_timestamp": "2026-12-29 06:30:05.267652+00:00", "paused": false}, "quorum_standby": true, "timeline": 10, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798525824, "tags": {"failover_priority": 1}, "database_system_identifier": "7724606100990894194", "patroni": {"version": "5.0.0", "scope": "main", "name": "c"}}
+patroni: 2026-12-29 06:30:26,528 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x71dc9b82b9d0>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 06:30:26,529 INFO: Wal position of c is ahead of my wal position
+patroni: 2026-12-29 06:30:26,531 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: server signaled
+patroni: 2026-12-29 06:30:26.542 UTC [8837] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 06:30:26.542 UTC [8837] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-29 06:30:26.542 UTC [8837] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-29 06:30:26.543 UTC [8843] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-29 06:30:26.543 UTC [8848] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 06:30:26.543 UTC [8843] LOG:  invalid record length at 0/F4D6438: expected at least 24, got 0
+patroni: 2026-12-29 06:30:26.543 UTC [8843] LOG:  waiting for WAL to become available at 0/F002000
+patroni: 2026-12-29 06:30:26.544 UTC [8843] LOG:  waiting for WAL to become available at 0/F002000
+patroni: 2026-12-29 06:30:26,681 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-29 06:30:26,783 INFO: Lock owner: c; I am b
+patroni: 2026-12-29 06:30:26,788 INFO: Local timeline=10 lsn=0/F4D6438
+patroni: 2026-12-29 06:30:26,789 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: 2026-12-29 06:30:26.795 UTC [8837] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 06:30:26.796 UTC [8837] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.13 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=b gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-29 06:30:26.796 UTC [8837] LOG:  parameter "primary_slot_name" changed to "b"
+patroni: 2026-12-29 06:30:26.999 UTC [9630] LOG:  started streaming WAL from primary at 0/F000000 on timeline 10
+patroni: 2026-12-29 06:30:27,112 INFO: Lock owner: c; I am b
+patroni: 2026-12-29 06:30:27,116 INFO: Local timeline=10 lsn=0/F4D6438
+patroni: 2026-12-29 06:30:27.289 UTC [9630] LOG:  replication terminated by primary server
+patroni: 2026-12-29 06:30:27.289 UTC [9630] DETAIL:  End of WAL reached on timeline 10 at 0/F4D6530.
+patroni: 2026-12-29 06:30:27.326 UTC [9630] LOG:  fetching timeline history file for timeline 11 from primary server
+patroni: 2026-12-29 06:30:27.365 UTC [8843] LOG:  new target timeline is 11
+patroni: 2026-12-29 06:30:27.365 UTC [8843] LOG:  invalid record length at 0/F4D6530: expected at least 24, got 0
+patroni: 2026-12-29 06:30:27.430 UTC [9630] LOG:  restarted WAL streaming at 0/F000000 on timeline 11
+patroni: 2026-12-29 06:30:28,203 INFO: Lock owner: c; I am b
+patroni: 2026-12-29 06:30:28,207 INFO: Local timeline=11 lsn=0/F4D9818
+patroni: 2026-12-29 06:30:28,212 INFO: Local timeline=11 lsn=0/F4D9818
+etcd: {"level":"warn","ts":"2026-12-29T06:30:28.945899Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:28.945973Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:28.991951Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-29 06:30:30,135 INFO: Lock owner: c; I am b
+patroni: 2026-12-29 06:30:30,139 INFO: Local timeline=11 lsn=0/F59A8E0
+patroni: 2026-12-29 06:30:30,474 INFO: primary_timeline=11
+etcd: {"level":"warn","ts":"2026-12-29T06:30:33.992679Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:35.480211Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:35.480290Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:38.993393Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:42.014837Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:42.014896Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:43.994191Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:48.548339Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:48.548390Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:48.994432Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:53.995458Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"45.10781ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:54.852225Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:54.852291Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:56.934507Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1"}
+etcd: {"level":"warn","ts":"2026-12-29T06:30:56.934605Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"37a6740f84867071","remote-peer-id":"bd62664b87d4a0d1"}

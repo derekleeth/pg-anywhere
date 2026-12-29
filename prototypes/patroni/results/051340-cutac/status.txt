@@ -1,0 +1,7 @@
+status at the end of the fault:
+site a (10.77.100.11): leader, disk 16% full
+site b (10.77.100.12): standby, up to date, disk 16% full
+site c (10.77.100.13): standby, up to date, disk 16% full
+backups: off; set BACKUP_TO to turn them on
+PROBLEMS:
+  link between sites c and a: down, although both sites work

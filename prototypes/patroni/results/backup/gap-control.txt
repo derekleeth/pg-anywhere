@@ -1,0 +1,13 @@
+== gap, leader a
+CONTROL: catching up is turned off at 1 1 1 places
+waiting in pg_wal at the leader: 4 files
+status with the storage away:
+backups: can restore 2026-12-29 08:19:16 to 2026-12-29 08:20:19 UTC, last backup 2026-12-29 08:19:16
+killed leader: b, new leader: a
+copying from the backups
+replaying changes up to that moment
+nothing was changed after that moment, or its changes aren't in the backups yet; use an earlier one, or latest
+FAIL: the copy has every row up to that moment: expected 3000 rows, 49de9b167b9843a2fd22aff1f2a3ad4c, got psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5433" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+cluster whole
+status: all good after 1 tries

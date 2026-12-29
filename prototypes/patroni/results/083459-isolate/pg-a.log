@@ -1,0 +1,150 @@
+patroni:     response.begin()
+patroni:     ~~~~~~~~~~~~~~^^
+patroni:   File "/usr/lib/python3.13/http/client.py", line 336, in begin
+patroni:     version, status, reason = self._read_status()
+patroni:                               ~~~~~~~~~~~~~~~~~^^
+patroni:   File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+patroni:     line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+patroni:                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/socket.py", line 719, in readinto
+patroni:     return self._sock.recv_into(b)
+patroni:            ~~~~~~~~~~~~~~~~~~~~^^^
+patroni:   File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+patroni:     return self.read(nbytes, buffer)
+patroni:            ~~~~~~~~~^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/ssl.py", line 1138, in read
+patroni:     return self._sslobj.read(len, buffer)
+patroni:            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+patroni: TimeoutError: The read operation timed out
+patroni: 
+patroni: The above exception was the direct cause of the following exception:
+patroni: 
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd.py", line 381, in _do_http_request
+patroni:     response = request_executor(method, base_uri + path, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/poolmanager.py", line 459, in urlopen
+patroni:     response = conn.urlopen(method, u.request_uri, **kw)
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 841, in urlopen
+patroni:     retries = retries.increment(
+patroni:         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+patroni:     )
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 474, in increment
+patroni:     raise reraise(type(error), error, _stacktrace)
+patroni:           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 39, in reraise
+patroni:     raise value
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 787, in urlopen
+patroni:     response = self._make_request(
+patroni:         conn,
+patroni:     ...<10 lines>...
+patroni:         **response_kw,
+patroni:     )
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 536, in _make_request
+patroni:     self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+patroni:     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 367, in _raise_timeout
+patroni:     raise ReadTimeoutError(
+patroni:         self, url, f"Read timed out. (read timeout={timeout_value})"
+patroni:     ) from err
+patroni: urllib3.exceptions.ReadTimeoutError: InterruptibleHTTPSConnectionPool(host='10.77.100.11', port=2379): Read timed out. (read timeout=1.6665159696664584)
+patroni: 
+patroni: During handling of the above exception, another exception occurred:
+patroni: 
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd.py", line 683, in handle_etcd_exceptions
+patroni:     retval = func(self, *args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 925, in touch_member
+patroni:     return bool(self._client.put(self.member_path, value, self._lease))
+patroni:                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 217, in wrapper
+patroni:     return self.handle_auth_errors(func, *args, **kwargs)
+patroni:            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 432, in handle_auth_errors
+patroni:     return func(self, *args, retry=retry, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 491, in put
+patroni:     return self.call_rpc('/kv/put', fields, retry)
+patroni:            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 703, in call_rpc
+patroni:     ret = super(PatroniEtcd3Client, self).call_rpc(method, fields, retry)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd3.py", line 378, in call_rpc
+patroni:     return self.api_execute(self.version_prefix + method, self._MPOST, fields)
+patroni:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd.py", line 434, in api_execute
+patroni:     return self._do_http_request(retry, machines_cache, request_executor, method, path, **kwargs)
+patroni:            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3/dist-packages/patroni/dcs/etcd.py", line 401, in _do_http_request
+patroni:     raise etcd.EtcdException('{0} {1} request failed'.format(method, path))
+patroni: etcd.EtcdException: POST /v3/kv/put request failed
+etcd: {"level":"warn","ts":"2026-12-29T08:35:17.913094Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"7214081fa53f636c","error":"read tcp 10.77.100.11:57268->10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:17.913180Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"7214081fa53f636c","error":"failed to read 7214081fa53f636c on stream MsgApp v2 (read tcp 10.77.100.11:57268->10.77.100.13:2380: i/o timeout)"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:17.953060Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"7214081fa53f636c","error":"read tcp 10.77.100.11:57266->10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:31.590668Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:36.590837Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+patroni: 2026-12-29 08:35:36,606 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 08:34:32.225012+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 151227904, "replayed_location": 151227904, "replayed_timestamp": "2026-12-29 08:35:12.937394+00:00", "paused": false}, "quorum_standby": true, "timeline": 3, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798533336, "tags": {"failover_priority": 2}, "database_system_identifier": "7724640844680773739", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+patroni: 2026-12-29 08:35:38,492 WARNING: Request failed to c: GET https://10.77.100.13:8008/patroni (HTTPSConnectionPool(host='10.77.100.13', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7df9e4bbc1a0>, 'Connection to 10.77.100.13 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 08:35:38,492 INFO: Got quorum vote from b
+patroni: 2026-12-29 08:35:38,654 INFO: Assigning synchronous_standby_names to ANY 1 (b,c)
+patroni: server signaled
+patroni: 2026-12-29 08:35:38.660 UTC [138] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 08:35:38.661 UTC [138] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (b,c)"
+patroni: 2026-12-29 08:35:38,754 INFO: promoted self to leader by acquiring session lock
+patroni: server promoting
+patroni: 2026-12-29 08:35:38.755 UTC [145] LOG:  received promote request
+patroni: 2026-12-29 08:35:38.755 UTC [737] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 08:35:38.755 UTC [145] LOG:  invalid record length at 0/9038E00: expected at least 24, got 0
+patroni: 2026-12-29 08:35:38.755 UTC [145] LOG:  redo done at 0/9038DD8 system usage: CPU: user: 0.49 s, system: 0.55 s, elapsed: 157.40 s
+patroni: 2026-12-29 08:35:38.755 UTC [145] LOG:  last completed transaction was at log time 2026-12-29 08:35:12.937394+00
+patroni: 2026-12-29 08:35:38.760 UTC [145] LOG:  selected new timeline ID: 4
+patroni: 2026-12-29 08:35:38.790 UTC [145] LOG:  archive recovery complete
+patroni: 2026-12-29 08:35:38.799 UTC [138] LOG:  database system is ready to accept connections
+patroni: 2026-12-29 08:35:38,755 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 08:35:38,914 INFO: updated leader lock during promote
+patroni: 2026-12-29 08:35:38.936 UTC [1487] LOG:  standby "b" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 08:35:38.936 UTC [1487] STATEMENT:  START_REPLICATION SLOT "b" 0/9000000 TIMELINE 3
+patroni: 2026-12-29 08:35:39,759 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 08:35:39,922 INFO: Setting leader to a, quorum to 1 of (b, c)
+patroni: 2026-12-29 08:35:40,018 INFO: Assigning synchronous_standby_names to ANY 1 (b)
+patroni: server signaled
+patroni: 2026-12-29 08:35:40.025 UTC [138] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 08:35:40.026 UTC [138] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (b)"
+patroni: 2026-12-29 08:35:41,130 INFO: Setting leader to a, quorum to 0 of (b)
+etcd: {"level":"warn","ts":"2026-12-29T08:35:41.591681Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:46.592018Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:51.592725Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:35:56.593181Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:36:01.593644Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T08:36:06.482840Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"7214081fa53f636c"}
+etcd: {"level":"warn","ts":"2026-12-29T08:36:06.509088Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"7214081fa53f636c"}
+etcd: {"level":"warn","ts":"2026-12-29T08:36:06.594785Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"94.616978ms","error":"dial tcp 10.77.100.13:2380: i/o timeout"}
+patroni: 2026-12-29 08:36:21.437 UTC [1862] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1861] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1834] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1833] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1834] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.437 UTC [1861] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.437 UTC [1951] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1833] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.437 UTC [1862] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.437 UTC [1950] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.437 UTC [1951] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.437 UTC [1950] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1946] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1943] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1942] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1941] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1944] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1946] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1943] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1942] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1940] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-29 08:36:21.490 UTC [1941] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1944] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:21.490 UTC [1940] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-29 08:36:26,403 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 08:36:26,574 INFO: Setting leader to a, quorum to 1 of (b, c)
+patroni: 2026-12-29 08:36:26,666 INFO: Assigning synchronous_standby_names to ANY 1 (b,c)
+patroni: server signaled
+patroni: 2026-12-29 08:36:26.672 UTC [138] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 08:36:26.673 UTC [138] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (b,c)"
+patroni: 2026-12-29 08:36:26.906 UTC [2034] LOG:  standby "c" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 08:36:26.906 UTC [2034] STATEMENT:  START_REPLICATION SLOT "c" 0/9000000 TIMELINE 4

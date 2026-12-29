@@ -1,0 +1,17 @@
+== chain, leader b
+moment 1: under leader b
+moment 2: under leader a
+moment 3: under leader b
+status: all good after 1 tries
+ready: port 5433 at site c has the database as of 2026-12-29 08:43:27.712899+00; its last change is from 2026-12-29 08:43:24.168622 UTC
+PASS: moment 1 (4610 rows, 45765d58d904f01f27e182297747afbd)
+ready: port 5433 at site c has the database as of 2026-12-29 08:44:48.782132+00; its last change is from 2026-12-29 08:44:45.807313 UTC
+PASS: moment 2 (5720 rows, 3e2f0e616b23ee2615b20c6be994e481)
+ready: port 5433 at site c has the database as of 2026-12-29 08:46:08.575763+00; its last change is from 2026-12-29 08:46:04.942269 UTC
+PASS: moment 3 (6830 rows, 7a2fc367c55ed639dc31341eb94649e7)
+  b: pgha: sending 00000006000000000000000D, which the backup storage lacks
+  b: pgha: sending 00000006000000000000000E, which the backup storage lacks
+  b: pgha: sending 00000006000000000000000F, which the backup storage lacks
+  b: pgha: sending 000000060000000000000010, which the backup storage lacks
+  b: pgha: sending 000000070000000000000012, which the backup storage lacks
+  b: pgha: sending 000000080000000000000013, which the backup storage lacks

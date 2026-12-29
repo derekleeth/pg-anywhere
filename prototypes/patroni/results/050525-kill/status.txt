@@ -1,0 +1,8 @@
+status at the end of the fault:
+site a (10.77.100.11): not working
+site b (10.77.100.12): leader, disk 16% full
+site c (10.77.100.13): not working
+backups: off; set BACKUP_TO to turn them on
+PROBLEMS:
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  site c: pgha has stopped reporting
