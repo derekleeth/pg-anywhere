@@ -10,7 +10,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 write_conf() {
   mkdir -p "$HERE/run"
-  if [ ! -f "$HERE/run/env" ]; then
+  if ! grep -qs ^CLUSTER_KEY= "$HERE/run/env"; then # none yet, or from the version before encryption
     for v in CLUSTER_KEY BACKUP_KEY BACKUP_S3_SECRET APP_PASSWORD; do echo "$v=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"; done >"$HERE/run/env"
     set -a; . "$HERE/run/env"; set +a
   fi
