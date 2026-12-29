@@ -1,0 +1,13 @@
+fault: uneven  ; leader before: a, after: c; fault from 1798501401.788 to 1798501429.777; whole again after: 9 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+234310-uneven-a.csv,asyncpg,952,0,2,2,0,0,18.5,17.47
+234310-uneven-a.csv,psycopg,954,0,2,2,0,0,18.6,17.47
+234310-uneven-a.csv,psycopg2,970,0,2,2,0,0,18.2,17.47
+234310-uneven-a.csv,sa-asyncpg,760,0,2,2,0,0,19.9,17.47
+234310-uneven-a.csv,sa-psycopg,886,0,2,2,0,0,19.0,17.47
+234310-uneven-b.csv,asyncpg,466,0,2,2,0,0,130.6,17.51
+234310-uneven-b.csv,psycopg,471,0,1,0,1,0,130.5,17.46
+234310-uneven-b.csv,psycopg2,470,0,1,0,1,0,130.2,17.47
+234310-uneven-b.csv,sa-asyncpg,238,0,1,0,1,0,260.3,17.54
+234310-uneven-b.csv,sa-psycopg,378,0,2,0,0,0,162.9,17.50
+total lost: 0

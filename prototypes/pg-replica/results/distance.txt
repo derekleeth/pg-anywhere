@@ -1,0 +1,36 @@
+70 and 150 ms, first starts:
+012545-steady-70-70-70: the cluster isn't whole
+a: pg_replica node_id=1 | leader term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false
+b: pg_replica node_id=2 | follower term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+c: pg_replica node_id=3 | follower term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+### exit 1 from: 150 bash steady.sh 60
+### 20:26:47 240 bash failover.sh dead
+the cluster isn't whole
+a: pg_replica node_id=1 | leader term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false
+b: pg_replica node_id=2 | follower term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+c: pg_replica node_id=3 | follower term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+### exit 1 from: 240 bash failover.sh dead
+### 20:27:50 150 bash proto.sh reset
+### exit 1 from: 150 bash proto.sh reset
+### 20:28:57 150 bash steady.sh 60
+012857-steady-150-150-150: the cluster isn't whole
+a: pg_replica node_id=1 | leader term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false
+b: pg_replica node_id=2 | follower term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+c: pg_replica node_id=3 | follower term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+### exit 1 from: 150 bash steady.sh 60
+### 20:30:00 240 bash failover.sh dead
+the cluster isn't whole
+a: pg_replica node_id=1 | leader term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false
+b: pg_replica node_id=2 | follower term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+c: pg_replica node_id=3 | follower term=6 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+### exit 1 from: 240 bash failover.sh dead
+### finished
+
+[exited with code 0]
+
+Later starts:
+60 ms between all: pg_replica node_id=1 | follower term=4 leader=3 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=primary in_recovery=false; sync names at A: 'ANY 1 (node2, node3)'; proposals 0
+70 ms between all: pg_replica node_id=1 | leader term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false; sync names at A: ''; proposals 18
+70 ms between all: pg_replica node_id=1 | leader term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false; sync names at A: ''; proposals 17
+71.2 ms between all: pg_replica node_id=1 | leader term=4 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false; sync names at A: ''; proposals 17
+150 ms between all: pg_replica node_id=1 | leader term=8 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false; sync names at A: ''; proposals 15

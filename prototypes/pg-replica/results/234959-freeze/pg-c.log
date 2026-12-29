@@ -1,0 +1,16 @@
+2026-12-28 23:49:53.994 UTC [90] LOG:  pg_replica: supervisor started (node_id=3, raft_port=7400, voters=[1, 2, 3])
+2026-12-28 23:49:53.994 UTC [90] LOG:  pg_replica: node 3 deadman watchdog started
+2026-12-28 23:49:53.994 UTC [90] LOG:  pg_replica: node 3 openraft started (raft_port=7400, members=[1, 2, 3])
+2026-12-28 23:49:54.197 UTC [90] LOG:  pg_replica: node 3 -> follower term=2 leader=0 decided_primary=0 seq=0 quorum=false read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+2026-12-28 23:49:54.197 UTC [90] LOG:  pg_replica: node 3 -> follower term=2 leader=0 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+2026-12-28 23:49:54.398 UTC [90] LOG:  pg_replica: node 3 -> follower term=3 leader=0 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+2026-12-28 23:49:54.498 UTC [90] LOG:  pg_replica: node 3 -> follower term=3 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=true
+2026-12-28 23:49:54.900 UTC [90] LOG:  pg_replica: node 3 DECISION seq=1 primary=1
+2026-12-28 23:49:54.900 UTC [90] LOG:  pg_replica: node 3 APPLY repoint standby -> primary 1 (10.77.100.11:5432)
+2026-12-28 23:49:55.002 UTC [90] LOG:  pg_replica: node 3 -> follower term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+2026-12-28 23:50:14.760 UTC [90] LOG:  pg_replica: node 3 -> candidate term=4 leader=0 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+2026-12-28 23:50:15.184 UTC [90] LOG:  pg_replica: node 3 PROPOSE seq=2 primary=2 live=[(3, 85046016, true), (2, 85046016, true)] adopt=false
+2026-12-28 23:50:15.184 UTC [90] LOG:  pg_replica: node 3 -> leader term=4 leader=3 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+2026-12-28 23:50:15.607 UTC [90] LOG:  pg_replica: node 3 DECISION seq=2 primary=2
+2026-12-28 23:50:15.607 UTC [90] LOG:  pg_replica: node 3 APPLY repoint standby -> primary 2 (10.77.100.12:5432)
+2026-12-28 23:50:15.728 UTC [90] LOG:  pg_replica: node 3 -> leader term=4 leader=3 decided_primary=2 seq=2 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.12:5432 in_recovery=true

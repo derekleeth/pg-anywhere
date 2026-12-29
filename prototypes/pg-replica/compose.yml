@@ -1,0 +1,58 @@
+# Three sites with one Postgres each, and an app client beside each. Uses the benchmark's address plan and delay script
+# (bench/node/net.sh), so it can't run at the same time as bench.sh. Nothing is published on the host.
+name: pg-anywhere-pgr
+
+x-node: &node
+  build: node
+  image: pg-anywhere-pgr/node
+  init: true
+  cap_add: [NET_ADMIN]
+  stop_grace_period: 20s
+  sysctls: { net.ipv4.tcp_syn_retries: "${SYN_RETRIES:-6}" } # 6 is Linux's default; see docs/pg-replica-results.md
+x-env: &env
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run proto.sh up}
+  REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?run proto.sh up}
+  APP_PASSWORD: ${APP_PASSWORD:?run proto.sh up}
+  FIRST_LEADER: ${FIRST_LEADER:-1}
+x-client: &client
+  build: client
+  image: pg-anywhere-pgr/client
+  init: true
+  cap_add: [NET_ADMIN]
+
+services:
+  pg-a:
+    <<: *node
+    environment: { <<: *env, NODE_ID: 1, DELAYS: "${AB:-14} 2 ${AC:-30.5} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.11 } }
+    volumes: ["pg-a:/var/lib/postgresql", "cluster:/cluster", "../../bench/node/net.sh:/net.sh:ro", "./node/setup.sql:/setup.sql:ro", "./node/site-1.conf:/etc/pg-replica.conf:ro"]
+  pg-b:
+    <<: *node
+    environment: { <<: *env, NODE_ID: 2, DELAYS: "${AB:-14} 1 ${BC:-31.9} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.12 } }
+    volumes: ["pg-b:/var/lib/postgresql", "cluster:/cluster", "../../bench/node/net.sh:/net.sh:ro", "./node/setup.sql:/setup.sql:ro", "./node/site-2.conf:/etc/pg-replica.conf:ro"]
+  pg-c:
+    <<: *node
+    environment: { <<: *env, NODE_ID: 3, DELAYS: "${AC:-30.5} 1 ${BC:-31.9} 2" }
+    networks: { wan: { ipv4_address: 10.77.100.13 } }
+    volumes: ["pg-c:/var/lib/postgresql", "cluster:/cluster", "../../bench/node/net.sh:/net.sh:ro", "./node/setup.sql:/setup.sql:ro", "./node/site-3.conf:/etc/pg-replica.conf:ro"]
+  client-a:
+    <<: *client
+    environment: { <<: *env, DELAYS: "${AB:-14} 2 ${AC:-30.5} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.21 } }
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "./client:/app:ro", "logs:/logs"]
+  client-b:
+    <<: *client
+    environment: { <<: *env, DELAYS: "${AB:-14} 1 ${BC:-31.9} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.22 } }
+    volumes: ["../../bench/node/net.sh:/net.sh:ro", "./client:/app:ro", "logs:/logs"]
+
+networks:
+  wan: { internal: true, ipam: { config: [{ subnet: 10.77.100.0/24 }] } }
+
+volumes:
+  pg-a:
+  pg-b:
+  pg-c:
+  cluster:
+  logs:

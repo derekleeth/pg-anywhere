@@ -1,0 +1,3 @@
+status at the end of the fault:
+b: pg_replica node_id=2 | follower term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true
+c: pg_replica node_id=3 | candidate term=9 leader=0 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.11:5432 in_recovery=true

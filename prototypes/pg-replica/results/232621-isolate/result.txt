@@ -1,0 +1,38 @@
+fault: isolate  ; leader before: b, after: c; fault from 1798500391.614 to 1798500414.331; whole again after: 47 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+232621-isolate-a.csv,asyncpg,310,0,2,0,0,0,61.1,24.33
+232621-isolate-a.csv,psycopg,314,0,0,0,2,0,60.7,24.30
+232621-isolate-a.csv,psycopg2,314,0,0,0,2,0,60.7,24.31
+232621-isolate-a.csv,sa-asyncpg,154,0,2,0,0,0,119.7,24.40
+232621-isolate-a.csv,sa-psycopg,248,0,2,0,0,0,75.6,24.35
+232621-isolate-b.csv,asyncpg,1233,311,0,0,12,0,18.2,17.86
+  LOST {'start': '1798500413.2139', 'end': '1798500413.2495', 'driver': 'asyncpg', 'worker': '0', 'id': 'e4f46c994a9a4cd2a8c4f4cc36ecbf01', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2150', 'end': '1798500413.2503', 'driver': 'asyncpg', 'worker': '1', 'id': '0e65b4394aa6449a907141443928f7ff', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2497', 'end': '1798500413.2692', 'driver': 'asyncpg', 'worker': '0', 'id': 'aac0dfe4852449068b7a558ca88f3bdd', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2506', 'end': '1798500413.2697', 'driver': 'asyncpg', 'worker': '1', 'id': 'a8bf806102034390832b478a3cbdc46e', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2695', 'end': '1798500413.2886', 'driver': 'asyncpg', 'worker': '0', 'id': 'f5813979de7543daa03f30f25ee781ac', 'outcome': 'ack', 'error': ''}
+232621-isolate-b.csv,psycopg,1228,306,0,0,12,0,18.4,17.85
+  LOST {'start': '1798500413.2237', 'end': '1798500413.2489', 'driver': 'psycopg', 'worker': '1', 'id': '1fd60c4e3fff43b1895042eebca75d68', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2242', 'end': '1798500413.2498', 'driver': 'psycopg', 'worker': '0', 'id': 'aa40e9467bc8457195d97948bf8a04a7', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2491', 'end': '1798500413.2682', 'driver': 'psycopg', 'worker': '1', 'id': 'e2493d1b6b59452dabc73b3a78052183', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2498', 'end': '1798500413.2689', 'driver': 'psycopg', 'worker': '0', 'id': 'd20042aa678648ecaa6987f3a5a6472b', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2683', 'end': '1798500413.2872', 'driver': 'psycopg', 'worker': '1', 'id': '45d19fcb7ede438bab70985981cf03ea', 'outcome': 'ack', 'error': ''}
+232621-isolate-b.csv,psycopg2,1260,317,0,0,12,0,17.9,17.86
+  LOST {'start': '1798500413.2153', 'end': '1798500413.2485', 'driver': 'psycopg2', 'worker': '1', 'id': '90019e9ef2614972b25ac4c19abdb210', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2152', 'end': '1798500413.2492', 'driver': 'psycopg2', 'worker': '0', 'id': '661161362bd541ea8fa4ec1ca545f6a1', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2486', 'end': '1798500413.2665', 'driver': 'psycopg2', 'worker': '1', 'id': '6d8e79824e8e491587495871b43e10e3', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2494', 'end': '1798500413.2684', 'driver': 'psycopg2', 'worker': '0', 'id': '21b78fdb333e4a9985fb1d4523a6a031', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2666', 'end': '1798500413.2849', 'driver': 'psycopg2', 'worker': '1', 'id': 'e7e7d8e271b14f6da510a817c58b7bbc', 'outcome': 'ack', 'error': ''}
+232621-isolate-b.csv,sa-asyncpg,1083,282,0,0,18,0,19.9,17.86
+  LOST {'start': '1798500413.2129', 'end': '1798500413.2357', 'driver': 'sa-asyncpg', 'worker': '0', 'id': '173ad0ec446c414ca8e904ef0c81b68e', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2126', 'end': '1798500413.2367', 'driver': 'sa-asyncpg', 'worker': '1', 'id': '33354a0e8a0547c987eebcd021c2e1fd', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2357', 'end': '1798500413.2549', 'driver': 'sa-asyncpg', 'worker': '0', 'id': '7dbd69089ccd4c869d68027589d52de8', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2368', 'end': '1798500413.2558', 'driver': 'sa-asyncpg', 'worker': '1', 'id': '2cb2022c72f74832a2794d4e6e77f496', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.2550', 'end': '1798500413.2758', 'driver': 'sa-asyncpg', 'worker': '0', 'id': 'de0eced8552f4c85b83fe86a9b47d840', 'outcome': 'ack', 'error': ''}
+232621-isolate-b.csv,sa-psycopg,1170,289,0,0,19,0,18.9,17.85
+  LOST {'start': '1798500413.3038', 'end': '1798500413.3249', 'driver': 'sa-psycopg', 'worker': '1', 'id': '8429d16420454cbda4f66b9f08a59200', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.3040', 'end': '1798500413.3260', 'driver': 'sa-psycopg', 'worker': '0', 'id': '9c85de1b1c19498a81550dec449b6737', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.3250', 'end': '1798500413.3434', 'driver': 'sa-psycopg', 'worker': '1', 'id': 'f505ad9c61c84a97b9c7b97b7405c6db', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.3260', 'end': '1798500413.3442', 'driver': 'sa-psycopg', 'worker': '0', 'id': '10bb7283e5fc4d7daa17be40a6e80f9b', 'outcome': 'ack', 'error': ''}
+  LOST {'start': '1798500413.3434', 'end': '1798500413.3617', 'driver': 'sa-psycopg', 'worker': '1', 'id': '3fc45acf6596403b82e526dd54144b23', 'outcome': 'ack', 'error': ''}
+total lost: 1505

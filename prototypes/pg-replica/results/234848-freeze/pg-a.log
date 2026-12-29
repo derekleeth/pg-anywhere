@@ -1,0 +1,28 @@
+2026-12-28 23:48:39.171 UTC [110] LOG:  pg_replica: supervisor started (node_id=1, raft_port=7400, voters=[1, 2, 3])
+2026-12-28 23:48:39.171 UTC [110] LOG:  pg_replica: node 1 deadman watchdog started
+2026-12-28 23:48:39.171 UTC [110] LOG:  pg_replica: node 1 openraft started (raft_port=7400, members=[1, 2, 3])
+2026-12-28 23:48:39.334 UTC [110] LOG:  pg_replica: node 1 FENCE -> read-only (decided_primary=0 quorum_ok=false)
+2026-12-28 23:48:39.334 UTC [110] LOG:  pg_replica: node 1 -> candidate term=1 leader=0 decided_primary=0 seq=0 quorum=false read_only=true reconfirm=false | repl=bootstrap in_recovery=false
+2026-12-28 23:48:40.840 UTC [110] LOG:  pg_replica: node 1 -> candidate term=2 leader=0 decided_primary=0 seq=0 quorum=false read_only=true reconfirm=false | repl=bootstrap in_recovery=false
+2026-12-28 23:48:42.255 UTC [110] LOG:  pg_replica: node 1 -> candidate term=3 leader=0 decided_primary=0 seq=0 quorum=false read_only=true reconfirm=false | repl=bootstrap in_recovery=false
+2026-12-28 23:48:42.356 UTC [110] LOG:  pg_replica: node 1 PROPOSE seq=1 primary=1 live=[(1, 83886080, false), (2, 83886080, true)] adopt=false
+2026-12-28 23:48:42.417 UTC [110] LOG:  pg_replica: node 1 UNFENCE -> read-write (decided_primary=0 quorum_ok=true)
+2026-12-28 23:48:42.417 UTC [110] LOG:  pg_replica: node 1 -> leader term=3 leader=1 decided_primary=0 seq=0 quorum=true read_only=false reconfirm=false | repl=bootstrap in_recovery=false
+2026-12-28 23:48:42.919 UTC [110] LOG:  pg_replica: node 1 DECISION seq=1 primary=1
+2026-12-28 23:48:43.304 UTC [110] LOG:  pg_replica: node 1 synchronous_standby_names = 'ANY 1 (node2, node3)'
+2026-12-28 23:48:43.304 UTC [110] LOG:  pg_replica: node 1 -> leader term=3 leader=1 decided_primary=1 seq=1 quorum=true read_only=false reconfirm=false | repl=primary in_recovery=false
+2026-12-28 23:49:14.771 UTC [110] LOG:  pg_replica: node 1 PROPOSE seq=2 primary=1 live=[(1, 85065032, false), (3, 85064784, true), (2, 85073480, false)] adopt=false
+2026-12-28 23:49:14.832 UTC [110] LOG:  pg_replica: node 1 FENCE -> read-only (decided_primary=1 quorum_ok=true)
+2026-12-28 23:49:14.832 UTC [110] LOG:  pg_replica: node 1 -> follower term=4 leader=2 decided_primary=1 seq=1 quorum=true read_only=true reconfirm=true | repl=primary in_recovery=false
+2026-12-28 23:49:14.833 UTC [110] LOG:  pg_replica: node 1 DECISION seq=2 primary=2
+2026-12-28 23:49:14.833 UTC [110] LOG:  pg_replica: node 1 REJOIN spawn (rewind against primary 2 10.77.100.12:5432)
+2026-12-28 23:49:14.833 UTC [110] LOG:  pg_replica: node 1 -> follower term=4 leader=2 decided_primary=2 seq=2 quorum=true read_only=true reconfirm=false | repl=standby<-10.77.100.12:5432 in_recovery=false
+2026-12-28 23:49:17.023 UTC [737] LOG:  pg_replica: supervisor started (node_id=1, raft_port=7400, voters=[1, 2, 3])
+2026-12-28 23:49:17.023 UTC [737] LOG:  pg_replica: node 1 deadman watchdog started
+2026-12-28 23:49:17.023 UTC [737] LOG:  pg_replica: node 1 openraft started (raft_port=7400, members=[1, 2, 3])
+2026-12-28 23:49:17.206 UTC [737] LOG:  pg_replica: node 1 APPLY repoint standby -> primary 2 (10.77.100.12:5432)
+2026-12-28 23:49:17.367 UTC [737] LOG:  pg_replica: node 1 -> follower term=4 leader=2 decided_primary=2 seq=2 quorum=false read_only=false reconfirm=false | repl=standby<-10.77.100.12:5432 in_recovery=true
+2026-12-28 23:49:17.368 UTC [737] LOG:  pg_replica: node 1 -> follower term=4 leader=2 decided_primary=2 seq=2 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.12:5432 in_recovery=true
+2026-12-28 23:49:17.584 UTC [737] LOG:  pg_replica: node 1 DECISION seq=4 primary=2
+2026-12-28 23:49:17.584 UTC [737] LOG:  pg_replica: node 1 APPLY repoint standby -> primary 2 (10.77.100.12:5432)
+2026-12-28 23:49:17.625 UTC [737] LOG:  pg_replica: node 1 -> follower term=4 leader=2 decided_primary=2 seq=4 quorum=true read_only=false reconfirm=false | repl=standby<-10.77.100.12:5432 in_recovery=true

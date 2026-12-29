@@ -1,0 +1,4 @@
+## 3. Link between A and C cut
+a: pg_replica node_id=1 | candidate term=6 leader=0 decided_primary=1 seq=2 quorum=true read_only=false reconfirm=false | repl=primary in_recovery=false
+b: pg_replica node_id=2 | follower term=4 leader=3 decided_primary=2 seq=3 quorum=true read_only=false reconfirm=false | repl=primary in_recovery=false
+for comparison, pg_stat_replication at the leader: node3 streaming 0 bytes behind
