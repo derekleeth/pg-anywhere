@@ -1,6 +1,7 @@
 """Writes rows through a multi-host connection string and logs what the app was told about each one.
 
     writer.py <seconds> <log.csv> [--drivers a,b] [--workers 2] [--hosts 1,2,3] [--statement-timeout ms]
+                                 [--give-up 5]
 
 Each row has an ID made here, so afterwards `check.py` can look for every acknowledged one.
 Outcomes: ack (COMMIT succeeded), unknown (COMMIT was sent and failed), fail (failed before COMMIT).
@@ -15,6 +16,7 @@ ap.add_argument("--drivers", default="psycopg,psycopg2,asyncpg,sa-psycopg,sa-asy
 ap.add_argument("--workers", type=int, default=2)
 ap.add_argument("--hosts", default="1,2,3")
 ap.add_argument("--statement-timeout", type=int, default=0)
+ap.add_argument("--give-up", type=int, default=0, help="seconds after which the app stops waiting for a silent server")
 a = ap.parse_args()
 
 HOSTS = [f"10.77.100.1{n}" for n in a.hosts.split(",")]
@@ -23,7 +25,8 @@ SQL = "INSERT INTO writes (id, driver) VALUES ('{}', '{}')"
 END = time.time() + a.seconds
 OPTS = f"-c statement_timeout={a.statement_timeout}" if a.statement_timeout else ""
 DSN = (f"host={','.join(HOSTS)} port=5432 user=app password={PW} dbname=postgres "
-       f"target_session_attrs=read-write connect_timeout=2 options='{OPTS}'")
+       f"target_session_attrs=read-write connect_timeout=2 options='{OPTS}'"
+       + (f" tcp_user_timeout={a.give_up * 1000}" if a.give_up else ""))
 log = open(a.log, "w", buffering=1)
 log.write("start,end,driver,worker,id,outcome,error\n")
 lock = threading.Lock()
@@ -86,6 +89,7 @@ async def raw_asyncpg(driver, worker):
                 settings = {"statement_timeout": str(a.statement_timeout)} if a.statement_timeout else None
                 conn = await asyncpg.connect(host=HOSTS, port=[5432] * len(HOSTS), user="app", password=PW,
                                              database="postgres", target_session_attrs="read-write", timeout=2,
+                                             command_timeout=a.give_up or None,
                                              server_settings=settings)
             tx = conn.transaction()
             await tx.start()
@@ -123,7 +127,7 @@ async def run_async(driver):
     from sqlalchemy.ext.asyncio import create_async_engine
     q = "&".join(f"host={h}:5432" for h in HOSTS)
     engine = create_async_engine(f"postgresql+asyncpg://app:{PW}@/postgres?{q}&target_session_attrs=read-write",
-                                 pool_pre_ping=True, pool_size=a.workers, connect_args={"timeout": 2})
+                                 pool_pre_ping=True, pool_size=a.workers, connect_args={"timeout": 2, "command_timeout": a.give_up or None})
     await asyncio.gather(*(sa_async(engine, driver, w) for w in range(a.workers)))
 
 
@@ -134,7 +138,8 @@ for d in a.drivers.split(","):
     elif d == "sa-psycopg":
         from sqlalchemy import create_engine
         q = "&".join(f"host={h}:5432" for h in HOSTS)
-        eng = create_engine(f"postgresql+psycopg://app:{PW}@/postgres?{q}&target_session_attrs=read-write&connect_timeout=2",
+        eng = create_engine(f"postgresql+psycopg://app:{PW}@/postgres?{q}&target_session_attrs=read-write&connect_timeout=2"
+                            + (f"&tcp_user_timeout={a.give_up * 1000}" if a.give_up else ""),
                             pool_pre_ping=True, pool_size=a.workers)
         threads += [threading.Thread(target=sa_sync, args=(eng, d, w), daemon=True) for w in range(a.workers)]
     else:

@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Runs one site of a highly available Postgres: Postgres, Patroni and etcd as one service with one config file.
+
+    pgha run             start everything and keep it running (the container or systemd unit runs this)
+    pgha status          what every site is doing, and what is wrong; works at any site
+    pgha switch <site>   move the leader to another site
+
+It reads /etc/pgha.conf and nothing else. This is a prototype: etcd and the Patroni API have no TLS or passwords.
+"""
+import base64, json, os, shutil, signal, subprocess, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+BASE = "/var/lib/postgresql"
+DATA, ETCD, YML = BASE + "/18/docker", BASE + "/etcd", BASE + "/patroni.yml"
+BIN = "/usr/lib/postgresql/18/bin"
+conf = {}
+for line in open("/etc/pgha.conf"):
+    if "=" in line and not line.startswith("#"):
+        k, v = line.strip().split("=", 1)
+        conf[k] = v.strip("'\"")
+ME = conf["SITE"]
+SITES = dict(p.split("@") for p in conf["SITES"].split())  # name -> address
+
+
+def http(url, body=None, timeout=2):
+    data = json.dumps(body).encode() if body is not None else None
+    with urllib.request.urlopen(urllib.request.Request(url, data), timeout=timeout) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def etcd(path, body, timeout=2):
+    """Asks this site's etcd first, then the others."""
+    err = None
+    for s in sorted(SITES, key=lambda s: s != ME):
+        try:
+            return http(f"http://{SITES[s]}:2379/v3/{path}", body, timeout)
+        except Exception as e:
+            err = e
+    raise err
+
+
+b64 = lambda s: base64.b64encode(s.encode()).decode()
+
+
+def get(key, prefix=False):
+    body = {"key": b64(key)}
+    if prefix:
+        body["range_end"] = b64(key[:-1] + chr(ord(key[-1]) + 1))
+    return {base64.b64decode(kv["key"]).decode(): base64.b64decode(kv["value"]).decode()
+            for kv in etcd("kv/range", body).get("kvs", [])}
+
+
+# ---- run ----
+
+def start_etcd():
+    """The arguments for etcd. An empty server that replaces a dead one takes over that one's place."""
+    peers, state = {s: f"http://{a}:2380" for s, a in SITES.items()}, "new"
+    if not os.path.isdir(ETCD + "/member"):
+        for s in SITES:
+            if s == ME:
+                continue
+            try:
+                url = f"http://{SITES[s]}:2379/v3/cluster/member/"
+                old = [m for m in http(url + "list", {})["members"] if peers[ME] in m["peerURLs"]]
+                # Before the cluster has first formed, there is no leader and this fails, so the state stays "new".
+                if not get("/pgha/formed"):
+                    continue
+                for m in old:
+                    http(url + "remove", {"ID": m["ID"]}, 10)
+                for _ in range(20):
+                    try:
+                        http(url + "add", {"peerURLs": [peers[ME]]}, 10)
+                        break
+                    except Exception:
+                        time.sleep(1)  # etcd refuses until it has seen the removal and its members are healthy
+                state = "existing"
+                break
+            except Exception:
+                continue
+    me = SITES[ME]
+    return ["etcd", "--name", ME, "--data-dir", ETCD, "--listen-peer-urls", f"http://{me}:2380",
+            "--listen-client-urls", f"http://{me}:2379,http://127.0.0.1:2379", "--advertise-client-urls", f"http://{me}:2379",
+            "--initial-advertise-peer-urls", peers[ME], "--initial-cluster", ",".join(f"{s}={u}" for s, u in peers.items()),
+            "--initial-cluster-state", state, "--heartbeat-interval", conf.get("HEARTBEAT_MS", "150"),
+            "--election-timeout", str(10 * int(conf.get("HEARTBEAT_MS", "150"))), "--auto-compaction-retention", "1h",
+            "--log-level", "warn"]
+
+
+def write_patroni():
+    ttl = int(conf.get("TTL", 20))
+    step = ttl // 4
+    no_vote = conf.get("LAST_RESORT", "").split()
+    y = {
+        "scope": "main", "name": ME, "namespace": "/patroni/",
+        "restapi": {"listen": "0.0.0.0:8008", "connect_address": SITES[ME] + ":8008"},
+        "etcd3": {"hosts": [a + ":2379" for a in sorted(SITES.values(), key=lambda a: a != SITES[ME])]},
+        "tags": {"failover_priority": 1 if ME in no_vote else 2},
+        "bootstrap": {
+            "dcs": {
+                "ttl": ttl, "loop_wait": step, "retry_timeout": step, "maximum_lag_on_failover": 1 << 40,
+                "synchronous_mode": "quorum", "synchronous_mode_strict": True, "synchronous_node_count": 1,
+                "postgresql": {
+                    "use_pg_rewind": True, "use_slots": True,
+                    "parameters": {"wal_log_hints": "on", "wal_keep_size": "512MB", "max_slot_wal_keep_size": "4GB",
+                                   "max_wal_senders": 10, "max_replication_slots": 10, "shared_buffers": "256MB",
+                                   "wal_receiver_status_interval": "1s"},
+                    "pg_hba": ["local all all trust", f"host replication replicator {conf['ALLOW']} scram-sha-256",
+                               f"host all all {conf['ALLOW']} scram-sha-256",
+                               "host replication replicator 127.0.0.1/32 scram-sha-256", "host all all 127.0.0.1/32 scram-sha-256"]}},
+            "initdb": [{"encoding": "UTF8"}, "data-checksums"]},
+        "postgresql": {
+            "listen": "0.0.0.0:5432", "connect_address": SITES[ME] + ":5432", "data_dir": DATA, "bin_dir": BIN,
+            "pgpass": BASE + "/.pgpass-patroni", "remove_data_directory_on_rewind_failure": True,
+            "remove_data_directory_on_diverged_timelines": True,
+            "basebackup": {"checkpoint": "fast"},  # the default can wait minutes for a slow checkpoint
+            "authentication": {"superuser": {"username": "postgres", "password": conf["POSTGRES_PASSWORD"]},
+                               "replication": {"username": "replicator", "password": conf["REPLICATION_PASSWORD"]}}}}
+    if conf.get("AFTER_CREATE"):
+        y["bootstrap"]["post_bootstrap"] = conf["AFTER_CREATE"]
+    with open(YML, "w") as f:
+        json.dump(y, f, indent=1)  # JSON is valid YAML
+    os.chmod(YML, 0o600)
+    shutil.chown(YML, "postgres")
+
+
+last_error = {}
+
+
+def follow(p, name):
+    for raw in p.stdout:
+        line = raw.decode(errors="replace").rstrip()
+        print(f"{name}: {line}", flush=True)
+        if name == "patroni" and any(w in line for w in ("FATAL", "PANIC", "No space left", "could not")):
+            if "the database system is" not in line and "administrator command" not in line:
+                last_error.update(t=time.time(), line=line[-200:])
+
+
+def answers(site):
+    """Which parts of a site answer from here. A frozen process accepts connections, so each must really reply."""
+    a, r = SITES[site], {}
+    for part, url in (("etcd", f"http://{a}:2379/health?serializable=true"), ("Patroni", f"http://{a}:8008/patroni")):
+        try:
+            http(url, timeout=3)
+            r[part] = True
+        except urllib.error.HTTPError:
+            r[part] = True
+        except Exception:
+            r[part] = False
+    r["Postgres"] = subprocess.run([BIN + "/pg_isready", "-q", "-t", "3", "-h", a]).returncode in (0, 1)
+    return r
+
+
+def psql(q):
+    p = subprocess.run(["gosu", "postgres", "psql", "-XAtc", q], capture_output=True, text=True, timeout=5)
+    return p.stdout.strip()
+
+
+def report():
+    """Every few seconds each site stores in etcd what it sees, so that any site can tell what is wrong at another."""
+    pool = ThreadPoolExecutor(8)
+    while True:
+        try:
+            u = shutil.disk_usage(BASE)
+            r = {"t": time.time(), "disk": round(100 * (u.total - u.free) / u.total),
+                 "sees": dict(zip(SITES, pool.map(answers, SITES)))}
+            try:
+                r["copying"] = http(f"http://{SITES[ME]}:8008/patroni")["state"] == "creating replica"
+            except urllib.error.HTTPError as e:
+                r["copying"] = json.loads(e.read())["state"] == "creating replica"
+            except Exception:
+                pass
+            try:
+                r["leader"] = psql("SELECT NOT pg_is_in_recovery()") == "t"
+                r["streaming"] = psql("SELECT count(*) FROM pg_stat_wal_receiver WHERE status = 'streaming'") == "1"
+                r["lag"] = dict(x.split("|") for x in psql(
+                    "SELECT application_name, pg_wal_lsn_diff(pg_current_wal_lsn(), flush_lsn)::bigint FROM pg_stat_replication "
+                    "WHERE NOT pg_is_in_recovery() AND state = 'streaming'").split())
+            except Exception:
+                pass
+            if last_error and time.time() - last_error["t"] < 30:
+                r["error"] = last_error["line"]
+            etcd("kv/put", {"key": b64("/pgha/site/" + ME), "value": b64(json.dumps(r))}, 3)
+        except Exception as e:
+            print("pgha: can't store this site's report:", e, flush=True)
+        time.sleep(3)
+
+
+def run():
+    os.makedirs(BASE + "/18", exist_ok=True)
+    os.makedirs(ETCD, mode=0o700, exist_ok=True)
+    subprocess.run(["chown", "postgres:postgres", BASE, BASE + "/18"])
+    subprocess.run(["chown", "-R", "postgres:postgres", ETCD])
+    write_patroni()
+    procs, stopping = {}, []
+
+    def stop(*_):
+        stopping.append(1)
+        for n in ("patroni", "etcd"):  # Patroni first: it stops Postgres and releases the leader key through etcd
+            if n in procs and procs[n].poll() is None:
+                procs[n].send_signal(signal.SIGTERM)
+                try:
+                    procs[n].wait(15)
+                except subprocess.TimeoutExpired:
+                    procs[n].kill()
+        os._exit(0)
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+
+    def start(name, cmd):
+        env = {**os.environ, "PATH": BIN + ":" + os.environ["PATH"]}
+        procs[name] = subprocess.Popen(["gosu", "postgres"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        threading.Thread(target=follow, args=(procs[name], name), daemon=True).start()
+
+    etcd_cmd = start_etcd()
+    start("etcd", etcd_cmd)
+    while not stopping:  # Only the home site creates the database; the others wait for it.
+        try:
+            if get("/patroni/main/initialize").get("/patroni/main/initialize") or ME == conf["HOME"]:
+                etcd("kv/put", {"key": b64("/pgha/formed"), "value": b64("yes")})
+                break
+        except Exception:
+            pass
+        if procs["etcd"].poll() is not None:
+            start("etcd", etcd_cmd)
+        time.sleep(0.5)
+    start("patroni", ["patroni", YML])
+    threading.Thread(target=report, daemon=True).start()
+    while True:
+        time.sleep(1)
+        for n, cmd in (("etcd", etcd_cmd), ("patroni", ["patroni", YML])):
+            if procs[n].poll() is not None and not stopping:
+                print(f"pgha: {n} exited with {procs[n].returncode}; starting it again", flush=True)
+                start(n, cmd)
+
+
+# ---- status ----
+
+def status():
+    now, problems, reports = time.time(), [], {}
+    with ThreadPoolExecutor(8) as pool:
+        here = dict(zip(SITES, pool.map(answers, SITES)))
+    try:
+        reports = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True).items()}
+    except Exception:
+        problems.append("etcd has no majority: at least two sites are down or cut off, so no writes are accepted")
+    fresh = {s: r for s, r in reports.items() if now - r["t"] < 15}
+    fresh.setdefault(ME, {})["sees"] = here
+    for s in SITES:
+        seen = {o: r["sees"][s] for o, r in fresh.items() if o != s and s in r.get("sees", {})}
+        blind = [o for o, v in seen.items() if not any(v.values())]
+        r = fresh.get(s)
+        if seen and len(blind) == len(seen):
+            problems.append(f"site {s}: nothing there answers; the server is down, frozen or cut off from every site")
+            continue
+        for o in blind:
+            if s < o or o not in fresh or not r:
+                problems.append(f"link between sites {o} and {s}: down, although both sites work")
+        ok = [v for v in seen.values() if any(v.values())]
+        why = f"; last error: {r['error']}" if r and r.get("error") else ""
+        if r and r.get("copying"):
+            problems.append(f"site {s}: is copying the database from the leader; wait for it to finish")
+            continue
+        for part in ("etcd", "Patroni", "Postgres"):
+            if ok and not any(v[part] for v in ok):
+                problems.append(f"site {s}: {part} is stopped or frozen{why}")
+        if not r:
+            problems.append(f"site {s}: pgha has stopped reporting")
+            continue
+        if r.get("disk", 0) >= 95:
+            problems.append(f"site {s}: the disk is {r['disk']}% full")
+        if ok and any(v["Postgres"] for v in ok) and not r.get("leader") and r.get("streaming") is False:
+            problems.append(f"site {s}: its Postgres doesn't receive changes from the leader{why}")
+    leaders = [s for s, r in fresh.items() if r.get("leader")]
+    if len(leaders) != 1:
+        problems.append("no site is the leader" if not leaders else "more than one leader: " + ", ".join(leaders))
+    for l in leaders:
+        for s, lag in fresh[l].get("lag", {}).items():
+            if int(lag) > int(conf.get("LAG_ALERT_MB", 16)) << 20:
+                problems.append(f"site {s}: its Postgres is {int(lag) >> 20} MB behind the leader")
+    for s in SITES:
+        r = fresh.get(s, {})
+        role = "leader" if r.get("leader") else "standby, up to date" if r.get("streaming") else "not working"
+        print(f"site {s} ({SITES[s]}): {role}" + (f", disk {r['disk']}% full" if "disk" in r else ""))
+    print("\n".join(["PROBLEMS:"] + ["  " + p for p in problems]) if problems else "all good")
+    sys.exit(bool(problems))
+
+
+def switch(to):
+    leader = get("/patroni/main/leader").get("/patroni/main/leader")
+    sys.exit(subprocess.run(["gosu", "postgres", "patronictl", "-c", YML, "switchover", "main", "--leader", leader,
+                             "--candidate", to, "--force"]).returncode)
+
+
+cmd = sys.argv[1:] or ["help"]
+if cmd == ["run"]:
+    run()
+elif cmd == ["status"]:
+    status()
+elif cmd[0] == "switch" and len(cmd) == 2 and cmd[1] in SITES:
+    switch(cmd[1])
+else:
+    sys.exit(__doc__)

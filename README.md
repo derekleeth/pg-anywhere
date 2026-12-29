@@ -38,6 +38,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [Prior art](docs/prior-art.md) | PgDog, pg_replica, Patroni and others compared |
 | [Simplicity test](docs/simplicity-test.md) | What counts as simple enough to install, run and troubleshoot |
 | [pg_replica results](docs/pg-replica-results.md) | The first prototype: it lost acknowledged writes |
+| [Patroni bundle results](docs/patroni-results.md) | The second prototype: it lost nothing and passed the simplicity test |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |
 | [Baseline results](docs/baseline-results.md) | What quorum commit and distance cost, measured on one laptop |
 | [Four-site results](docs/four-site-results.md) | The same with uneven distances between four sites |

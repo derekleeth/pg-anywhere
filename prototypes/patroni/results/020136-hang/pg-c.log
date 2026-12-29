@@ -1,0 +1,150 @@
+patroni: 2026-12-29 02:01:09,313 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.12 port=5432 target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+patroni: 2026-12-29 02:01:09,752 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 02:01:09,923 INFO: running pg_rewind from b in progress
+patroni: 2026-12-29 02:01:12,594 INFO: pg_rewind exit code=0
+patroni: 2026-12-29 02:01:12,594 INFO:  stdout=
+patroni: 2026-12-29 02:01:12,594 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/693C370 on timeline 4
+patroni: pg_rewind: rewinding from last common checkpoint at 0/62D3DD8 on timeline 4
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-29 02:01:12,595 WARNING: Postgresql is not running.
+patroni: 2026-12-29 02:01:12,595 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 02:01:12,596 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724538580186161293
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Tue Dec 29 02:01:11 2026
+patroni:   Latest checkpoint location: 0/693C530
+patroni:   Latest checkpoint's REDO location: 0/693C4D8
+patroni:   Latest checkpoint's REDO WAL file: 000000050000000000000006
+patroni:   Latest checkpoint's TimeLineID: 5
+patroni:   Latest checkpoint's PrevTimeLineID: 5
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:53316
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 745
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 53316
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 02:00:33 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/6C3B2B8
+patroni:   Min recovery ending loc's timeline: 5
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: becd4d67af1adb6f9b7d7062430319920d50e68bb558fd17606eaade3229de5e
+patroni: 
+patroni: 2026-12-29 02:01:12,597 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 02:01:12,629 INFO: starting as a secondary
+patroni: 2026-12-29 02:01:12,630 INFO: closed patroni connections to postgres
+patroni: 2026-12-29 02:01:12,879 INFO: postmaster pid=3012
+patroni: 2026-12-29 02:01:12.912 UTC [3012] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 02:01:12.912 UTC [3012] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 02:01:12.917 UTC [3012] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 02:01:12.926 UTC [3019] LOG:  database system was interrupted while in recovery at log time 2026-12-29 02:00:33 UTC
+patroni: 2026-12-29 02:01:12.926 UTC [3019] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 02:01:12.930 UTC [3020] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:01:12.937 UTC [3022] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:01:13,529 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:01:13.531 UTC [3023] FATAL:  the database system is starting up
+patroni: 2026-12-29 02:01:13.639 UTC [3019] LOG:  starting backup recovery with redo LSN 0/62D3CD0, checkpoint LSN 0/62D3DD8, on timeline ID 4
+patroni: 2026-12-29 02:01:13.639 UTC [3019] LOG:  entering standby mode
+patroni: 2026-12-29 02:01:13,640 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:01:13.642 UTC [3024] FATAL:  the database system is starting up
+patroni: 2026-12-29 02:01:13.648 UTC [3019] LOG:  redo starts at 0/62D3CD0
+patroni: 2026-12-29 02:01:13.668 UTC [3019] LOG:  invalid record length at 0/6C27B38: expected at least 24, got 0
+patroni: 2026-12-29 02:01:13.903 UTC [3027] LOG:  started streaming WAL from primary at 0/6000000 on timeline 5
+patroni: 2026-12-29 02:01:13.945 UTC [3029] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-29 02:01:13.945 UTC [3029] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:01:14.234 UTC [3019] LOG:  completed backup recovery with redo LSN 0/62D3CD0 and end LSN 0/6C3B2B8
+patroni: 2026-12-29 02:01:14.234 UTC [3019] LOG:  consistent recovery state reached at 0/6C3B2B8
+patroni: 2026-12-29 02:01:14.234 UTC [3012] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-29 02:01:14,531 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:01:14,542 INFO: establishing a new patroni restapi connection to postgres
+patroni: 2026-12-29 02:01:14,743 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 02:01:14,916 INFO: restarting after failure in progress
+patroni: localhost:5432 - accepting connections
+patroni: 2026-12-29 02:01:14,955 INFO: Lock owner: b; I am c
+patroni: 2026-12-29 02:01:14,966 INFO: Local timeline=5 lsn=0/6CD98C0
+patroni: 2026-12-29 02:01:15,367 INFO: primary_timeline=5
+patroni: 2026-12-29 02:02:04,807 INFO: Got response from a http://10.77.100.11:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 01:59:31.339508+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 121607264, "replayed_location": 121607264, "replayed_timestamp": "2026-12-29 02:02:04.774804+00:00", "paused": false}, "quorum_standby": true, "timeline": 5, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798509724, "tags": {"failover_priority": 2}, "database_system_identifier": "7724538580186161293", "patroni": {"version": "5.0.0", "scope": "main", "name": "a"}}
+patroni: 2026-12-29 02:02:06,740 WARNING: Request failed to b: GET http://10.77.100.12:8008/patroni (HTTPConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7b22c2e3ec40>, 'Connection to 10.77.100.12 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 02:02:06,740 INFO: Wal position of a is ahead of my wal position
+patroni: 2026-12-29 02:02:06,741 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: server signaled
+patroni: 2026-12-29 02:02:06.749 UTC [3012] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 02:02:06.749 UTC [3012] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-29 02:02:06.749 UTC [3012] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-29 02:02:06.750 UTC [3019] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-29 02:02:06.750 UTC [3027] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 02:02:06.750 UTC [3019] LOG:  invalid record length at 0/7456700: expected at least 24, got 0
+patroni: 2026-12-29 02:02:06.750 UTC [3019] LOG:  waiting for WAL to become available at 0/7002000
+patroni: 2026-12-29 02:02:06.750 UTC [3019] LOG:  waiting for WAL to become available at 0/7002000
+patroni: 2026-12-29 02:02:06,879 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-29 02:02:09,809 INFO: Got response from a http://10.77.100.11:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 01:59:31.339508+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 121987832, "replayed_location": 121987832, "replayed_timestamp": "2026-12-29 02:02:06.724157+00:00", "paused": false}, "quorum_standby": true, "timeline": 5, "cluster_unlocked": true, "dcs_last_seen": 1798509729, "tags": {"failover_priority": 2}, "database_system_identifier": "7724538580186161293", "patroni": {"version": "5.0.0", "scope": "main", "name": "a"}}
+patroni: 2026-12-29 02:02:11,741 WARNING: Request failed to b: GET http://10.77.100.12:8008/patroni (HTTPConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7b22c2700af0>, 'Connection to 10.77.100.12 timed out. (connect timeout=2)')))
+patroni: 2026-12-29 02:02:11,741 INFO: Got quorum vote from a
+patroni: 2026-12-29 02:02:11.752 UTC [3019] LOG:  waiting for WAL to become available at 0/7002000
+patroni: 2026-12-29 02:02:11,864 INFO: Assigning synchronous_standby_names to ANY 1 (a,b)
+patroni: server signaled
+patroni: 2026-12-29 02:02:11.869 UTC [3012] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 02:02:11.870 UTC [3012] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,b)"
+patroni: 2026-12-29 02:02:11.871 UTC [3019] LOG:  waiting for WAL to become available at 0/7002000
+patroni: 2026-12-29 02:02:11,918 INFO: promoted self to leader by acquiring session lock
+patroni: server promoting
+patroni: 2026-12-29 02:02:11.919 UTC [3019] LOG:  received promote request
+patroni: 2026-12-29 02:02:11.920 UTC [3019] LOG:  redo done at 0/74566D8 system usage: CPU: user: 0.31 s, system: 0.29 s, elapsed: 58.27 s
+patroni: 2026-12-29 02:02:11.920 UTC [3019] LOG:  last completed transaction was at log time 2026-12-29 02:02:06.730509+00
+patroni: 2026-12-29 02:02:11.924 UTC [3019] LOG:  selected new timeline ID: 6
+patroni: 2026-12-29 02:02:11.952 UTC [3019] LOG:  archive recovery complete
+patroni: 2026-12-29 02:02:11.959 UTC [3012] LOG:  database system is ready to accept connections
+patroni: 2026-12-29 02:02:12.357 UTC [3456] LOG:  standby "a" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:02:12.357 UTC [3456] STATEMENT:  START_REPLICATION SLOT "a" 0/7000000 TIMELINE 5
+patroni: 2026-12-29 02:02:12.533 UTC [3456] LOG:  standby "a" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:02:12.533 UTC [3456] STATEMENT:  START_REPLICATION SLOT "a" 0/7000000 TIMELINE 6
+patroni: 2026-12-29 02:02:12,923 INFO: Lock owner: c; I am c
+patroni: 2026-12-29 02:02:13,052 INFO: Setting leader to c, quorum to 1 of (a, b)
+patroni: 2026-12-29 02:02:13,175 INFO: Assigning synchronous_standby_names to ANY 1 (a)
+patroni: 2026-12-29 02:02:13.181 UTC [3012] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 02:02:13.182 UTC [3012] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a)"
+patroni: 2026-12-29 02:02:14,284 INFO: Setting leader to c, quorum to 0 of (a)
+patroni: 2026-12-29 02:02:44,433 INFO: Lock owner: c; I am c
+patroni: 2026-12-29 02:02:44,556 INFO: Setting leader to c, quorum to 1 of (a, b)
+patroni: 2026-12-29 02:02:44,605 INFO: Assigning synchronous_standby_names to ANY 1 (a,b)
+patroni: 2026-12-29 02:02:44.611 UTC [3012] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 02:02:44.612 UTC [3012] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (a,b)"
+patroni: 2026-12-29 02:02:44.661 UTC [3682] LOG:  standby "b" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:02:44.661 UTC [3682] STATEMENT:  START_REPLICATION SLOT "b" 0/7000000 TIMELINE 6

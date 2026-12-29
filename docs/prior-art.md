@@ -1,6 +1,6 @@
 # Prior art
 
-Checked on 2026-12-28 from each project's own documentation. Claims are the projects' own, except for pg_replica, which [we have tested](pg-replica-results.md).
+Checked on 2026-12-28 from each project's own documentation. Claims are the projects' own, except for [pg_replica](pg-replica-results.md) and [Patroni](patroni-results.md), which we have tested.
 
 | | PgDog | pg_replica | Patroni |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Checked on 2026-12-28 from each project's own documentation. Claims are the proj
 - `synchronous_mode_strict` is required here. Without it, Patroni turns synchronous replication off when no standby is left, to keep writes going.
 - Documents the canceled-commit gap openly.
 - [Multi-site guidance](https://patroni.github.io/latest/ha_multi_dc.html): the store needs three sites, and etcd's timeouts must be raised above 100 ms round trips.
-- Costs simplicity: Patroni, etcd and a proxy at each site, against the goal of one binary. As separate parts they would fail the [simplicity test](simplicity-test.md), so this route needs a bundle.
+- Costs simplicity: Patroni, etcd and a proxy at each site, against the goal of one binary. As separate parts they would fail the [simplicity test](simplicity-test.md), so this route needs a bundle. [Ours](patroni-results.md) lost nothing in 26 leader failures and passed.
 
 ## Others
 

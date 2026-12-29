@@ -1,0 +1,9 @@
+status at the end of the fault:
+site a (10.77.100.11): not working, disk 15% full
+site b (10.77.100.12): not working
+site c (10.77.100.13): not working, disk 15% full
+PROBLEMS:
+  site a: its Postgres doesn't receive changes from the leader; last error: 2026-12-29 02:19:43.386 UTC [633] FATAL:  streaming replication receiver "main" could not connect to the primary server: connection to server at "10.77.100.12", port 5432 failed: Connection refused
+  site b: nothing there answers; the server is down, frozen or cut off from every site
+  site c: its Postgres doesn't receive changes from the leader; last error: 2026-12-29 02:19:43.420 UTC [12320] FATAL:  streaming replication receiver "main" could not connect to the primary server: connection to server at "10.77.100.12", port 5432 failed: Connection refused
+  no site is the leader

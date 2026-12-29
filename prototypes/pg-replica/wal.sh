@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Writes about 1.5 GB of WAL and shows how much of it the leader keeps although both standbys have it.
-. "$(dirname "$0")/lib.sh"
+. "${LIB:-$(dirname "$0")/lib.sh}"
 mkdir -p "$HERE/results/wal"
 wait_healthy 60 || exit 1
 l=$(leader)

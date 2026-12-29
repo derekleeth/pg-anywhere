@@ -1,0 +1,150 @@
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:27.301 UTC [2345] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:27,302 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:29.152 UTC [2347] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:29,152 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:30.281 UTC [1743] LOG:  restarted WAL streaming at 0/4000000 on timeline 2
+patroni: 2026-12-29 01:53:30.425 UTC [1743] LOG:  replication terminated by primary server
+patroni: 2026-12-29 01:53:30.425 UTC [1743] DETAIL:  End of WAL reached on timeline 2 at 0/4B55920.
+patroni: 2026-12-29 01:53:30.440 UTC [1737] LOG:  new timeline 3 forked off current database system timeline 2 before current recovery point 0/4B56AB0
+patroni: 2026-12-29 01:53:30.440 UTC [1737] LOG:  waiting for WAL to become available at 0/4002000
+patroni: 2026-12-29 01:53:30.545 UTC [2373] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:30,545 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:30.685 UTC [2375] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:30,686 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:30.740 UTC [2376] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:30,736 INFO: Lock owner: a; I am b
+patroni: 2026-12-29 01:53:30,741 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:30,741 INFO: Local timeline=None lsn=0/4B56AB0
+patroni: 2026-12-29 01:53:30.745 UTC [2377] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 2026-12-29 01:53:30,745 ERROR: Can not fetch local timeline and lsn from replication connection
+patroni: Traceback (most recent call last):
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1269, in get_replica_timeline
+patroni:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1259, in get_replication_connection_cursor
+patroni:     with get_connection_cursor(**conn_kwargs) as cur:
+patroni:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+patroni:   File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+patroni:     return next(self.gen)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/postgresql/connection.py", line 164, in get_connection_cursor
+patroni:     conn = psycopg.connect(**conn_kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/patroni/psycopg.py", line 150, in connect
+patroni:     ret = _connect(*args, **kwargs)
+patroni:   File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect
+patroni:     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+patroni: psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+patroni: 	Is the server running on that host and accepting TCP/IP connections?
+patroni: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", no encryption
+patroni: 
+patroni: 2026-12-29 01:53:30,745 INFO: Local timeline=None lsn=0/4B56AB0

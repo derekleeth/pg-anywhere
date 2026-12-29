@@ -1,0 +1,13 @@
+leader a; election, fence and decision lines per site before: 0 0 0, after: 0 0 0
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+023332-steady-14-30.5-31.9-a.csv,asyncpg,6496,0,0,0,0,0,18.0,0.08
+023332-steady-14-30.5-31.9-a.csv,psycopg,6427,0,0,0,0,0,18.2,0.08
+023332-steady-14-30.5-31.9-a.csv,psycopg2,6602,0,0,0,0,0,17.8,0.08
+023332-steady-14-30.5-31.9-a.csv,sa-asyncpg,5910,0,0,0,0,0,19.6,0.08
+023332-steady-14-30.5-31.9-a.csv,sa-psycopg,6226,0,0,0,0,0,18.7,0.08
+023332-steady-14-30.5-31.9-b.csv,asyncpg,1971,0,0,0,0,0,60.2,0.14
+023332-steady-14-30.5-31.9-b.csv,psycopg,1976,0,0,0,0,0,60.1,0.14
+023332-steady-14-30.5-31.9-b.csv,psycopg2,1982,0,0,0,0,0,59.9,0.14
+023332-steady-14-30.5-31.9-b.csv,sa-asyncpg,916,0,0,0,0,0,118.4,0.41
+023332-steady-14-30.5-31.9-b.csv,sa-psycopg,1587,0,0,0,0,0,74.8,0.28
+total lost: 0

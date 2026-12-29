@@ -1,0 +1,13 @@
+## 4. C falls behind (its WAL receiver frozen)
+at a:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  PROBLEMS:
+    site c: its Postgres is 88 MB behind the leader
+at b:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  PROBLEMS:
+    site c: its Postgres is 88 MB behind the leader

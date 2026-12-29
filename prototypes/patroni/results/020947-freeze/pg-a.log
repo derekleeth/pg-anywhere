@@ -1,0 +1,150 @@
+patroni: 2026-12-29 02:09:12.264 UTC [7830] LOG:  received fast shutdown request
+patroni: 2026-12-29 02:09:12.266 UTC [7830] LOG:  aborting any active transactions
+patroni: 2026-12-29 02:09:12.266 UTC [7855] FATAL:  canceling authentication due to timeout
+patroni: 2026-12-29 02:09:12.266 UTC [7846] FATAL:  terminating connection due to administrator command
+patroni: 2026-12-29 02:09:12.266 UTC [7845] FATAL:  terminating connection due to administrator command
+patroni: 2026-12-29 02:09:12.266 UTC [7844] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 02:09:12.270 UTC [7834] LOG:  shutting down
+patroni: 2026-12-29 02:09:12.290 UTC [7830] LOG:  database system is shut down
+patroni: 2026-12-29 02:09:12,764 WARNING: Retry got exception: connection problems
+patroni: 2026-12-29 02:09:12,945 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:09:13,080 INFO: running pg_rewind from b in progress
+patroni: 2026-12-29 02:09:13,384 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.12 port=5432 target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+patroni: 2026-12-29 02:09:15,830 INFO: pg_rewind exit code=0
+patroni: 2026-12-29 02:09:15,830 INFO:  stdout=
+patroni: 2026-12-29 02:09:15,830 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/A974A18 on timeline 9
+patroni: pg_rewind: rewinding from last common checkpoint at 0/97D3528 on timeline 9
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-29 02:09:15,831 WARNING: Postgresql is not running.
+patroni: 2026-12-29 02:09:15,831 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:09:15,832 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724538580186161293
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Tue Dec 29 02:09:15 2026
+patroni:   Latest checkpoint location: 0/A974B08
+patroni:   Latest checkpoint's REDO location: 0/A974AB0
+patroni:   Latest checkpoint's REDO WAL file: 0000000A000000000000000A
+patroni:   Latest checkpoint's TimeLineID: 10
+patroni:   Latest checkpoint's PrevTimeLineID: 10
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:118921
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 745
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 118921
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Tue Dec 29 02:08:51 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/AF3D290
+patroni:   Min recovery ending loc's timeline: 10
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: becd4d67af1adb6f9b7d7062430319920d50e68bb558fd17606eaade3229de5e
+patroni: 
+patroni: 2026-12-29 02:09:15,832 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:09:15,972 INFO: starting as a secondary
+patroni: 2026-12-29 02:09:15,973 INFO: closed patroni connections to postgres
+patroni: 2026-12-29 02:09:16,250 INFO: postmaster pid=7917
+patroni: 2026-12-29 02:09:16.282 UTC [7917] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-29 02:09:16.282 UTC [7917] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-29 02:09:16.288 UTC [7917] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-29 02:09:16.296 UTC [7923] LOG:  database system was interrupted while in recovery at log time 2026-12-29 02:08:51 UTC
+patroni: 2026-12-29 02:09:16.296 UTC [7923] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-29 02:09:16.309 UTC [7925] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:09:16.315 UTC [7927] FATAL:  the database system is starting up
+patroni: localhost:5432 - rejecting connections
+patroni: 2026-12-29 02:09:16.823 UTC [7923] LOG:  starting backup recovery with redo LSN 0/97D34D0, checkpoint LSN 0/97D3528, on timeline ID 9
+patroni: 2026-12-29 02:09:16.823 UTC [7923] LOG:  entering standby mode
+patroni: 2026-12-29 02:09:16.832 UTC [7923] LOG:  redo starts at 0/97D34D0
+patroni: 2026-12-29 02:09:16.891 UTC [7923] LOG:  invalid record length at 0/AF31678: expected at least 24, got 0
+patroni: 2026-12-29 02:09:17.000 UTC [7928] LOG:  started streaming WAL from primary at 0/A000000 on timeline 10
+patroni: 2026-12-29 02:09:17.183 UTC [7923] LOG:  completed backup recovery with redo LSN 0/97D34D0 and end LSN 0/AF3D290
+patroni: 2026-12-29 02:09:17.183 UTC [7923] LOG:  consistent recovery state reached at 0/AF3D290
+patroni: 2026-12-29 02:09:17.183 UTC [7917] LOG:  database system is ready to accept read-only connections
+patroni: localhost:5432 - accepting connections
+patroni: 2026-12-29 02:09:17,325 INFO: Lock owner: b; I am a
+patroni: 2026-12-29 02:09:17,325 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-29 02:09:17,347 INFO: Local timeline=10 lsn=0/AFDC498
+patroni: 2026-12-29 02:09:17,531 INFO: primary_timeline=10
+patroni: 2026-12-29 02:09:18,182 INFO: establishing a new patroni restapi connection to postgres
+etcd: {"level":"warn","ts":"2026-12-29T02:10:04.943514Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"b40926b711579174","remote-peer-id":"ccb941229e7a903b","error":"read tcp 10.77.100.11:55048->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:04.943601Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"ccb941229e7a903b","error":"failed to read ccb941229e7a903b on stream Message (read tcp 10.77.100.11:55048->10.77.100.12:2380: i/o timeout)"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:04.990654Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"b40926b711579174","remote-peer-id":"ccb941229e7a903b","error":"read tcp 10.77.100.11:55036->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:22.004179Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:33044->10.77.100.12:2380: i/o timeout"}
+patroni: 2026-12-29 02:10:23,788 INFO: Got response from c http://10.77.100.13:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-29 02:07:49.662232+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 197876216, "replayed_location": 197876216, "replayed_timestamp": "2026-12-29 02:10:00.053832+00:00", "paused": false}, "quorum_standby": true, "timeline": 10, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798510223, "tags": {"failover_priority": 1}, "database_system_identifier": "7724538580186161293", "patroni": {"version": "5.0.0", "scope": "main", "name": "c"}}
+patroni: 2026-12-29 02:10:25,736 WARNING: Request failed to b: GET http://10.77.100.12:8008/patroni (HTTPConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ReadTimeoutError("HTTPConnectionPool(host='10.77.100.12', port=8008): Read timed out. (read timeout=2)")))
+patroni: 2026-12-29 02:10:25,736 INFO: Got quorum vote from c
+patroni: 2026-12-29 02:10:25,925 INFO: Assigning synchronous_standby_names to ANY 1 (b,c)
+patroni: 2026-12-29 02:10:25.933 UTC [7917] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-29 02:10:25.934 UTC [7917] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (b,c)"
+patroni: 2026-12-29 02:10:26,000 INFO: promoted self to leader by acquiring session lock
+patroni: server promoting
+patroni: 2026-12-29 02:10:26.002 UTC [7923] LOG:  received promote request
+patroni: 2026-12-29 02:10:26.002 UTC [7928] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-29 02:10:26.002 UTC [7923] LOG:  invalid record length at 0/BCB59F8: expected at least 24, got 0
+patroni: 2026-12-29 02:10:26.002 UTC [7923] LOG:  redo done at 0/BCB59D0 system usage: CPU: user: 0.31 s, system: 0.32 s, elapsed: 69.17 s
+patroni: 2026-12-29 02:10:26.002 UTC [7923] LOG:  last completed transaction was at log time 2026-12-29 02:10:00.053832+00
+patroni: 2026-12-29 02:10:26.020 UTC [7923] LOG:  selected new timeline ID: 11
+patroni: 2026-12-29 02:10:26.053 UTC [7923] LOG:  archive recovery complete
+patroni: 2026-12-29 02:10:26.074 UTC [7917] LOG:  database system is ready to accept connections
+patroni: 2026-12-29 02:10:26,001 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 02:10:26,149 INFO: updated leader lock during promote
+patroni: 2026-12-29 02:10:26.608 UTC [8425] LOG:  standby "c" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:10:26.608 UTC [8425] STATEMENT:  START_REPLICATION SLOT "c" 0/B000000 TIMELINE 10
+patroni: 2026-12-29 02:10:26.801 UTC [8425] LOG:  standby "c" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:10:26.801 UTC [8425] STATEMENT:  START_REPLICATION SLOT "c" 0/B000000 TIMELINE 11
+etcd: {"level":"warn","ts":"2026-12-29T02:10:27.004810Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:33064->10.77.100.12:2380: i/o timeout"}
+patroni: 2026-12-29 02:10:27,005 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 02:10:27,193 INFO: Setting leader to a, quorum to 1 of (b, c)
+patroni: 2026-12-29 02:10:27,258 INFO: Assigning synchronous_standby_names to ANY 1 (c)
+patroni: server signaled
+patroni: 2026-12-29 02:10:27.264 UTC [7917] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 02:10:27.264 UTC [7917] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (c)"
+patroni: 2026-12-29 02:10:28,369 INFO: Setting leader to a, quorum to 0 of (c)
+etcd: {"level":"warn","ts":"2026-12-29T02:10:32.005134Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:50570->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:37.006314Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:50596->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:42.006861Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:44910->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:47.007067Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"ccb941229e7a903b","rtt":"29.141126ms","error":"read tcp 10.77.100.11:44942->10.77.100.12:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:50.275015Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"b40926b711579174","remote-peer-id":"ccb941229e7a903b","error":"EOF"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:50.278505Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"b40926b711579174","remote-peer-id":"ccb941229e7a903b","error":"EOF"}
+etcd: {"level":"warn","ts":"2026-12-29T02:10:50.283415Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"b40926b711579174","remote-peer-id":"ccb941229e7a903b"}
+patroni: 2026-12-29 02:11:03,616 INFO: Lock owner: a; I am a
+patroni: 2026-12-29 02:11:03,757 INFO: Setting leader to a, quorum to 1 of (b, c)
+patroni: 2026-12-29 02:11:03,822 INFO: Assigning synchronous_standby_names to ANY 1 (b,c)
+patroni: server signaled
+patroni: 2026-12-29 02:11:03.828 UTC [7917] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-29 02:11:03.829 UTC [7917] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 (b,c)"
+patroni: 2026-12-29 02:11:03.830 UTC [8633] LOG:  standby "b" is now a candidate for quorum synchronous standby
+patroni: 2026-12-29 02:11:03.830 UTC [8633] STATEMENT:  START_REPLICATION SLOT "b" 0/C000000 TIMELINE 11

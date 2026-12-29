@@ -1,0 +1,13 @@
+## 1. Postgres stopped at C and can't start
+at a:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): not working, disk 15% full
+  PROBLEMS:
+    site c: Postgres is stopped or frozen; last error: but could not open file "/var/lib/postgresql/18/docker/global/pg_control": No such file or directory
+at b:
+  site a (10.77.100.11): leader, disk 15% full
+  site b (10.77.100.12): standby, up to date, disk 15% full
+  site c (10.77.100.13): not working, disk 15% full
+  PROBLEMS:
+    site c: Postgres is stopped or frozen; last error: but could not open file "/var/lib/postgresql/18/docker/global/pg_control": No such file or directory

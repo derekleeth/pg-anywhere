@@ -1,0 +1,21 @@
+before:
+144 MB in pg_wal; wal_keep_size 512MB, max_wal_size 1GB
+slot b: active true, holds back 0 bytes
+slot c: active true, holds back 0 bytes
+b: 0 bytes behind
+c: 0 bytes behind
+CREATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+INSERT 0 1100000
+TRUNCATE TABLE
+CHECKPOINT
+CHECKPOINT
+after:
+1168 MB in pg_wal; wal_keep_size 512MB, max_wal_size 1GB
+slot b: active true, holds back 0 bytes
+slot c: active true, holds back 0 bytes
+b: 0 bytes behind
+c: 0 bytes behind
