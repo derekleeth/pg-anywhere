@@ -326,7 +326,7 @@ To let the standbys answer some of the reads, add a second engine and use it onl
 readonly_engine = engine.execution_options(postgresql_readonly=True)
 ```
 
-Everything else goes to the leader, also single `SELECT`s. A standby can be a moment behind, so don't use the second engine to look at something that was just saved, or to find out whether a write succeeded.
+Everything else goes to the leader, also single `SELECT`s. A standby is usually a moment behind, and up to 30 seconds while a long read runs on it, so don't use the second engine to look at something that was just saved, or to find out whether a write succeeded.
 
 Good to know:
 

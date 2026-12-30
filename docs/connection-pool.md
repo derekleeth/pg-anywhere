@@ -39,9 +39,14 @@ Five drivers wrote from apps at A (the leader) and B. Every confirmed write was 
 
 ## The shop app
 
-The [shop app](app-test-results.md) ran on the laptop through the pool, with its order pages reading from a standby. **No confirmed order was lost in 8 runs with a fault and one planned switch.** Its tuned versions could take orders again after 20 to 23 seconds when the leader died, froze or was cut off with its site; at the cut-off site, only when the link was back. A planned switch took 3 seconds.
+The [shop app](app-test-results.md) ran on the laptop through the pool, with its order pages reading from a standby. **No confirmed order was lost in 11 runs with a fault and one planned switch.** Its tuned versions could take orders again after 20 to 23 seconds when the leader died, froze or was cut off with its site; at the cut-off site, only when the link was back. A planned switch took 3 seconds.
 
-**A standby can show old data for longer than a moment.** In one of two runs in which the whole site A was cut off, users at B didn't find about 500 of 690 orders for each version of the app right after placing them. Likely cause: Postgres kept the open transactions of the cut-off site for up to 2 hours, and such a transaction can hold up new data at a standby. The bundle now ends them after about 20 seconds. The case itself hasn't come back in the cloud, and the laptop hasn't repeated it yet.
+**A standby can show old data for up to 30 seconds.** In one of the first two runs in which the whole site A was cut off, users at B didn't find about 500 of 690 orders for each version of the app right after placing them. Nothing was lost; the standby was behind.
+
+- **Cause:** Postgres kept a transaction of the cut-off site open at the standby. Such a leftover can hold up all new data there, for 30 seconds at most. Made on purpose in the cloud, it held up the data for about 30 seconds, with the same error message.
+- **Fix:** Postgres now ends the sessions of a cut-off site after about 20 seconds. That is about when a new leader takes over, so the leftover is mostly gone before new data arrives.
+- **Repeated on the laptop with the fix:** 1 missed look in three runs. In those runs C became the leader and not B, so they aren't an exact repeat.
+- **It still applies to your own long reads.** A report that runs on a standby can hold up new data there for up to 30 seconds. That comes from Postgres, with or without the pool.
 
 ## Canceled commits
 
