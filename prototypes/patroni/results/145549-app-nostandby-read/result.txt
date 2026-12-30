@@ -1,0 +1,23 @@
+fault: nostandby; leader before: a, after: a; fault from 1798642613.270 to 1798642651.486; whole again after: 5 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,584,0,0,4,0,160,13,24.9,36.8,66,357
+a,psycopg plain,599,0,0,4,0,52,20,35.8,36.9,64,4040
+a,psycopg-async tuned,583,0,0,4,0,140,16,25.1,36.8,67,305
+a,asyncpg plain,588,0,0,4,0,0,24,36.0,37.0,66,4263
+a,psycopg tuned,591,0,0,4,0,82,13,35.8,36.9,65,2536
+b,psycopg plain,523,0,0,4,0,60,19,35.8,36.9,111,4319
+b,psycopg tuned,492,0,0,4,0,50,15,35.8,37.0,125,3885
+b,psycopg-async tuned,485,0,0,3,0,129,16,20.1,32.3,129,379
+b,asyncpg tuned,429,0,0,4,0,148,15,24.0,36.8,159,362
+b,asyncpg plain,522,0,0,4,0,66,20,36.0,37.1,111,4286
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 63 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) remaining connection slots are res
+  asyncpg plain: 3 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) sorry, too many clients already #
+  asyncpg tuned: 310 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  asyncpg tuned: 1 x 500 TimeoutError: 
+  psycopg plain: 112 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 112 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 20 x 500 TimeoutError: QueuePool limit of size # overflow # reached, connection timed out, timeout # #
+  psycopg-async tuned: 270 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 1 x no answer ReadError
