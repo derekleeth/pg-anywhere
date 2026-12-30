@@ -10,15 +10,16 @@ ALLOW=192.0.2.0/24
 CLUSTER_KEY=
 BACKUP_KEY=
 
-# Backups. Without BACKUP_TO they are off. The storage must survive the loss of these servers.
-BACKUP_TO=s3://bucket/folder
-BACKUP_S3_ENDPOINT=s3.example.com
-# Only if the storage has several servers with the same content, such as a Garage cluster. Each site uses the
-# fastest one that answers.
-# BACKUP_S3_HOSTS="a@192.0.2.21 b@192.0.2.22 d@192.0.2.24"
-BACKUP_S3_REGION=us-east-1
-BACKUP_S3_KEY=
-BACKUP_S3_SECRET=
+# Backups. Three servers keep them, each a full copy. They can be the servers above, with the same name and address, or
+# others that run the same package with this same file. Any two of them are enough. Without STORAGE, backups are off.
+STORAGE="a@192.0.2.11 b@192.0.2.12 d@192.0.2.14"
 BACKUP_KEEP_DAYS=14
 # When the daily backup starts, in UTC.
 BACKUP_AT=02:00
+
+# Or, instead of STORAGE, an S3 service that you have already. It must survive the loss of these servers.
+# BACKUP_TO=s3://bucket/folder
+# BACKUP_S3_ENDPOINT=s3.example.com
+# BACKUP_S3_REGION=us-east-1
+# BACKUP_S3_KEY=
+# BACKUP_S3_SECRET=

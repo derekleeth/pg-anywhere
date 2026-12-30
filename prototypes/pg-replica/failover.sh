@@ -45,6 +45,7 @@ case $what in
     dc exec -T "pg-$old" sh -c "$(for s in $others; do [ $s = "$new" ] || echo "ip route del blackhole 10.77.100.1$(num $s); ip route del blackhole 10.77.100.2$(num $s);"; done)"
     sleep "${GAP:-3}"
     dc exec -T "pg-$old" sh -c "ip route del blackhole 10.77.100.1$(num $new); ip route del blackhole 10.77.100.2$(num $new)"
+    heal_site "$old" # anything else that cut_site cut, such as a storage site
     ;;
   hang) dc exec -T "pg-$old" pkill -CONT -f "$HANG" ;;
   freeze) dc unpause "pg-$old" >/dev/null 2>&1 ;;

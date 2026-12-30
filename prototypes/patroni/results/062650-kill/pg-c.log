@@ -1,0 +1,150 @@
+patroni: 2026-12-30 06:23:46.907 UTC [1148] LOG:  replication terminated by primary server
+patroni: 2026-12-30 06:23:46.907 UTC [1148] DETAIL:  End of WAL reached on timeline 11 at 0/F60000A0.
+patroni: 2026-12-30 06:23:46.939 UTC [126] LOG:  new target timeline is 12
+patroni: 2026-12-30 06:23:47.004 UTC [1148] LOG:  restarted WAL streaming at 0/F6000000 on timeline 12
+patroni: 2026-12-30 06:23:47,781 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:23:47,785 INFO: Local timeline=12 lsn=0/F60001A8
+patroni: 2026-12-30 06:23:47,788 INFO: Local timeline=12 lsn=0/F60001A8
+patroni: 2026-12-30 06:23:52,841 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:23:52,844 INFO: Local timeline=12 lsn=0/F60002A0
+patroni: 2026-12-30 06:23:53,180 INFO: primary_timeline=12
+patroni: 2026-12-30 06:24:42.085 UTC [1148] LOG:  replication terminated by primary server
+patroni: 2026-12-30 06:24:42.085 UTC [1148] DETAIL:  End of WAL reached on timeline 12 at 0/F80000A0.
+patroni: 2026-12-30 06:24:42.085 UTC [1148] FATAL:  could not send end-of-streaming message to primary: SSL connection has been closed unexpectedly
+patroni: 	invalid socket
+patroni: 	no COPY in progress
+patroni: 2026-12-30 06:24:42.086 UTC [126] LOG:  record with incorrect prev-link 21CDF300/18080200 at 0/F80000A0
+patroni: 2026-12-30 06:24:42.223 UTC [1657] FATAL:  streaming replication receiver "main" could not connect to the primary server: connection to server at "10.77.100.12", port 5432 failed: FATAL:  the database system is shutting down
+patroni: 2026-12-30 06:24:42.223 UTC [126] LOG:  waiting for WAL to become available at 0/F80000B8
+patroni: 2026-12-30 06:24:44,191 INFO: Got response from a https://10.77.100.11:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-30 06:23:46.844762+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 4160749728, "replayed_location": 4160749728, "replayed_timestamp": "2026-12-30 06:23:53.127954+00:00", "paused": false}, "quorum_standby": true, "timeline": 12, "cluster_unlocked": true, "dcs_last_seen": 1798611883, "tags": {"failover_priority": 2}, "database_system_identifier": "7724971145005466029", "patroni": {"version": "5.0.0", "scope": "main", "name": "a"}}
+patroni: 2026-12-30 06:24:46,024 WARNING: Request failed to b: GET https://10.77.100.12:8008/patroni (HTTPSConnectionPool(host='10.77.100.12', port=8008): Max retries exceeded with url: /patroni (Caused by ProtocolError('Connection aborted.', TimeoutError('_ssl.c:1012: The handshake operation timed out'))))
+patroni: 2026-12-30 06:24:46,025 INFO: Got quorum vote from a
+patroni: 2026-12-30 06:24:46,025 INFO: a has equally tolerable WAL position and priority 2, while this node has priority 1
+patroni: 2026-12-30 06:24:46,027 INFO: Recovery parameters changed, reload required: primary_conninfo
+etcd: {"level":"warn","ts":"2026-12-30T06:24:46.037933Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"42ad0fbfcaf4d93c","error":"EOF"}
+etcd: {"level":"warn","ts":"2026-12-30T06:24:46.038015Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"42ad0fbfcaf4d93c","error":"EOF"}
+patroni: server signaled
+patroni: 2026-12-30 06:24:46.046 UTC [119] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 06:24:46.047 UTC [119] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-30 06:24:46.047 UTC [119] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-30 06:24:46.048 UTC [126] LOG:  waiting for WAL to become available at 0/F80000B8
+etcd: {"level":"warn","ts":"2026-12-30T06:24:46.070597Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"42ad0fbfcaf4d93c","error":"failed to dial 42ad0fbfcaf4d93c on stream MsgApp v2 (dial tcp 10.77.100.12:2380: connect: connection refused)"}
+patroni: 2026-12-30 06:24:46,129 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-30 06:24:46,138 INFO: Lock owner: a; I am c
+patroni: 2026-12-30 06:24:46,142 INFO: Local timeline=12 lsn=0/F80000A0
+patroni: 2026-12-30 06:24:46,144 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-30 06:24:46.224 UTC [119] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 06:24:46.225 UTC [119] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.11 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-30 06:24:46.225 UTC [119] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-30 06:24:46.388 UTC [1697] LOG:  fetching timeline history file for timeline 13 from primary server
+patroni: 2026-12-30 06:24:46,412 INFO: Lock owner: a; I am c
+patroni: 2026-12-30 06:24:46,416 INFO: Local timeline=12 lsn=0/F80000A0
+patroni: 2026-12-30 06:24:46.544 UTC [1697] LOG:  started streaming WAL from primary at 0/F8000000 on timeline 12
+patroni: 2026-12-30 06:24:46.544 UTC [1697] LOG:  replication terminated by primary server
+patroni: 2026-12-30 06:24:46.544 UTC [1697] DETAIL:  End of WAL reached on timeline 12 at 0/F80000A0.
+patroni: 2026-12-30 06:24:46.575 UTC [126] LOG:  new target timeline is 13
+patroni: 2026-12-30 06:24:46.637 UTC [1697] LOG:  restarted WAL streaming at 0/F8000000 on timeline 13
+patroni: 2026-12-30 06:24:47,447 INFO: Lock owner: a; I am c
+patroni: 2026-12-30 06:24:47,451 INFO: Local timeline=13 lsn=0/F80001E0
+etcd: {"level":"warn","ts":"2026-12-30T06:24:48.736942Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"42ad0fbfcaf4d93c"}
+etcd: {"level":"warn","ts":"2026-12-30T06:24:48.737236Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"42ad0fbfcaf4d93c"}
+etcd: {"level":"warn","ts":"2026-12-30T06:24:48.945967Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"148.224377ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+patroni: 2026-12-30 06:24:52,381 INFO: Lock owner: a; I am c
+patroni: 2026-12-30 06:24:52,384 INFO: Local timeline=13 lsn=0/F8000268
+patroni: 2026-12-30 06:24:52,704 INFO: primary_timeline=13
+etcd: {"level":"warn","ts":"2026-12-30T06:26:09.500568Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60208","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:09.761531Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:41886","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:10.495382Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60220","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:13.629031Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60234","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:13.888821Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:41898","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:14.622392Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60250","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:17.753586Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60836","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:18.013663Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:44544","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:18.749300Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60852","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:21.880774Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60866","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:22.141046Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:44550","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:22.874309Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60870","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:26.005055Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:60876","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:26.265556Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:44558","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:27.001175Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:58152","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:30.132297Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:58160","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:30.392996Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:48876","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:31.125204Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:58172","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:34.255961Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:58176","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:34.516078Z","caller":"embed/config_logging.go:194","msg":"rejected connection on peer endpoint","remote-addr":"10.77.100.14:48886","server-name":"","error":"local error: tls: bad record MAC"}
+etcd: {"level":"warn","ts":"2026-12-30T06:26:35.249544Z","caller":"embed/config_logging.go:194","msg":"rejected connection on client endpoint","remote-addr":"10.77.100.14:58180","server-name":"","error":"local error: tls: bad record MAC"}
+patroni: 2026-12-30 06:27:00.324 UTC [124] LOG:  restartpoint starting: time
+patroni: 2026-12-30 06:27:01.440 UTC [1697] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+patroni: 		This probably means the server terminated abnormally
+patroni: 		before or while processing the request.
+patroni: 	server closed the connection unexpectedly
+patroni: 		This probably means the server terminated abnormally
+patroni: 		before or while processing the request.
+patroni: 2026-12-30 06:27:01.441 UTC [126] LOG:  invalid resource manager ID 56 at 0/FA2F5D38
+etcd: {"level":"warn","ts":"2026-12-30T06:27:01.445096Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1","error":"unexpected EOF"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:01.445170Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"bd62664b87d4a0d1","error":"failed to read bd62664b87d4a0d1 on stream MsgApp v2 (unexpected EOF)"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:01.445100Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1","error":"unexpected EOF"}
+patroni: 2026-12-30 06:27:01.476 UTC [2974] FATAL:  streaming replication receiver "main" could not connect to the primary server: connection to server at "10.77.100.11", port 5432 failed: Connection refused
+patroni: 		Is the server running on that host and accepting TCP/IP connections?
+patroni: 2026-12-30 06:27:01.476 UTC [126] LOG:  waiting for WAL to become available at 0/FA2F5D50
+etcd: {"level":"warn","ts":"2026-12-30T06:27:02.835644Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":7164280076863010037,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:03.336072Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":7164280076863010038,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:03.429339Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"1.094062023s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"etcdserver: leader changed"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:03.429517Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T06:27:02.335242Z","time spent":"1.094267184s","remote":"10.77.100.13:53252","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+patroni: 2026-12-30 06:27:02,929 INFO: Lock owner: a; I am c
+patroni: 2026-12-30 06:27:04,603 ERROR: Request to server https://10.77.100.13:2379 failed: ReadTimeoutError("InterruptibleHTTPSConnectionPool(host='10.77.100.13', port=2379): Read timed out. (read timeout=1.666514958664872)")
+patroni: 2026-12-30 06:27:04,603 INFO: Reconnection allowed, looking for another server.
+patroni: 2026-12-30 06:27:04,603 INFO: Retrying on https://10.77.100.12:2379
+etcd: {"level":"warn","ts":"2026-12-30T06:27:04.665107Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T06:27:01.662868Z","time spent":"3.002099765s","remote":"10.77.100.13:53252","response type":"/etcdserverpb.KV/Put","request count":1,"request size":589,"response count":0,"response size":0,"request content":"key:\"/pgha/site/c\" value_size:572 "}
+etcd: 2026/12/30 06:27:04 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+patroni: 2026-12-30 06:27:04,736 INFO: Selected new etcd server https://10.77.100.12:2379
+patroni: 2026-12-30 06:27:25,409 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-30 06:24:50.219180+00:00", "role": "replica", "server_version": 180006, "xlog": {"received_location": 4197408056, "replayed_location": 4197408056, "replayed_timestamp": "2026-12-30 06:27:01.419718+00:00", "paused": false}, "quorum_standby": true, "timeline": 13, "cluster_unlocked": true, "dcs_last_seen": 1798612045, "tags": {"failover_priority": 2}, "database_system_identifier": "7724971145005466029", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+patroni: 2026-12-30 06:27:27,199 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7fd19bce01a0>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-30 06:27:27,199 INFO: Got quorum vote from b
+patroni: 2026-12-30 06:27:27,199 INFO: b has equally tolerable WAL position and priority 2, while this node has priority 1
+patroni: 2026-12-30 06:27:27,201 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: 2026-12-30 06:27:27.212 UTC [119] LOG:  received SIGHUP, reloading configuration files
+patroni: server signaled
+patroni: 2026-12-30 06:27:27.212 UTC [119] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-30 06:27:27.212 UTC [119] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-30 06:27:27.213 UTC [126] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-30 06:27:27.213 UTC [3032] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-30 06:27:27.213 UTC [126] LOG:  waiting for WAL to become available at 0/FA002000
+patroni: 2026-12-30 06:27:27.213 UTC [126] LOG:  waiting for WAL to become available at 0/FA002000
+patroni: 2026-12-30 06:27:27,325 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-30 06:27:27,327 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:27:27,331 INFO: Local timeline=13 lsn=0/FA2F5D38
+patroni: 2026-12-30 06:27:27,332 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-30 06:27:27.338 UTC [119] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 06:27:27.338 UTC [119] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.12 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-30 06:27:27.338 UTC [119] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-30 06:27:27.509 UTC [3199] LOG:  fetching timeline history file for timeline 14 from primary server
+patroni: 2026-12-30 06:27:27,531 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:27:27,535 INFO: Local timeline=13 lsn=0/FA2F5D38
+patroni: 2026-12-30 06:27:27.599 UTC [3199] LOG:  started streaming WAL from primary at 0/FA000000 on timeline 13
+patroni: 2026-12-30 06:27:27.857 UTC [3199] LOG:  replication terminated by primary server
+patroni: 2026-12-30 06:27:27.857 UTC [3199] DETAIL:  End of WAL reached on timeline 13 at 0/FA2F5D38.
+patroni: 2026-12-30 06:27:27.889 UTC [126] LOG:  new target timeline is 14
+patroni: 2026-12-30 06:27:27.954 UTC [3199] LOG:  restarted WAL streaming at 0/FA000000 on timeline 14
+patroni: 2026-12-30 06:27:28,556 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:27:28,559 INFO: Local timeline=14 lsn=0/FA333A28
+patroni: 2026-12-30 06:27:30,115 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 06:27:30,119 INFO: Local timeline=14 lsn=0/FA49D798
+patroni: 2026-12-30 06:27:30,453 INFO: primary_timeline=14
+etcd: {"level":"warn","ts":"2026-12-30T06:27:34.175931Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.592ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:34.177044Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"bd62664b87d4a0d1","rtt":"31.072544ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:39.176278Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.592ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:39.177380Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"bd62664b87d4a0d1","rtt":"31.072544ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:44.176608Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.592ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:44.177708Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"bd62664b87d4a0d1","rtt":"31.072544ms","error":"dial tcp 10.77.100.11:2380: i/o timeout"}
+patroni: 2026-12-30 06:27:46.242 UTC [124] LOG:  restartpoint complete: wrote 457 buffers (1.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 17 recycled; write=45.801 s, sync=0.019 s, total=45.918 s; sync files=28, longest=0.003 s, average=0.001 s; distance=262144 kB, estimate=262144 kB; lsn=0/F8000130, redo lsn=0/F80000D8
+patroni: 2026-12-30 06:27:46.242 UTC [124] LOG:  recovery restart point at 0/F80000D8
+patroni: 2026-12-30 06:27:46.242 UTC [124] DETAIL:  Last completed transaction was at log time 2026-12-30 06:27:46.220911+00.
+etcd: {"level":"warn","ts":"2026-12-30T06:27:49.177774Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"bd62664b87d4a0d1","rtt":"31.072544ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:49.177794Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.592ms","error":"dial tcp 10.77.100.11:2380: connect: no route to host"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:52.246867Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:52.247291Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:54.177956Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_SNAPSHOT","remote-peer-id":"bd62664b87d4a0d1","rtt":"31.072544ms","error":"dial tcp 10.77.100.11:2380: connect: connection refused"}
+etcd: {"level":"warn","ts":"2026-12-30T06:27:54.177929Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"94.592ms","error":"dial tcp 10.77.100.11:2380: connect: connection refused"}

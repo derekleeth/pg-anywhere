@@ -1,43 +1,33 @@
 == one , leader a
-all three storage sites have the same entries and data after 5 s
-restore with one copy left:
-RuntimeError: no answer from the storage at store.test
-the same with consistency_mode = "degraded" at D:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 19:30:21.274186 UTC
-  took 39757 ms
-PASS: every row (8400 rows, c9a4446db7fbc19a8c8ce85c6da2d0d5)
-Success.
-Success.
-Role changes are staged but not yet committed.
-Use `garage layout show` to view staged role changes,
-and `garage layout apply` to enact staged changes.
-Role changes are staged but not yet committed.
-Use `garage layout show` to view staged role changes,
-and `garage layout apply` to enact staged changes.
-New cluster layout with updated role assignment has been applied in cluster.
-==== LAYOUT HISTORY ====
-Version  Status      Storage nodes  Gateway nodes
-#5       Current     3              0
-#4       Historical  3              0
-#3       Historical  3              0
-#2       Historical  3              0
-#1       Historical  3              0
-
-Your cluster is currently in a stable state with a single live layout version.
-No metadata migration is in progress. Note that the migration of data blocks is not tracked,
-so you might want to keep old nodes online until their data directories become empty.
-all three storage sites have the same entries and data after 621 s
-Garage has finished with the old layout
-now without the storage at D:
+all three storage sites have the same entries and data after 3 s, besides 2 files that no backup uses any more
+a new storage server at A, none at B:
+status:
+backups: none yet
+PROBLEMS:
+  site b: nothing there answers; the server is down, frozen or cut off from every site
+  backups: failing at the leader, site c: the storage isn't ready yet, or two of its three sites are away
+  backup storage at site a (10.77.100.11): is new and is being filled from the other storage sites
+  backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
+  backup storage at site d (10.77.100.14): its Garage runs, but can't reach enough of the other storage sites
 sending changes:
-  took 1664 ms
+  took 67296 ms
+restore at C:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:03:32.487406 UTC
+  took 119694 ms
+PASS: every row (3300 rows, c5fc18798bc2a8f935beba22ba1c58f4)
+both full after 51 s
+all three storage sites have the same entries and data after 4 s, besides 6 files that no backup uses any more
+status: all good after 1 tries
+now without D:
+sending changes:
+  took 2622 ms
 backup:
 asked the leader for a backup; waiting for it
 done
-  took 11276 ms
+  took 13783 ms
 restore at C:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 19:42:42.924362 UTC
-  took 38198 ms
-PASS: every row (9500 rows, 38e7c76bfd724a9403a4f7561ac583a3)
-all three storage sites have the same entries and data after 628 s
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:08:03.662247 UTC
+  took 40666 ms
+PASS: every row (4400 rows, 9979ac6c318f899fe264f50702f66507)
+all three storage sites have the same entries and data after 9 s, besides 2 files that no backup uses any more
 status: all good after 1 tries

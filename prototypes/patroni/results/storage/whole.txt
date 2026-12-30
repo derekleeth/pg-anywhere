@@ -1,11 +1,11 @@
 == whole , leader a
 sending changes:
-  took 1677 ms
+  took 1847 ms
 backup:
 asked the leader for a backup; waiting for it
 done
-  took 9469 ms
+  took 7122 ms
 restore at C:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 23:02:47.826558 UTC
-  took 38683 ms
-PASS: every row (2200 rows, c1349b56d5db4c68d769313cfc448075)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 06:51:48.546743 UTC
+  took 40272 ms
+PASS: every row (1100 rows, 9a1757a2c4375cf87aa0d694eeaf8d0c)

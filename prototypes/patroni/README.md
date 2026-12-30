@@ -1,6 +1,6 @@
 # Patroni bundle prototype
 
-Three simulated sites. Each runs one container with PostgreSQL 18, Patroni 5.0.0, etcd 3.7.5 and pgBackRest 2.60.2, all managed by `node/pgha` with [one config file](node/pgha.conf.example). Traffic between sites is encrypted, and backups go to a [Garage](https://garagehq.deuxfleurs.fr/) S3 cluster at A, B and D (`storage/`), with Caddy for HTTPS. **Not ready for real data yet.** Results: [failover](../../docs/patroni-results.md), [encryption and backups](../../docs/patroni-security-and-backups.md), [backups on Garage](../../docs/garage-backups.md).
+Three simulated sites with a database, A to C, and D with only backup storage. Each runs one container with PostgreSQL 18, Patroni 5.0.0, etcd 3.7.5, pgBackRest 2.60.2, Garage 2.6.0 and Caddy 2.11.9, all managed by `node/pgha` with [one config file](node/pgha.conf.example). Traffic between sites is encrypted. The [Garage](https://garagehq.deuxfleurs.fr/) storage at A, B and D keeps the backups. **Not ready for real data yet.** Results: [failover](../../docs/patroni-results.md), [encryption and backups](../../docs/patroni-security-and-backups.md), [backups on Garage](../../docs/garage-backups.md).
 
 You need Docker with Compose v2, and bash (Git Bash on Windows). It uses the same addresses as `bench/bench.sh` and the pg_replica prototype, so run only one of them at a time.
 
@@ -21,4 +21,4 @@ bash proto.sh down     # remove the containers and their data
 | `storage.sh whole\|cut\|garage\|two\|during\|retry\|back\|replace\|one\|new\|kill` | Losing, replacing and killing storage sites, and comparing every restored row |
 | `faults.sh` | The troubleshooting check of the [simplicity test](../../docs/simplicity-test.md) |
 
-`test.sh` runs the scripts of the [pg_replica prototype](../pg-replica/README.md), so both took the same tests. `results/` has the raw output; directory names start with the UTC time. Names that begin with 01 or 02 are from the first version, without encryption and backups. The later ones don't include the logs of single writes. Those from 22 on, and `storage/`, are with Garage; the others used a single S3 server. `BACKUPS=off` leaves out the backups.
+`test.sh` runs the scripts of the [pg_replica prototype](../pg-replica/README.md), so both took the same tests. `results/` has the raw output; directory names start with the UTC time. Names that begin with 01 or 02 are from the first version, without encryption and backups. The later ones don't include the logs of single writes. With the storage built in: `062650`, `062821`, `063007`, `063152`, `063325`, `063455`, `063626`, `063848`, `063944`, `085455` and `085634`. Those from 22 on used a Garage cluster set up by hand, and the others a single S3 server. `BACKUPS=off` leaves out the backups.

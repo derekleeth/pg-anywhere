@@ -1,29 +1,34 @@
-== during , leader a
+== during , leader c
 full backup, nothing lost:
-  took 34298 ms
+  took 188507 ms
 restore at C, nothing lost:
 ready: port 5433 at site c has the database as of latest; its last change is from before the backup UTC
-  took 43685 ms
-full backup, storage at a lost after 5 s:
-  took 237699 ms
+  took 42829 ms
+full backup, site a lost after 5 s:
+  took 239740 ms
+status:
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 08:11:35 UTC, last backup 2026-12-30 08:11:33
 PROBLEMS:
-  backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
-all three storage sites have the same entries and data after 852 s
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 619 s, besides 71 files that no backup uses any more
 status: all good after 1 tries
-full backup, storage at d lost after 5 s:
-2026-12-29 21:38:50.158 P00  ERROR: [042]: raised from local-1 protocol: timeout after 15000ms waiting for read from 'store.test:443'
-                                        [FileReadError] on 2 retries from 30169-45341ms: timeout after 15000ms waiting for read from 'store.test:443'
-                                        [FileReadError] on retry at 117033ms: timeout after 15000ms waiting for read from 'store.test:443'
-                                        [FileReadError] on 2 retries from 30180-45312ms: timeout after 15000ms waiting for read from 'store.test:443'
-                                        [FileReadError] on retry at 177745ms: timeout after 15000ms waiting for read from 'store.test:443'
-                                        [FileReadError] on 2 retries from 30179-45349ms: timeout after 15000ms waiting for read from 'store.test:443'
-  took 339841 ms
+full backup, site d lost after 5 s:
+2026-12-30 08:25:24.436 P00  ERROR: [042]: raised from local-2 protocol: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+                                        [FileReadError] on 2 retries from 30411-46050ms: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+                                        [FileReadError] on retry at 103228ms: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+                                        [FileReadError] on 2 retries from 30410-45805ms: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+                                        [FileReadError] on retry at 164691ms: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+                                        [FileReadError] on 2 retries from 30396-45793ms: timeout after 15000ms waiting for read from 'storage.pgha:3900'
+  took 327208 ms
+status:
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 08:27:39 UTC, last backup 2026-12-30 08:11:33
 PROBLEMS:
-  backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down
-all three storage sites have the same entries and data after 799 s
+  backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 121 s, besides 69 files that no backup uses any more
 status: all good after 1 tries
-restore at C, storage at a lost after 5 s:
-ready: port 5433 at site c has the database as of latest; its last change is from before the backup UTC
-  took 218693 ms
+restore at C, site a lost after 5 s:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 08:30:42.171443 UTC
+  took 231162 ms
 PASS: rows in the copy (5000000)
-all three storage sites have the same entries and data after 21 s
+all three storage sites have the same entries and data after 257 s, besides 69 files that no backup uses any more

@@ -1,0 +1,17 @@
+== garage b, leader a
+sending changes:
+  took 77695 ms
+backup:
+asked the leader for a backup; waiting for it
+done
+  took 16765 ms
+restore at C:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 06:54:16.015317 UTC
+  took 97275 ms
+PASS: every row (2200 rows, 30ee699a08fbc69039eaf0c809e1128e)
+status:
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 06:55:19 UTC, last backup 2026-12-30 06:54:07
+PROBLEMS:
+  backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 27 s, besides 2 files that no backup uses any more
+status: all good after 1 tries

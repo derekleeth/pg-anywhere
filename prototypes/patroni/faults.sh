@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # The troubleshooting check of docs/simplicity-test.md: causes one fault at a time at site C and records what
 # `pgha status` says at the two sites that still work.
-#   faults.sh [number]...   all, or only these: 1 2a 2b 2c 3 4 6, and with backups on 7 8 9 10
+#   faults.sh [number]...   all, or only these: 1 2a 2b 2c 3 4 6, and with backups on 7 8 9 10 11
 #   faults.sh 5             the full disk; first: SMALL_DISK=1 proto.sh reset, and keep SMALL_DISK=1 set
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
 out="$HERE/results/faults"
 mkdir -p "$out"
-all=" ${*:-1 2a 2b 2c 3 4 6 7 8 9 10} "
+all=" ${*:-1 2a 2b 2c 3 4 6 7 8 9 10 11} "
 want() { [[ "$all" = *" $1 "* ]]; }
 wait_healthy 60 || { echo "the cluster isn't whole"; exit 1; }
 # Patterns for pkill -f start with [x], so that they don't match the shell that runs them.
@@ -61,25 +61,31 @@ if want 6; then
   cat "$HERE/run/site-c.good" >"$HERE/run/site-c.conf"; rm "$HERE/run/site-c.good"
   dc restart pg-c >/dev/null 2>&1; mend 6
 fi
-grep -q ^BACKUP_TO= "$HERE/run/site-c.conf" || exit 0
+grep -q ^STORAGE= "$HERE/run/site-c.conf" || exit 0
+clean() { local i; for i in $(seq 120); do status_at a | grep -q "all good" && { echo "status is clean again after $i tries"; return; }; sleep 1; done; echo "NOT CLEAN AGAIN after: $1"; status_at a; }
 if want 7; then
-  dc stop -t 2 $STORES >/dev/null 2>&1; sql "$(leader)" "SELECT pg_switch_wal()" >/dev/null
-  WAIT=60 report 7-storage-down "7. Backup storage down"; dc start $STORES >/dev/null 2>&1; mend 7
-  for i in $(seq 90); do status_at a | grep -q "all good" && break; sleep 1; done; echo "status is clean again after $i tries"
+  freeze_store a b d; sql "$(leader)" "SELECT pg_switch_wal()" >/dev/null
+  WAIT=60 report 7-storage-down "7. Backup storage frozen at all three sites"; thaw_store a b d; mend 7; clean 7
 fi
 if want 8; then
   l=$(leader); cp "$HERE/run/site-$l.conf" "$HERE/run/good"
-  sed 's/^BACKUP_S3_SECRET=.*/BACKUP_S3_SECRET=wrong/' "$HERE/run/good" >"$HERE/run/site-$l.conf"
+  sed "s/^BACKUP_KEY=.*/BACKUP_KEY=$(printf 'f%.0s' {1..64})/" "$HERE/run/good" >"$HERE/run/site-$l.conf"
   dc restart "pg-$l" >/dev/null 2>&1; wait_healthy 90; [ "$(leader)" = "$l" ] || dc exec -T "pg-$l" pgha switch "$l" >/dev/null 2>&1
   sleep 5; sql "$(leader)" "SELECT pg_switch_wal()" >/dev/null
-  WAIT=45 report 8-wrong-storage-secret "8. Wrong storage password at the leader, site $l"
-  cat "$HERE/run/good" >"$HERE/run/site-$l.conf"; rm "$HERE/run/good"; dc restart "pg-$l" >/dev/null 2>&1; mend 8
+  WAIT=45 report 8-wrong-backup-key "8. Wrong BACKUP_KEY at the leader, site $l"
+  cat "$HERE/run/good" >"$HERE/run/site-$l.conf"; rm "$HERE/run/good"; dc restart "pg-$l" >/dev/null 2>&1; mend 8; clean 8
 fi
 if want 9; then
-  dc stop -t 2 garage-d https-d >/dev/null 2>&1
-  report 9-storage-site-down "9. Backup storage down at D only"; dc start garage-d https-d >/dev/null 2>&1; sleep 15; mend 9
+  dc stop -t 2 pg-d >/dev/null 2>&1
+  report 9-storage-site-down "9. Storage site D down"; dc start pg-d >/dev/null 2>&1; mend 9; clean 9
 fi
 if want 10; then
-  dc stop -t 2 garage-a >/dev/null 2>&1
-  report 10-garage-stopped "10. Only Garage stopped at A, its HTTPS still answers"; dc start garage-a >/dev/null 2>&1; sleep 15; mend 10
+  dc exec -T pg-b pkill -STOP -x garage
+  report 10-garage-frozen "10. Only Garage frozen at B, its HTTPS still answers"; dc exec -T pg-b pkill -CONT -x garage; mend 10; clean 10
+fi
+if want 11; then
+  cp "$HERE/run/site-d.conf" "$HERE/run/good"
+  sed "s/^CLUSTER_KEY=.*/CLUSTER_KEY=$(printf 'f%.0s' {1..64})/" "$HERE/run/good" >"$HERE/run/site-d.conf"; dc restart pg-d >/dev/null 2>&1
+  report 11-wrong-key-storage "11. Wrong CLUSTER_KEY at storage site D"
+  cat "$HERE/run/good" >"$HERE/run/site-d.conf"; rm "$HERE/run/good"; dc restart pg-d >/dev/null 2>&1; mend 11; clean 11
 fi

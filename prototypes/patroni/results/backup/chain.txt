@@ -3,15 +3,15 @@ moment 1: under leader b
 moment 2: under leader a
 moment 3: under leader b
 status: all good after 1 tries
-ready: port 5433 at site c has the database as of 2026-12-29 22:05:31.600559+00; its last change is from 2026-12-29 22:05:24.88236 UTC
-PASS: moment 1 (4610 rows, 8d746dcafd554850cdbd7a8821ad7c29)
-ready: port 5433 at site c has the database as of 2026-12-29 22:06:57.608404+00; its last change is from 2026-12-29 22:06:54.387576 UTC
-PASS: moment 2 (5720 rows, 29763cdd4e151e3b10034e16d01c7150)
-ready: port 5433 at site c has the database as of 2026-12-29 22:08:27.917491+00; its last change is from 2026-12-29 22:08:23.929499 UTC
-PASS: moment 3 (6830 rows, eb0ede0d5aa3487ec3e8de4c73005157)
-  b: pgha: sending 000000010000000000000009, which the backup storage lacks
-  b: pgha: sending 00000001000000000000000A, which the backup storage lacks
-  b: pgha: sending 00000001000000000000000B, which the backup storage lacks
-  b: pgha: sending 00000001000000000000000C, which the backup storage lacks
+ready: port 5433 at site c has the database as of 2026-12-30 06:00:25.261868+00; its last change is from 2026-12-30 06:00:22.048384 UTC
+PASS: moment 1 (4610 rows, 5e924b2ba1c21700b60a771494f4cabf)
+ready: port 5433 at site c has the database as of 2026-12-30 06:01:46.277652+00; its last change is from 2026-12-30 06:01:43.644975 UTC
+PASS: moment 2 (5720 rows, 434673508ecf0bf549b9ec7f9ce2bf71)
+ready: port 5433 at site c has the database as of 2026-12-30 06:02:33.617987+00; its last change is from 2026-12-30 06:02:30.429557 UTC
+PASS: moment 3 (6830 rows, 9d4ecf6619a45de939ea75ea2a1c3478)
+  b: pgha: sending 00000002000000000000000D, which the backup storage lacks
+  b: pgha: sending 00000002000000000000000E, which the backup storage lacks
   b: pgha: sending 00000002000000000000000F, which the backup storage lacks
-  b: pgha: sending 000000030000000000000010, which the backup storage lacks
+  b: pgha: sending 000000020000000000000010, which the backup storage lacks
+  b: pgha: sending 000000030000000000000013, which the backup storage lacks
+  b: pgha: sending 000000030000000000000014, which the backup storage lacks

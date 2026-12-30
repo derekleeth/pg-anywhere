@@ -1,6 +1,6 @@
 # Simplicity test
 
-[Goal 3](../README.md#goals-in-order) says that installing and running this must be simple. This test makes that pass or fail instead of a matter of taste. Every phase 1 prototype takes it, and phase 2 uses the results. [pg_replica](pg-replica-results.md#simplicity-test) has taken it and failed. The [Patroni bundle](patroni-results.md#simplicity-test) passed, also [with encryption and backups](patroni-security-and-backups.md#simplicity-test), but not yet [with its own backup storage](garage-backups.md#what-garage-adds). [pgBattery](pgbattery-results.md#simplicity-test) passed three of the four checks.
+[Goal 3](../README.md#goals-in-order) says that installing and running this must be simple. This test makes that pass or fail instead of a matter of taste. Every phase 1 prototype takes it, and phase 2 uses the results. [pg_replica](pg-replica-results.md#simplicity-test) has taken it and failed. The [Patroni bundle](patroni-results.md#simplicity-test) passed, also [with encryption and backups](patroni-security-and-backups.md#simplicity-test) and [with its own backup storage](garage-backups.md#simplicity-test). [pgBattery](pgbattery-results.md#simplicity-test) passed three of the four checks.
 
 **The rule: few parts, or parts bundled so well that they behave as one.** Many separate pieces are hard to set up, and harder to troubleshoot when something breaks at a bad moment.
 

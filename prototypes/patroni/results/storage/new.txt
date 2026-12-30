@@ -1,16 +1,16 @@
 == new , leader a
-a started: 2026-12-29T22:59:10
-b started: 2026-12-29T22:59:10
-d started: 2026-12-29T22:59:11
-stopped: 2026-12-29T23:00:02
+a started: 2026-12-30T05:53:13
+b started: 2026-12-30T05:53:12
+d started: 2026-12-30T05:53:11
+killed: 2026-12-30T05:54:22
 status: all good after 1 tries
 sending changes:
-  took 1624 ms
+  took 1649 ms
 backup:
 asked the leader for a backup; waiting for it
 done
-  took 11467 ms
+  took 9581 ms
 restore at C:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 23:00:22.412241 UTC
-  took 38092 ms
-PASS: every row (1100 rows, d428bfe9b23cd23d56b39a377f79b59c)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 05:54:47.294698 UTC
+  took 39691 ms
+PASS: every row (1100 rows, abf0ebd7d5ed9cd7ba4469ffaa264621)
