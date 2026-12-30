@@ -467,9 +467,11 @@ def follow(p, name):
 
 
 def answers(site):
-    """Which parts of a site answer from here. A frozen process accepts connections, so each must really reply."""
+    """Which parts of a site answer from here. A frozen process accepts connections, so each must really reply. All parts are
+    asked at once: a dead server costs 3 s for each, and one after another that made this site's own report late."""
     a, r = SITES[site], {}
-    for part, url in (("etcd", f"https://{a}:2379/health?serializable=true"), ("Patroni", f"https://{a}:8008/patroni")):
+
+    def web(part, url):
         try:
             http(url, timeout=3)
             r[part] = True
@@ -479,14 +481,20 @@ def answers(site):
             r[part] = False
             if wrong_key(e):
                 r["wrong key"] = True
-    if not r["etcd"]:  # until etcd has joined the others, it answers only on the port between sites
-        try:
-            http(f"https://{a}:2380/version", timeout=3)
-        except Exception as e:
-            if wrong_key(e):
-                r["wrong key"] = True
-    r["Postgres"] = subprocess.run([BIN + "/pg_isready", "-q", "-t", "3", "-h", a]).returncode in (0, 1)
-    if POOL:
+
+    def ask_etcd():
+        web("etcd", f"https://{a}:2379/health?serializable=true")
+        if not r["etcd"]:  # until etcd has joined the others, it answers only on the port between sites
+            try:
+                http(f"https://{a}:2380/version", timeout=3)
+            except Exception as e:
+                if wrong_key(e):
+                    r["wrong key"] = True
+
+    def ask_postgres():
+        r["Postgres"] = subprocess.run([BIN + "/pg_isready", "-q", "-t", "3", "-h", a]).returncode in (0, 1)
+
+    def ask_pool():
         try:  # begin a connection as every Postgres client does, up to the point where it would log in
             with socket.create_connection((a, 6432), 3) as c:
                 c.settimeout(3)
@@ -495,6 +503,13 @@ def answers(site):
                 site_context().wrap_socket(c, server_hostname=a).close()
         except OSError:
             r["PgDog"] = False
+
+    with ThreadPoolExecutor(4) as pool:
+        asked = [pool.submit(ask_etcd), pool.submit(web, "Patroni", f"https://{a}:8008/patroni"), pool.submit(ask_postgres)]
+        if POOL:
+            asked.append(pool.submit(ask_pool))
+        for f in asked:
+            f.result()
     return r
 
 
@@ -1872,7 +1887,7 @@ def status():
         print(f"backups: can restore {utc(b['first'])} to {utc(b['archived'])} UTC{except_for}, last backup {utc(b['last'])}"
               + (", another is running" if b.get("running") else ""))
     elif b:
-        print("backups: " + ("the first one is running" if b.get("running") else "none yet"))
+        print("backups: " + ("the first one is running" if b.get("running") else "the leader is still looking at the storage"))
     for s, r in fresh.items():
         if r.get("froze"):
             print(f"site {s}: Patroni froze at {utc(r['froze']['t'])} UTC and was started again; Postgres "
