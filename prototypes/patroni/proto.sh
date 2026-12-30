@@ -5,7 +5,7 @@
 #   proto.sh reset    start again with empty databases
 #   proto.sh down     remove the containers and their data
 #   proto.sh wipe     remove the databases but not the backups, as if all three sites were lost
-# BACKUPS=off leaves out the backups. TTL (20) is the seconds until a silent leader is replaced.
+# BACKUPS=off leaves out the backups. ALERTS=on sends alerts to the stand-ins of alerts.sh. TTL (20) is the seconds until a silent leader is replaced.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 write_conf() {
@@ -31,6 +31,16 @@ STORAGE="a@10.77.100.11 b@10.77.100.12 d@10.77.100.14"
 BACKUP_KEEP_DAYS=14
 BACKUP_AT=02:00
 BACKUP_QUEUE_GB=${BACKUP_QUEUE_GB:-8}
+C
+    [ "${ALERTS:-off}" = off ] || cat >>"$HERE/run/site-$s.conf" <<C
+ALERT_NAME="test database"
+ALERT_SLACK=https://10.77.100.31/services/T000/B000/test
+ALERT_EMAIL="oncall@example.com team@example.com"
+ALERT_FROM=pgha@example.com
+ALERT_SMTP=10.77.100.31:587
+ALERT_SMTP_USER=alerts
+ALERT_SMTP_PASSWORD=$APP_PASSWORD
+ALERT_AFTER=${ALERT_AFTER:-60}
 C
   done
 }

@@ -1,0 +1,26 @@
+## two (a problem must last 60 s)
+killing: a b
+starting again after 135 s
+all good after 151 s
+--- after 105 s, Slack from site c
+    [test database] etcd has no majority: at least two sites are down or cut off, so no writes are accepted, and 3 more
+    *PROBLEMS*
+    - etcd has no majority: at least two sites are down or cut off, so no writes are accepted (since 2026-12-30 16:54:56 UTC)
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 16:54:56 UTC)
+    - site b: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 16:54:56 UTC)
+    - no site is the leader (since 2026-12-30 16:54:56 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 16:56:09 UTC.
+--- after 105 s, email from site c: [test database] etcd has no majority: at least two sites are down or cut off, so no writes are accepted, and 3 more
+--- after 267 s, Slack from site b
+    [test database] solved: etcd has no majority: at least two sites are down or cut off, so no writes are accepted, and 3 more
+    *SOLVED*
+    - etcd has no majority: at least two sites are down or cut off, so no writes are accepted (it lasted 2 min)
+    - no site is the leader (it lasted 2 min)
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    - site b: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site b at 2026-12-30 16:58:51 UTC.
+--- after 267 s, email from site b: [test database] solved: etcd has no majority: at least two sites are down or cut off, so no writes are accepted, and 3 more
+=== arrived: 2 in Slack, 2 emails

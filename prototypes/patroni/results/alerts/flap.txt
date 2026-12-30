@@ -1,0 +1,19 @@
+## flap (a problem must last 60 s)
+etcd at c freezes for 90 s, 4 times, with 60 s in between
+all good after 603 s
+--- after 91 s, Slack from site c
+    [test database] site c: etcd is stopped or frozen
+    *PROBLEM*
+    - site c: etcd is stopped or frozen (since 2026-12-30 17:15:29 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 17:16:46 UTC.
+--- after 91 s, email from site c: [test database] site c: etcd is stopped or frozen
+--- after 673 s, Slack from site c
+    [test database] solved: site c: etcd is stopped or frozen
+    *SOLVED*
+    - site c: etcd is stopped or frozen (it lasted 9 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 17:26:29 UTC.
+--- after 673 s, email from site c: [test database] solved: site c: etcd is stopped or frozen
+=== arrived: 2 in Slack, 2 emails

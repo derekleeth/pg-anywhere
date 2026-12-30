@@ -1,0 +1,25 @@
+## leader (a problem must last 60 s)
+the leader is b, the sender is d
+killing: b
+starting again after 136 s
+all good after 145 s
+--- after 78 s, Slack from site d
+    [test database] site b: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+    *PROBLEMS*
+    - site b: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 16:44:43 UTC)
+    - backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 16:45:06 UTC)
+    *CHANGED*
+    - site a is the leader now, instead of site b
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 16:45:44 UTC.
+--- after 78 s, email from site d: [test database] site b: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+--- after 261 s, Slack from site d
+    [test database] solved: site b: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+    *SOLVED*
+    - site b: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    - backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down (it lasted 2 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 16:48:47 UTC.
+--- after 261 s, email from site d: [test database] solved: site b: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+=== arrived: 2 in Slack, 2 emails

@@ -1,0 +1,36 @@
+## slack (a problem must last 60 s)
+Slack refuses every site, and site c dies
+both back after 135 s
+all good after 431 s
+--- after 88 s, email from site d: [test database] site c: nothing there answers; the server is down, frozen or cut off from every site
+--- after 145 s, Slack from site c
+    [test database] site c: nothing there answers; the server is down, frozen or cut off from every site
+    *PROBLEM*
+    - site c: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 17:39:01 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 17:40:16 UTC.
+--- after 186 s, Slack from site c
+    [test database] alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+    *PROBLEM*
+    - alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081) (since 2026-12-30 17:40:53 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 17:41:54 UTC.
+--- after 186 s, email from site d: [test database] alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+--- after 267 s, Slack from site d
+    [test database] solved: site c: nothing there answers; the server is down, frozen or cut off from every site
+    *SOLVED*
+    - site c: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    *STILL OPEN*
+    - alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081) (since 2026-12-30 17:40:53 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 17:43:15 UTC.
+--- after 267 s, email from site d: [test database] solved: site c: nothing there answers; the server is down, frozen or cut off from every site
+--- after 560 s, Slack from site d
+    [test database] solved: alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+    *SOLVED*
+    - alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081) (it lasted 5 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 17:48:08 UTC.
+--- after 560 s, email from site d: [test database] solved: alerts: Slack can't be sent from site a, b, d: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+=== arrived: 4 in Slack, 4 emails

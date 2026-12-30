@@ -10,7 +10,7 @@ ARG ETCD_SHA256=c94423a71b2fd7ce4f291968ae7d7bc76194ee16b99d2d8a83001f25f64712b4
 ADD --checksum=sha256:${ETCD_SHA256} \
   https://github.com/etcd-io/etcd/releases/download/${ETCD}/etcd-${ETCD}-linux-amd64.tar.gz /tmp/etcd.tgz
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends patroni=${PATRONI} pgbackrest=${PGBACKREST} python3-etcd python3-psycopg2 iproute2 iputils-ping procps && \
+  apt-get install -y --no-install-recommends patroni=${PATRONI} pgbackrest=${PGBACKREST} python3-etcd python3-psycopg2 ca-certificates iproute2 iputils-ping procps && \
   tar -xzf /tmp/etcd.tgz -C /usr/local/bin --strip-components=1 --no-same-owner --wildcards '*/etcd' '*/etcdctl' && \
   rm -rf /var/lib/apt/lists/* /tmp/etcd.tgz
 COPY --from=garage /garage /usr/local/bin/garage
