@@ -1,0 +1,7 @@
+== cancel, leader a
+2106 statements were cancelled
+commits acknowledged: 0; warnings about a cancelled wait: 0
+PASS: connected directly: the row stays invisible until a standby has it
+PASS: connected through the pool: the row stays invisible until a standby has it
+cluster whole
+PASS: no commit was reported as done while no standby had it (0)

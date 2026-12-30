@@ -1,0 +1,20 @@
+== apps, leader c
+PASS: SQLAlchemy with psycopg: a normal read goes to the leader
+PASS: SQLAlchemy with psycopg: a read on the read-only engine goes to a standby
+PASS: SQLAlchemy with psycopg: a write on the read-only engine is refused
+PASS: SQLAlchemy with psycopg: 2,000 repeated statements in 10 threads, on both engines
+PASS: SQLAlchemy with psycopg2: a normal read goes to the leader
+PASS: SQLAlchemy with psycopg2: a read on the read-only engine goes to a standby
+PASS: SQLAlchemy with psycopg2: a write on the read-only engine is refused
+PASS: SQLAlchemy with psycopg2: 2,000 repeated statements in 10 threads, on both engines
+PASS: SQLAlchemy with asyncpg: a normal read goes to the leader
+PASS: SQLAlchemy with asyncpg: a read on the read-only engine goes to a standby
+PASS: SQLAlchemy with asyncpg: 2,000 repeated statements in 10 tasks, on both engines
+PASS: a SET by one app doesn't reach the others ({'0'})
+PASS: and stays with the app that did it
+PASS: a SET LOCAL ends with its transaction
+PASS: an app that dies in a transaction leaves nothing behind
+PASS: a session advisory lock of one app keeps 24 others out
+PASS: and is free again once it's unlocked
+PASS: or once its holder is gone
+PASS: Alembic creates a table and an index CONCURRENTLY through the pool

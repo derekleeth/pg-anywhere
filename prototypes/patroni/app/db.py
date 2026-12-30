@@ -12,11 +12,13 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 HOSTS = os.environ.get("DB_HOSTS", "10.77.100.11,10.77.100.12,10.77.100.13").split(",")  # the local server first
 USER, PASSWORD, NAME = "app", os.environ["APP_PASSWORD"], os.environ.get("DB_NAME", "shop")
+PORT = int(os.environ.get("DB_PORT", 5432))  # 6432 is the connection pool, which finds the leader itself
+ATTRS = {"target_session_attrs": "read-write"} if PORT == 5432 else {}
 GIVE_UP = float(os.environ.get("GIVE_UP", 10))  # seconds after which a tuned app stops waiting for an answer
 
 
 def url(driver, **options):
-    q = [("host", h + ":5432") for h in HOSTS] + [("target_session_attrs", "read-write"), *options.items()]
+    q = [("host", f"{h}:{PORT}") for h in HOSTS] + [*ATTRS.items(), *options.items()]
     return f"postgresql+{driver}://{USER}:{PASSWORD}@/{NAME}?{urlencode(q)}"
 
 
@@ -29,8 +31,8 @@ async def asyncpg_connect():
     error = None
     for host in HOSTS:
         try:
-            return await asyncpg.connect(host=host, user=USER, password=PASSWORD, database=NAME, timeout=2,
-                                         command_timeout=GIVE_UP, target_session_attrs="read-write")
+            return await asyncpg.connect(host=host, port=PORT, user=USER, password=PASSWORD, database=NAME, timeout=2,
+                                         command_timeout=GIVE_UP, **ATTRS)
         except (OSError, asyncio.TimeoutError, asyncpg.PostgresError, asyncpg.InterfaceError, asyncpg.InternalClientError) as e:
             error = e
     raise ConnectionError(f"no server accepts writes: {type(error).__name__}: {error}")

@@ -1,0 +1,9 @@
+== login, leader a
+a new app could log in after 2 s
+PASS: its password is checked (yes)
+PASS: another app's database is refused (yes)
+PASS: the superuser is refused (yes)
+PASS: after a change, the old password is refused (yes)
+PASS: and the new one works (ok)
+PASS: an expired password is refused (yes)
+PASS: a removed app is refused (yes)

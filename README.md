@@ -2,7 +2,7 @@
 
 Local PostgreSQL endpoints for apps in several data centers, without multi-master conflicts and without losing acknowledged writes. The name is a placeholder.
 
-**Status: the [Patroni bundle](prototypes/patroni/README.md) is the base ([ADR 0006](docs/decisions/0006-patroni-bundle.md)), and has only run on a laptop.** There is no proxy, and none is planned for now. Next is a trial on real servers ([roadmap](ROADMAP.md)). Don't use this for real data.
+**Status: the [Patroni bundle](prototypes/patroni/README.md) is the base ([ADR 0006](docs/decisions/0006-patroni-bundle.md)), and has only run on a laptop.** A [connection pool](docs/connection-pool.md) is optional. No proxy of our own is planned for now. Next is a trial on real servers ([roadmap](ROADMAP.md)). Don't use this for real data.
 
 ## Problem
 

@@ -10,7 +10,7 @@ set -uo pipefail
 dc() { docker compose --project-directory "$HERE" -f "$HERE/compose.yml" -f "$HERE/compose.app.yml" "$@"; }
 DB=migrate
 db() { dc exec -T -u postgres "pg-$(leader)" psql -XAt -d $DB -c "$1" 2>&1 | tr -d '\r'; }
-fresh() { sql "$(leader)" "DROP DATABASE IF EXISTS $DB WITH (FORCE)" >/dev/null; sql "$(leader)" "CREATE DATABASE $DB OWNER app" >/dev/null; }
+fresh() { sql "$(leader)" "DROP DATABASE IF EXISTS $DB WITH (FORCE)" >/dev/null; sql "$(leader)" "CREATE DATABASE $DB OWNER app" >/dev/null; [ "${DB_PORT:-5432}" = 5432 ] || sleep 12; } # until the pool knows it
 alembic() { local x=$1 e=(); shift; while [[ "$1" = *=* ]]; do e+=(-e "$1"); shift; done; dc exec -T -e DB_NAME=$DB "${e[@]}" "client-$x" timeout 120 alembic "$@" 2>&1 | tr -d '\r'; }
 error() { grep -E '^(sqlalchemy|psycopg|alembic)[a-z_.]*\.[A-Za-z]+:' | tail -n 1 | cut -c1-200; }
 rows() { db "INSERT INTO orders (ref) SELECT 'r' || i FROM generate_series(1, ${1}) i" >/dev/null; }

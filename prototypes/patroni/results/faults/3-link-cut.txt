@@ -1,19 +1,25 @@
 ## 3. Link between A and C cut
 at a:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:20:01 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 18:03:46 to 2026-12-30 18:17:49 UTC, last backup 2026-12-30 18:03:46
+  site a: Patroni froze at 2026-12-30 18:07:15 UTC and was started again; Postgres kept running
   PROBLEMS:
     link between sites c and a: down, although both sites work
+    site c: its PgDog is closed until it reaches the leader again; apps can use another site's
     backup storage at site a (10.77.100.11): doesn't answer to site c
 at b:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:20:01 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 18:03:46 to 2026-12-30 18:17:49 UTC, last backup 2026-12-30 18:03:46
+  site a: Patroni froze at 2026-12-30 18:07:15 UTC and was started again; Postgres kept running
   PROBLEMS:
     link between sites c and a: down, although both sites work
+    site c: its PgDog is closed until it reaches the leader again; apps can use another site's
     backup storage at site a (10.77.100.11): doesn't answer to site c

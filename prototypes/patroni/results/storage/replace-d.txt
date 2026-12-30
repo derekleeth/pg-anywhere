@@ -1,24 +1,24 @@
 == replace d, leader a
 status:
-backups: can restore 2026-12-30 08:39:46 to 2026-12-30 08:44:59 UTC, last backup 2026-12-30 08:39:46
+backups: can restore 2026-12-30 19:29:05 to 2026-12-30 19:34:19 UTC, last backup 2026-12-30 19:29:05
 PROBLEMS:
   backup storage at site d (10.77.100.14): is new and is being filled from the other storage sites
 restore while the new server is being filled:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 08:40:39.113695 UTC
-PASS: every row (1000 rows, f4b61e0ee419c5853f1b7fea6f83919c)
-pgha says full after about 57 s
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 19:29:57.314589 UTC
+PASS: every row (1000 rows, 634edcbaf0fad6c299e01cf59d90b9b2)
+pgha says full after about 59 s
 all three storage sites have the same entries and data after 4 s, besides 2 files that no backup uses any more
 status: all good after 1 tries
 now without site a, so the new one is needed:
 sending changes:
-  took 61313 ms
+  took 61191 ms
 backup:
 asked the leader for a backup; waiting for it
 done
-  took 26554 ms
+  took 31516 ms
 restore at C:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 08:48:20.799299 UTC
-  took 83637 ms
-PASS: every row (2100 rows, 38607be55c11b798c9f0798170d6b54b)
-all three storage sites have the same entries and data after 111 s, besides 2 files that no backup uses any more
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 19:37:55.280841 UTC
+  took 85397 ms
+PASS: every row (2100 rows, 08ff67f9194904b338734a55a29b5715)
+all three storage sites have the same entries and data after 87 s, besides 2 files that no backup uses any more
 status: all good after 1 tries

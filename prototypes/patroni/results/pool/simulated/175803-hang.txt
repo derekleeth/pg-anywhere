@@ -1,0 +1,13 @@
+fault: hang  ; leader before: a, after: a; fault from 1798653491.430 to 1798653524.887; whole again after: 2 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+175803-hang-a.csv,asyncpg,17340,0,0,0,0,0,6.1,0.08
+175803-hang-a.csv,psycopg,18257,0,0,0,0,0,5.7,0.06
+175803-hang-a.csv,psycopg2,19229,0,0,0,0,0,5.4,0.06
+175803-hang-a.csv,sa-asyncpg,8238,0,0,0,0,0,12.4,0.08
+175803-hang-a.csv,sa-psycopg,15728,0,0,0,0,0,6.7,0.09
+175803-hang-b.csv,asyncpg,18216,0,0,0,0,0,5.7,0.07
+175803-hang-b.csv,psycopg,20913,0,0,0,0,0,5.0,0.06
+175803-hang-b.csv,psycopg2,23220,0,0,0,0,0,4.4,0.05
+175803-hang-b.csv,sa-asyncpg,8330,0,0,0,0,0,12.4,0.07
+175803-hang-b.csv,sa-psycopg,16949,0,0,0,0,0,6.2,0.07
+total lost: 0

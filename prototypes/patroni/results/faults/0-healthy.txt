@@ -1,7 +1,9 @@
 ## healthy
-site a (10.77.100.11): standby, up to date, backup storage, disk 15% full
-site b (10.77.100.12): leader, backup storage, disk 15% full
+site a (10.77.100.11): leader, backup storage, disk 15% full
+site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
 site c (10.77.100.13): standby, up to date, disk 15% full
 site d (10.77.100.14): backup storage, disk 15% full
-backups: can restore 2026-12-30 08:39:46 to 2026-12-30 08:51:22 UTC, last backup 2026-12-30 08:48:13
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: can restore 2026-12-30 18:03:46 to 2026-12-30 18:17:49 UTC, last backup 2026-12-30 18:03:46
+site a: Patroni froze at 2026-12-30 18:07:15 UTC and was started again; Postgres kept running
 all good

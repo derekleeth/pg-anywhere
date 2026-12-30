@@ -1,0 +1,13 @@
+== limit, leader a
+PROBLEMS:
+  site a: apps waited 5 s in vain for one of PgDog's 25 connections; look for long transactions, or raise max_connections
+     15 checkout timeout
+PgDog frozen at c, at a:
+PROBLEMS:
+  site c: PgDog is stopped or frozen
+  site a: apps waited 5 s in vain for one of PgDog's 25 connections; look for long transactions, or raise max_connections
+PgDog frozen at c, at b:
+PROBLEMS:
+  site c: PgDog is stopped or frozen
+  site a: apps waited 5 s in vain for one of PgDog's 25 connections; look for long transactions, or raise max_connections
+status: all good after 15 tries

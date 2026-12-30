@@ -5,16 +5,16 @@ backups: none yet
   backups: failing at the leader, site a: BACKUP_TO holds the backups of another database; to get that one back here: pgha copy latest, then pgha use-copy
 copying from the backups
 replaying changes up to that moment
-ready: port 5433 at site a has the database as of latest; its last change is from 2026-12-30 08:58:12.02631 UTC
+ready: port 5433 at site a has the database as of latest; its last change is from 2026-12-30 18:23:48.712707 UTC
 stopping the database at every site
 starting it with the copy
 done; the other sites are copying it now.
-whole after 118 s
-PASS: site a has the rows (3100 rows, cfb75352ef29ed334654ef0dbf00be08)
-PASS: site b has the rows (3100 rows, cfb75352ef29ed334654ef0dbf00be08)
-PASS: site c has the rows (3100 rows, cfb75352ef29ed334654ef0dbf00be08)
+whole after 96 s
+PASS: site a has the rows (1000 rows, 2762e4b86cd619a586a124b1f81f7260)
+PASS: site b has the rows (1000 rows, 2762e4b86cd619a586a124b1f81f7260)
+PASS: site c has the rows (1000 rows, 2762e4b86cd619a586a124b1f81f7260)
 status: all good after 1 tries
 finished (UTC)       type  database  stored
-2026-12-30 08:39:46  full     24 MB    3 MB
-2026-12-30 08:48:13  incr     24 MB    0 MB
+2026-12-30 18:23:40  full     24 MB    3 MB
+2026-12-30 18:25:24  full     24 MB    3 MB
 Any moment after the first of these can be restored: pgha copy "<moment>"

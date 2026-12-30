@@ -1,0 +1,23 @@
+fault: hang; leader before: a, after: c; fault from 1798653519.996 to 1798653557.243; whole again after: 25 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,960,0,0,0,0,6,8,11.3,31.4,35,602
+a,psycopg-async tuned,1020,0,0,0,0,4,8,11.2,31.3,36,526
+a,psycopg tuned,1016,0,0,0,0,5,8,11.3,31.3,35,327
+a,psycopg plain,1070,0,0,0,0,3,8,11.2,31.3,36,510
+a,asyncpg plain,989,0,0,0,0,52,8,17.5,37.6,34,614
+b,psycopg tuned,831,0,0,0,0,1,8,11.1,31.2,118,499
+b,psycopg plain,903,0,0,0,0,1,8,11.2,31.3,102,493
+b,asyncpg tuned,727,0,0,0,0,14,6,5.9,26.0,147,601
+b,asyncpg plain,803,0,0,0,0,78,7,17.4,37.5,101,598
+b,psycopg-async tuned,802,0,0,0,0,3,8,11.2,31.3,119,530
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 115 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) remaining connection slots are res
+  asyncpg plain: 9 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) sorry, too many clients already #
+  asyncpg plain: 6 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 12 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  asyncpg tuned: 7 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 1 x 500 NoResultFound: No row was found when one was required
+  psycopg plain: 4 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg tuned: 6 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg-async tuned: 7 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #

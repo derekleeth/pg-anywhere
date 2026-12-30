@@ -9,7 +9,7 @@ mkdir -p "$HERE/results/$name"
 wait_healthy 60 || { echo "$name: the cluster isn't whole"; statuses; exit 1; }
 terms() { for s in a b c; do elections $s; done | xargs; }
 before=$(terms)
-for x in a b; do dc exec -T client-$x python /app/writer.py "$secs" "/logs/$name-$x.csv" & done
+for x in a b; do dc exec -T client-$x python /app/writer.py "$secs" "/logs/$name-$x.csv" ${WRITER_ARGS:-} & done
 wait
 {
   echo "leader $(leader); election, fence and decision lines per site before: $before, after: $(terms)"

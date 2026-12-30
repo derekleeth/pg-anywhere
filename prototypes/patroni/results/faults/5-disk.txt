@@ -1,17 +1,25 @@
 ## 5. Disk full at C
 at a:
-  site a (10.77.100.11): leader, disk 15% full
-  site b (10.77.100.12): standby, up to date, disk 15% full
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
   site c (10.77.100.13): not working, disk 100% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: none yet
   PROBLEMS:
     site c: etcd is stopped or frozen; last error: OSError: [Errno 28] No space left on device
     site c: Postgres is stopped or frozen; last error: OSError: [Errno 28] No space left on device
     site c: the disk is 100% full
+    backups: failing at the leader, site a: the storage isn't ready yet, or two of its three sites are away
 at b:
-  site a (10.77.100.11): leader, disk 15% full
-  site b (10.77.100.12): standby, up to date, disk 15% full
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
   site c (10.77.100.13): not working, disk 100% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: none yet
   PROBLEMS:
     site c: etcd is stopped or frozen; last error: OSError: [Errno 28] No space left on device
     site c: Postgres is stopped or frozen; last error: OSError: [Errno 28] No space left on device
     site c: the disk is 100% full
+    backups: failing at the leader, site a: the storage isn't ready yet, or two of its three sites are away

@@ -1,0 +1,25 @@
+fault: nostandby; leader before: a, after: a; fault from 1798652516.323 to 1798652554.653; whole again after: 4 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg plain,622,0,11,2,0,42,3,36.2,37.4,31,2827
+a,psycopg tuned,624,0,11,2,0,40,4,36.2,37.4,31,2862
+a,psycopg-async tuned,621,0,16,3,0,25,10,36.1,37.2,32,3485
+a,psycopg plain,621,0,15,1,0,40,4,36.2,37.4,31,2867
+a,asyncpg tuned,621,0,12,3,0,30,9,36.2,37.4,32,2852
+b,psycopg-async tuned,604,0,10,3,0,35,6,36.2,37.4,106,3046
+b,asyncpg plain,606,0,13,1,0,42,3,36.2,37.4,106,3067
+b,psycopg tuned,606,0,12,3,0,38,5,36.2,37.4,106,3056
+b,psycopg plain,607,0,12,2,0,40,4,36.2,37.4,106,3058
+b,asyncpg tuned,478,0,10,2,0,34,7,36.2,37.4,153,3571
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+orders confirmed while no second site had them: 0
+errors:
+  asyncpg plain: 84 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg plain: 24 x 404 
+  asyncpg tuned: 64 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 22 x 404 
+  psycopg plain: 80 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg plain: 27 x 404 
+  psycopg tuned: 78 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg tuned: 23 x 404 
+  psycopg-async tuned: 60 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 26 x 404 

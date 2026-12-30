@@ -5,7 +5,7 @@
 #   proto.sh reset    start again with empty databases
 #   proto.sh down     remove the containers and their data
 #   proto.sh wipe     remove the databases but not the backups, as if all three sites were lost
-# BACKUPS=off leaves out the backups. ALERTS=on sends alerts to the stand-ins of alerts.sh. TTL (20) is the seconds until a silent leader is replaced.
+# BACKUPS=off leaves out the backups, POOL=off the connection pool. ALERTS=on sends alerts to the stand-ins of alerts.sh. TTL (20) is the seconds until a silent leader is replaced.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 write_conf() {
@@ -32,6 +32,7 @@ BACKUP_KEEP_DAYS=14
 BACKUP_AT=02:00
 BACKUP_QUEUE_GB=${BACKUP_QUEUE_GB:-8}
 C
+    [ "${POOL:-on}" = off ] || echo POOL=on >>"$HERE/run/site-$s.conf"
     [ "${ALERTS:-off}" = off ] || cat >>"$HERE/run/site-$s.conf" <<C
 ALERT_NAME="test database"
 ALERT_SLACK=https://10.77.100.31/services/T000/B000/test
@@ -60,6 +61,6 @@ case ${1:-help} in
   status) status_at a ;;
   reset) [ ! -f "$HERE/run/env" ] || dc down -v --remove-orphans -t 2 >/dev/null 2>&1; up ;;
   wipe) dc rm -sf pg-a pg-b pg-c >/dev/null 2>&1; docker volume rm pg-anywhere-pat_pg-a pg-anywhere-pat_pg-b pg-anywhere-pat_pg-c >/dev/null; up ;;
-  down) dc down -v --remove-orphans ;;
+  down) docker rm -f pg-anywhere-pat-inbox >/dev/null 2>&1 || true; dc down -v --remove-orphans ;; # the first is from alerts.sh
   *) sed -n '2,/^set/{/^set/d;s/^# \{0,1\}//;p;}' "$0" ;;
 esac

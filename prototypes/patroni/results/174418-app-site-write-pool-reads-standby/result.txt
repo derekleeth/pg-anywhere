@@ -1,0 +1,26 @@
+fault: site; leader before: a, after: c; fault from 1798652695.779 to 1798652734.854; whole again after: 43 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg plain,351,0,0,1,0,55,0,39.3,40.3,272,680
+a,psycopg tuned,362,0,0,0,0,55,0,39.3,40.2,275,647
+a,psycopg-async tuned,370,0,0,0,0,53,0,38.8,39.8,240,740
+a,psycopg plain,359,0,0,0,0,54,0,38.7,39.6,260,781
+a,asyncpg tuned,276,0,0,1,0,53,0,39.1,40.0,79,786
+b,asyncpg tuned,325,0,0,0,0,34,1,23.4,24.4,665,907
+b,psycopg tuned,528,0,0,1,0,36,0,22.8,23.7,409,562
+b,psycopg-async tuned,524,0,0,0,0,36,0,22.5,23.5,414,600
+b,psycopg plain,527,0,0,0,0,36,0,22.9,23.8,400,570
+b,asyncpg plain,531,0,0,0,0,35,0,22.7,23.6,406,690
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 91 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 90 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  psycopg plain: 84 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg plain: 4 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #
+  psycopg plain: 3 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg plain: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Invalid argument (os error #) #
+  psycopg tuned: 87 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg tuned: 3 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg-async tuned: 88 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Invalid argument (os error #) #
+  psycopg-async tuned: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #

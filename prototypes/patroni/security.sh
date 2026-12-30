@@ -37,6 +37,13 @@ $1"; }
   refused "an app with a wrong password" "password authentication failed" psql_as "host=$ip user=app password=wrong dbname=postgres"
   refused "the superuser from another machine, with a password" "rejects|valid client certificate" psql_as "host=$ip user=postgres password=x dbname=postgres"
   refused "replication from another machine, with a password" "rejects|valid client certificate" psql_as "host=$ip user=replicator password=x dbname=postgres replication=1"
+  if grep -q ^POOL=on "$HERE/run/site-a.conf"; then
+    refused "the pool without encryption" "only TLS" psql_as "host=$ip port=6432 user=app password=$APP_PASSWORD dbname=postgres sslmode=disable"
+    refused "the pool with a wrong password" "password for user" psql_as "host=$ip port=6432 user=app password=wrong dbname=postgres"
+    refused "the superuser through the pool" "password for user" psql_as "host=$ip port=6432 user=postgres password=x dbname=postgres"
+    refused "the pool's admin console with a wrong password" "password for user" psql_as "host=$ip port=6432 user=pgha password=x dbname=admin"
+    refused "an app's name from a site, with a certificate from another key" "alert|certificate|unknown ca" other "sys.exit(subprocess.run(['psql', f'host=$ip user=app dbname=postgres sslmode=require sslcert={TLS}/site.crt sslkey={TLS}/site.key', '-c', 'SELECT 1']).returncode)"
+  fi
   refused "the backup storage without its key" "403" in_client "$get; u.urlopen('https://storage.pgha:3900/backups/?list-type=2', timeout=5, context=c)"
   refused "the backup storage without encryption" "400" in_client "import urllib.request as u; u.urlopen('http://10.77.100.14:3900/backups/', timeout=5)"
   refused "Garage's own port with a wrong secret" "error|handshake|closed" dc exec -T pg-c env RUST_LOG=off GARAGE_RPC_HOST="$(garage d node id -q)" GARAGE_RPC_SECRET="$(printf 'f%.0s' {1..64})" timeout 15 garage -c /none status

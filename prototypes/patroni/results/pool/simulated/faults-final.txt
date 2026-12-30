@@ -1,0 +1,201 @@
+## healthy
+site a (10.77.100.11): leader, backup storage, disk 79% full
+site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+site c (10.77.100.13): standby, up to date, disk 79% full
+site d (10.77.100.14): backup storage, disk 79% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+alerts: Slack and email
+backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:11:09 UTC, last backup 2026-12-30 19:25:16
+all good
+## 1. Postgres stopped at C, nothing else wrong
+whole again after 4 s
+## 1. Postgres stopped at C and can't start
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:11:09 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: Postgres is stopped or frozen; last error: but could not open file "/var/lib/postgresql/18/docker/global/pg_control": No such file or directory
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:11:09 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: Postgres is stopped or frozen; last error: but could not open file "/var/lib/postgresql/18/docker/global/pg_control": No such file or directory
+whole again after 7 s
+## 2. etcd frozen at C
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:12:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: etcd is stopped or frozen
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:12:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: etcd is stopped or frozen
+whole again after 1 s
+## 2. Patroni frozen at C
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:12:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: Patroni is stopped or frozen
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:12:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: Patroni is stopped or frozen
+whole again after 4 s
+## 2. pgha frozen at C
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:13:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: pgha has stopped reporting
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:13:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: pgha has stopped reporting
+whole again after 1 s
+## 3. Link between A and C cut
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:13:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    link between sites c and a: down, although both sites work
+    site c: its PgDog is closed until it reaches the leader again; apps can use another site's
+    backup storage at site a (10.77.100.11): doesn't answer to site c
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:13:07 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    link between sites c and a: down, although both sites work
+    site c: its PgDog is closed until it reaches the leader again; apps can use another site's
+    backup storage at site a (10.77.100.11): doesn't answer to site c
+whole again after 1 s
+## 4. C falls behind (its WAL receiver frozen)
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:14:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: its Postgres has stopped receiving changes from the leader
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:14:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: its Postgres has stopped receiving changes from the leader
+whole again after 3 s
+## 6. Wrong key in C's config file
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:15:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): not working
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:15:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
+at c:
+  site a (10.77.100.11): not working, backup storage
+  site b (10.77.100.12): not working, backup storage
+  site c (10.77.100.13): not working
+  site d (10.77.100.14): backup storage, not working
+  alerts: Slack and email
+  PROBLEMS:
+    etcd has no majority: at least two sites are down or cut off, so no writes are accepted
+    site c: CLUSTER_KEY in /etc/pgha.conf differs from the other sites
+    no site is the leader
+whole again after 5 s
+## 12. PgDog frozen at C
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:15:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: PgDog is stopped or frozen
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 79% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: Slack and email
+  backups: can restore 2026-12-30 19:25:16 to 2026-12-30 20:15:05 UTC, last backup 2026-12-30 19:25:16
+  PROBLEMS:
+    site c: PgDog is stopped or frozen
+whole again after 1 s

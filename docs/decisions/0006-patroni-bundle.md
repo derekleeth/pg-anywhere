@@ -26,6 +26,10 @@ Three prototypes took the same failures, three simulated sites on one laptop:
 - Without a proxy, nothing protects an app from a silent server except the app's own timeouts, and nothing hides a failed transaction from it.
 - `pgha` is about 1,200 lines that this project has to maintain, on top of four other projects' releases.
 
+## Update, 2026-12-30: an existing pool as an option
+
+Some apps run into the limit on connections. So the bundle now includes [PgDog](https://github.com/pgdogdev/pgdog), off by default, for [connection pooling](../connection-pool.md) and for reads from the standbys. Building a proxy of our own stays off the table, and an app doesn't need the pool.
+
 ## What would reopen this
 
 - An app that has to write from several sites at once, or that can't be given the settings it needs. Then a proxy is worth another look, an existing one first.
