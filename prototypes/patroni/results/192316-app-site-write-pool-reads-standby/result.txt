@@ -1,0 +1,29 @@
+fault: site; leader before: a, after: c; fault from 1798658616.453 to 1798658654.611; whole again after: 15 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg tuned,399,0,0,1,0,54,0,38.9,39.5,331,698
+a,psycopg-async tuned,397,0,0,1,0,55,0,39.0,39.6,335,626
+a,psycopg plain,397,0,0,0,0,54,0,39.1,39.7,325,718
+a,asyncpg plain,395,0,0,0,0,52,0,39.1,39.7,331,765
+a,asyncpg tuned,302,0,0,0,0,48,4,38.6,39.2,41,755
+b,psycopg tuned,508,0,0,0,0,40,0,27.8,28.4,401,859
+b,asyncpg tuned,314,0,0,0,0,34,2,27.1,27.7,685,1108
+b,psycopg-async tuned,507,0,0,0,0,40,0,28.3,28.9,405,748
+b,asyncpg plain,508,0,0,0,0,40,0,28.3,28.9,401,720
+b,psycopg plain,502,0,0,0,0,40,0,28.1,28.6,403,875
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 96 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 82 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  psycopg plain: 87 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg plain: 4 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #
+  psycopg plain: 3 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg plain: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Invalid argument (os error #) #
+  psycopg tuned: 90 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Invalid argument (os error #) #
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #
+  psycopg tuned: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  psycopg-async tuned: 91 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 3 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Invalid argument (os error #) #
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection timed out (os error #) #
