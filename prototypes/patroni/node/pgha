@@ -17,7 +17,7 @@
 
 It reads /etc/pgha.conf and nothing else.
 """
-import base64, datetime, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, ssl, subprocess, sys, tempfile
+import base64, collections, datetime, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, socket, ssl, subprocess, sys, tempfile
 import threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 
@@ -287,6 +287,7 @@ def report():
                 pass
             if time.time() - last_error.get("t", 0) < 30:
                 r["error"] = last_error["line"]
+            r["stores"] = dict(store_state)
             if r.get("leader"):
                 r["backup"] = dict(backup_state)
                 # Asked here, since a backup can keep the other thread busy for hours.
@@ -344,6 +345,8 @@ def run():
         time.sleep(0.5)
     follow_generation(start)
     threading.Thread(target=report, daemon=True).start()
+    if STORES:
+        threading.Thread(target=watch_stores, daemon=True).start()
     if BACKUPS:
         threading.Thread(target=backups, daemon=True).start()
     paused = None
@@ -463,6 +466,51 @@ def backup_list():
     if i and (i[0]["status"]["code"] == 99 or any(r["status"]["code"] == 99 for r in i[0].get("repo", []))):
         raise RuntimeError(f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT') or conf['BACKUP_TO']}")
     return [b for b in i[0].get("backup", []) if not b.get("error")] if i else []
+
+
+# The storage can have several servers with the same content (BACKUP_S3_HOSTS), such as a Garage cluster. pgBackRest waits
+# long for one that is down, so each site keeps only those that answer in /etc/hosts, the fastest first.
+STORES = dict(p.split("@") for p in conf.get("BACKUP_S3_HOSTS", "").split()) if BACKUPS else {}  # site -> address
+store_state = {}  # site -> True, False if it doesn't answer from here, or "alone" if it answers but can't do its work
+
+
+def store_time(address):
+    """Seconds until the storage server at the address answers, None without an answer, or "alone": Garage's /health says 503
+    while it has no contact with enough of the other storage sites, such as just after it comes back. Other S3 servers
+    don't know /health and refuse it, with 403 or 404. That is an answer too."""
+    host, _, port = conf["BACKUP_S3_ENDPOINT"].partition(":")
+    begin = time.time()
+    try:
+        c = ssl.create_default_context(cafile=conf.get("BACKUP_S3_CA") or None)
+        with socket.create_connection((address, int(port or 443)), 3) as raw, c.wrap_socket(raw, server_hostname=host) as t:
+            t.sendall(f"GET /health HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
+            code = int(t.recv(100).split()[1])
+            return time.time() - begin if code < 500 else "alone" if code == 503 else None
+    except Exception:
+        return None
+
+
+def write_hosts(addresses):
+    host = conf["BACKUP_S3_ENDPOINT"].partition(":")[0]
+    old = [l for l in open("/etc/hosts") if not l.rstrip().endswith("# pgha")]
+    with open("/etc/hosts", "w") as f:  # in place, since Docker mounts this file
+        f.write("".join(old) + "".join(f"{a} {host} # pgha\n" for a in addresses))
+
+
+def watch_stores():
+    write_hosts(STORES.values())
+    recent, listed = {s: collections.deque(maxlen=2) for s in STORES}, None
+    with ThreadPoolExecutor(len(STORES)) as pool:
+        while True:
+            for s, t in zip(STORES, pool.map(store_time, STORES.values())):
+                recent[s].append(t)
+                good = any(isinstance(x, float) for x in recent[s])  # not after two bad tries in a row
+                store_state[s] = good or ("alone" if t == "alone" else False)
+            up = {s for s in STORES if store_state[s] is True}
+            if up != listed:
+                write_hosts([STORES[s] for s in sorted(up, key=lambda s: min(x for x in recent[s] if isinstance(x, float))) or STORES])
+                listed = up
+            time.sleep(5)
 
 
 utc = lambda t: datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
@@ -790,6 +838,13 @@ def status():
             problems.append(f"backups: the leader, site {l}, can't send changes to the storage")
         elif b.get("last") and now - b["last"] > 26 * 3600:
             problems.append(f"backups: the last one is from {utc(b['last'])} UTC")
+    for x, a in STORES.items():
+        seen = {s: r["stores"][x] for s, r in fresh.items() if x in r.get("stores", {})}
+        if "alone" in seen.values():
+            problems.append(f"backup storage at site {x} ({a}): its Garage runs, but can't reach enough of the other storage sites")
+        elif not all(seen.values()):
+            problems.append(f"backup storage at site {x} ({a}): doesn't answer" + (
+                " to site " + ", ".join(s for s in seen if not seen[s]) if any(seen.values()) else "; the server, Garage or its HTTPS is down"))
     for s in SITES:
         r = fresh.get(s, {})
         role = "leader" if r.get("leader") else "standby, up to date" if r.get("streaming") else "not working"

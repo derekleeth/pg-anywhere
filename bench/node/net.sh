@@ -28,8 +28,8 @@ case ${1:?} in
       band=$((band + 1))
       half=$(awk -v rtt="$1" 'BEGIN { print rtt / 2 }')
       tc qdisc add dev "$wan" parent "1:$band" netem delay "${half}ms" limit 100000
-      # The site's Postgres node and its client.
-      for host in "10.77.100.1$2" "10.77.100.2$2"; do
+      # The site's Postgres node, its client and its backup storage.
+      for host in "10.77.100.1$2" "10.77.100.2$2" "10.77.100.3$2"; do
         tc filter add dev "$wan" parent 1: protocol ip prio 1 u32 match ip dst "$host/32" flowid "1:$band"
       done
       shift 2

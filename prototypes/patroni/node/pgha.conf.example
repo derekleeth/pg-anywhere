@@ -10,9 +10,12 @@ ALLOW=192.0.2.0/24
 CLUSTER_KEY=
 BACKUP_KEY=
 
-# Backups. Without BACKUP_TO they are off. The storage must not be at one of the sites.
+# Backups. Without BACKUP_TO they are off. The storage must survive the loss of these servers.
 BACKUP_TO=s3://bucket/folder
 BACKUP_S3_ENDPOINT=s3.example.com
+# Only if the storage has several servers with the same content, such as a Garage cluster. Each site uses the
+# fastest one that answers.
+# BACKUP_S3_HOSTS="a@192.0.2.21 b@192.0.2.22 d@192.0.2.24"
 BACKUP_S3_REGION=us-east-1
 BACKUP_S3_KEY=
 BACKUP_S3_SECRET=

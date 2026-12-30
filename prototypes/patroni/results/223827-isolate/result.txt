@@ -1,0 +1,13 @@
+fault: isolate  ; leader before: a, after: c; fault from 1798583921.925 to 1798583971.845; whole again after: 26 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+223827-isolate-a.csv,asyncpg,864,0,2,2,76,0,128.3,28.46
+223827-isolate-a.csv,psycopg,894,0,2,2,74,0,127.9,28.45
+223827-isolate-a.csv,psycopg2,923,0,2,2,74,0,127.6,28.45
+223827-isolate-a.csv,sa-asyncpg,534,0,2,2,76,0,253.7,28.47
+223827-isolate-a.csv,sa-psycopg,780,0,2,2,74,0,159.3,28.44
+223827-isolate-b.csv,asyncpg,275,0,1,1,1,0,131.8,57.45
+223827-isolate-b.csv,psycopg,283,0,1,1,1,0,131.3,57.91
+223827-isolate-b.csv,psycopg2,301,0,0,0,2,0,131.4,57.91
+223827-isolate-b.csv,sa-asyncpg,150,0,0,0,0,0,263.4,57.87
+223827-isolate-b.csv,sa-psycopg,236,0,2,2,0,0,164.4,57.97
+total lost: 0

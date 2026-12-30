@@ -1,0 +1,29 @@
+== during , leader a
+full backup, nothing lost:
+  took 34298 ms
+restore at C, nothing lost:
+ready: port 5433 at site c has the database as of latest; its last change is from before the backup UTC
+  took 43685 ms
+full backup, storage at a lost after 5 s:
+  took 237699 ms
+PROBLEMS:
+  backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 852 s
+status: all good after 1 tries
+full backup, storage at d lost after 5 s:
+2026-12-29 21:38:50.158 P00  ERROR: [042]: raised from local-1 protocol: timeout after 15000ms waiting for read from 'store.test:443'
+                                        [FileReadError] on 2 retries from 30169-45341ms: timeout after 15000ms waiting for read from 'store.test:443'
+                                        [FileReadError] on retry at 117033ms: timeout after 15000ms waiting for read from 'store.test:443'
+                                        [FileReadError] on 2 retries from 30180-45312ms: timeout after 15000ms waiting for read from 'store.test:443'
+                                        [FileReadError] on retry at 177745ms: timeout after 15000ms waiting for read from 'store.test:443'
+                                        [FileReadError] on 2 retries from 30179-45349ms: timeout after 15000ms waiting for read from 'store.test:443'
+  took 339841 ms
+PROBLEMS:
+  backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 799 s
+status: all good after 1 tries
+restore at C, storage at a lost after 5 s:
+ready: port 5433 at site c has the database as of latest; its last change is from before the backup UTC
+  took 218693 ms
+PASS: rows in the copy (5000000)
+all three storage sites have the same entries and data after 21 s

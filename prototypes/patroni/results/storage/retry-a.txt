@@ -1,0 +1,13 @@
+== retry a, leader a
+pgha backup, storage at a lost after 8 s:
+  asked the leader for a backup; waiting for it
+  done
+  took 542 s
+2026-12-29 23:22:31  incr     29 MB    1 MB
+2026-12-29 23:52:43  incr    1.5 GB  753 MB
+2026-12-30 00:26:14  incr    1.5 GB  752 MB
+Any moment after the first of these can be restored: pgha copy "<moment>"
+ready: port 5433 at site c has the database as of latest; its last change is from before the backup UTC
+PASS: rows in the copy (5000000)
+all three storage sites have the same entries and data after 799 s
+status: all good after 1 tries

@@ -1,5 +1,5 @@
-# Three sites with the bundle (node/), an app client beside A and B, and a small S3 server (MinIO) that stands in for the
-# backup storage outside the sites. Same address plan as the pg_replica prototype and
+# Three sites with the bundle (node/), an app client beside A and B, and backup storage: a Garage cluster (S3) at
+# A, B and a fourth site D, which has no database. Same address plan as the pg_replica prototype and
 # bench.sh, so only one of them can run at a time. proto.sh writes run/site-*.conf, the one config file per site.
 name: pg-anywhere-pat
 
@@ -14,21 +14,33 @@ x-client: &client
   image: pg-anywhere-pgr/client
   init: true
   cap_add: [NET_ADMIN]
+x-host: &host
+  image: pg-anywhere-pat/node
+  init: true
+  cap_add: [NET_ADMIN]
+  entrypoint: ["bash", "-c", "bash /net.sh sites $$DELAYS && exec sleep infinity"]
+  stop_grace_period: 1s
+  volumes: ["../../bench/node/net.sh:/net.sh:ro"]
+x-garage: &garage
+  image: dxflrs/garage:v2.6.0
+  environment: { GARAGE_RPC_SECRET: "${GARAGE_RPC_SECRET:-}", RUST_LOG: "garage=info" }
+x-https: &https
+  image: caddy:2.11.9-alpine
 
 services:
   pg-a:
     <<: *node
-    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3" }
+    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3 ${AD:-71.2} 4" }
     networks: { wan: { ipv4_address: 10.77.100.11 } }
     volumes: ["pg-a:/var/lib/postgresql", "./run/site-a.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   pg-b:
     <<: *node
-    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3" }
+    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3 ${BD:-57.6} 4" }
     networks: { wan: { ipv4_address: 10.77.100.12 } }
     volumes: ["pg-b:/var/lib/postgresql", "./run/site-b.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   pg-c:
     <<: *node
-    environment: { DELAYS: "${AC:-30.5} 1 ${BC:-31.9} 2" }
+    environment: { DELAYS: "${AC:-30.5} 1 ${BC:-31.9} 2 ${CD:-64} 4" }
     networks: { wan: { ipv4_address: 10.77.100.13 } }
     volumes: ["pg-c:/var/lib/postgresql", "./run/site-c.conf:/etc/pgha.conf:ro", "./node/after-create.sh:/after-create.sh:ro", "../../bench/node/net.sh:/net.sh:ro", "./run/public:/public:ro"]
   client-a:
@@ -41,13 +53,44 @@ services:
     environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3", APP_PASSWORD: "${APP_PASSWORD:?run proto.sh up}", PGSSLMODE: verify-full, PGSSLROOTCERT: /public/ca.crt }
     networks: { wan: { ipv4_address: 10.77.100.22 } }
     volumes: ["../../bench/node/net.sh:/net.sh:ro", "../pg-replica/client:/app:ro", "logs:/logs", "./run/public:/public:ro"]
-  store:
-    image: cgr.dev/chainguard/minio
-    user: "0"
-    command: server /data --address :443 --certs-dir /certs
-    environment: { MINIO_ROOT_USER: pgha, MINIO_ROOT_PASSWORD: "${BACKUP_S3_SECRET:-}" }
+  # One storage site is a host-* container, which only has the address and the distances, with Garage and Caddy inside its
+  # network. Garage has no HTTPS of its own and pgBackRest insists on it, so Caddy adds it.
+  host-a:
+    <<: *host
+    environment: { DELAYS: "${AB:-14} 2 ${AC:-30.5} 3 ${AD:-71.2} 4" }
     networks: { wan: { ipv4_address: 10.77.100.31 } }
-    volumes: ["store:/data", "./run/store:/certs:ro"]
+  garage-a:
+    <<: *garage
+    network_mode: service:host-a
+    volumes: ["garage-a:/var/lib/garage", "socket-a:/run/garage", "./run/garage-a.toml:/etc/garage.toml:ro"]
+  https-a:
+    <<: *https
+    network_mode: service:host-a
+    volumes: ["./storage/Caddyfile:/etc/caddy/Caddyfile:ro", "./run/store:/certs:ro", "socket-a:/run/garage"]
+  host-b:
+    <<: *host
+    environment: { DELAYS: "${AB:-14} 1 ${BC:-31.9} 3 ${BD:-57.6} 4" }
+    networks: { wan: { ipv4_address: 10.77.100.32 } }
+  garage-b:
+    <<: *garage
+    network_mode: service:host-b
+    volumes: ["garage-b:/var/lib/garage", "socket-b:/run/garage", "./run/garage-b.toml:/etc/garage.toml:ro"]
+  https-b:
+    <<: *https
+    network_mode: service:host-b
+    volumes: ["./storage/Caddyfile:/etc/caddy/Caddyfile:ro", "./run/store:/certs:ro", "socket-b:/run/garage"]
+  host-d:
+    <<: *host
+    environment: { DELAYS: "${AD:-71.2} 1 ${BD:-57.6} 2 ${CD:-64} 3" }
+    networks: { wan: { ipv4_address: 10.77.100.34 } }
+  garage-d:
+    <<: *garage
+    network_mode: service:host-d
+    volumes: ["garage-d:/var/lib/garage", "socket-d:/run/garage", "./run/garage-d.toml:/etc/garage.toml:ro"]
+  https-d:
+    <<: *https
+    network_mode: service:host-d
+    volumes: ["./storage/Caddyfile:/etc/caddy/Caddyfile:ro", "./run/store:/certs:ro", "socket-d:/run/garage"]
 
 networks:
   wan: { internal: true, ipam: { config: [{ subnet: 10.77.100.0/24 }] } }
@@ -57,4 +100,9 @@ volumes:
   pg-b:
   pg-c:
   logs:
-  store:
+  garage-a:
+  garage-b:
+  garage-d:
+  socket-a:
+  socket-b:
+  socket-d:

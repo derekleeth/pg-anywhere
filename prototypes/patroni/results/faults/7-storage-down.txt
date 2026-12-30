@@ -1,15 +1,21 @@
 ## 7. Backup storage down
 at a:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): standby, up to date, disk 16% full
-  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:54:27 UTC, last backup 2026-12-29 08:53:26
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:31:08 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
-    backups: failing at the leader, site b: no answer from the storage at 10.77.100.31
+    backups: failing at the leader, site a: no answer from the storage at store.test
+    backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
+    backup storage at site b (10.77.100.32): doesn't answer; the server, Garage or its HTTPS is down
+    backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down
 at b:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): standby, up to date, disk 16% full
-  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:54:27 UTC, last backup 2026-12-29 08:53:26
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:31:08 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
-    backups: failing at the leader, site b: no answer from the storage at 10.77.100.31
+    backups: failing at the leader, site a: no answer from the storage at store.test
+    backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
+    backup storage at site b (10.77.100.32): doesn't answer; the server, Garage or its HTTPS is down
+    backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down

@@ -1,0 +1,11 @@
+== two , leader a
+status:
+backups: can restore 2026-12-29 22:59:57 to 2026-12-29 23:27:44 UTC, last backup 2026-12-29 23:22:31
+PROBLEMS:
+  backups: failing at the leader, site a: no answer from the storage at store.test
+  backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
+  backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down
+status: all good after 1 tries
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 23:36:39.069125 UTC
+PASS: every row (5500 rows, ec3fab029cbd36084a3be90df31325b5)
+all three storage sites have the same entries and data after 4 s

@@ -91,6 +91,6 @@ It has the MIT license, comes from the same package source as Postgres and does 
 
 - No alerts: someone has to run `pgha status`. No watchdog, and upgrades weren't tried.
 - The daily schedule and the removal of old backups weren't tested over real days.
-- Tested only with an S3 server on the same machine, not with a real provider or a shared folder.
+- The numbers on this page are from a single S3 server on the same machine. [Later tests](garage-backups.md) used a Garage cluster at three simulated sites. Not tried: a real provider or a shared folder.
 - `pgha use-copy` needs all working sites to stop for a moment, and free disk space for a second copy.
 - `pgha` has grown from about 300 to about 850 lines, which this project would have to maintain.
