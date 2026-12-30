@@ -1,0 +1,72 @@
+# Builds the package that people download, and tests it on simulated servers. A tag such as v0.1.0-alpha.1 also publishes it.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [prototypes/patroni/node/**, prototypes/patroni/release/**, docs/deployment-guide.md, .github/workflows/release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  R: prototypes/patroni/release
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: if [ "$GITHUB_REF_TYPE" = tag ]; then echo "version=${GITHUB_REF_NAME#v}"; else echo "version=0.0.0-pr.$GITHUB_RUN_NUMBER"; fi >>"$GITHUB_OUTPUT"
+      - run: bash $R/build.sh "${{ steps.version.outputs.version }}" package
+      - uses: actions/upload-artifact@v7
+        with: { name: package, path: package, compression-level: 0, retention-days: 7 }
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: package, path: package }
+      - name: a package with the same contents and a higher version
+        run: |
+          (cd package && sha256sum -c *.sha256)
+          mkdir unpacked && tar xzf package/*.tar.gz -C unpacked --strip-components 1
+          docker load -q -i unpacked/image.tar.gz
+          IMAGE_FROM="localhost/pgha:${{ needs.build.outputs.version }}" GZIP_LEVEL=1 bash $R/build.sh 9.9.9 newer
+      - run: bash $R/test-vms.sh package/*.tar.gz newer/*.tar.gz
+  sources:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: package, path: package }
+      - run: |
+          mkdir unpacked && tar xzf package/*.tar.gz -C unpacked --strip-components 1
+          docker load -q -i unpacked/image.tar.gz
+          bash $R/sources.sh "${{ needs.build.outputs.version }}" sources
+      - uses: actions/upload-artifact@v7
+        with: { name: sources, path: sources, compression-level: 0, retention-days: 7 }
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [build, test, sources]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: files, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          sed "s/@VERSION@/$VERSION/g" $R/notes.md >notes.md
+          gh release create "v$VERSION" --verify-tag --prerelease --title "pg-anywhere $VERSION" --notes-file notes.md files/*
