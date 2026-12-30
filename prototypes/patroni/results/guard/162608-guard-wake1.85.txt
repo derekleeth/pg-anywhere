@@ -1,0 +1,11 @@
+case: wake 1.85; leader before: a, after: b; whole again: after 2 s
+Postgres at a was stopped or restarted
+b became leader at 16:26:36.373
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+162608-guard-wake1.85-a.csv,asyncpg,7976,0,1,0,0,0,3.6,21.02
+162608-guard-wake1.85-a.csv,psycopg,8210,0,1,0,0,0,3.5,21.02
+162608-guard-wake1.85-a.csv,sa-psycopg,6863,0,1,0,0,0,4.2,21.02
+162608-guard-wake1.85-b.csv,asyncpg,7956,0,1,0,0,0,3.6,21.02
+162608-guard-wake1.85-b.csv,psycopg,8189,0,1,0,0,0,3.6,21.02
+162608-guard-wake1.85-b.csv,sa-psycopg,6904,0,1,0,0,0,4.2,21.03
+total lost: 0

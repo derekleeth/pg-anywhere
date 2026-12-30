@@ -1,0 +1,26 @@
+fault: hang; leader before: a, after: b; fault from 1798648586.736 to 1798648618.583; whole again after: 13 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg tuned,204,0,0,0,0,10,8,11.4,32.5,549,2009
+a,psycopg-async tuned,186,0,0,0,0,10,7,12.1,33.2,607,2190
+a,psycopg plain,202,0,0,0,0,17,8,11.2,32.3,540,2436
+a,asyncpg plain,191,0,0,0,0,3,8,12.4,33.5,603,2235
+a,asyncpg tuned,194,1,0,0,0,8,3,10.6,31.6,575,2137
+b,psycopg plain,201,0,0,0,0,25,8,10.8,31.5,525,1819
+b,psycopg-async tuned,182,0,0,0,0,27,6,10.3,31.4,571,2741
+b,asyncpg plain,187,0,0,0,0,17,7,10.7,31.7,530,2657
+b,asyncpg tuned,181,0,0,0,0,17,7,10.8,31.9,590,2577
+b,psycopg tuned,199,0,0,0,0,24,8,10.7,31.6,512,2084
+total lost: 1; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 16 x no answer ConnectError
+  asyncpg plain: 4 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 16 x no answer ConnectError
+  asyncpg tuned: 5 x 500 TimeoutError: 
+  asyncpg tuned: 4 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  psycopg plain: 41 x no answer ConnectError
+  psycopg plain: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg tuned: 32 x no answer ConnectError
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg-async tuned: 33 x no answer ConnectError
+  psycopg-async tuned: 3 x 500 TimeoutError: 
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #

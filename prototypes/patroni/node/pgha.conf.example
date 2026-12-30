@@ -6,6 +6,9 @@ HOME=a
 LAST_RESORT="c"
 # From where servers and apps may connect to Postgres: one or more address ranges, with spaces between them.
 ALLOW="192.0.2.0/24"
+# On: apps can also connect to port 6432 at any of these sites. Many app connections share a few database connections there,
+# and it finds the leader itself. Set the same at every site.
+POOL=off
 # `pgha key` prints both keys.
 CLUSTER_KEY=
 BACKUP_KEY=

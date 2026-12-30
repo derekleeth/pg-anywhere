@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests the connection pool (PgDog, port 6432). For failovers through it: WRITER_ARGS="--port 6432" test.sh failover <fault>
 #   pool.sh many     500 app connections at once, directly and through the pool
-#   pool.sh apps     SQLAlchemy with three drivers, Alembic, and whether apps can disturb each other
+#   pool.sh apps     SQLAlchemy with three drivers, Alembic, and whether apps can disturb each other. Needs `app.sh up` first
 #   pool.sh login    new apps, changed and expired passwords, and who can't get in
 #   pool.sh cancel   apps that cancel all the time while no commit can be confirmed by a standby
 #   pool.sh limit    what `pgha status` says when apps wait for connections, and when PgDog is frozen
@@ -56,4 +56,4 @@ ts = [threading.Thread(target=f) for _ in range(40)]
     dc exec -T pg-c pkill -STOP -x pgdog; sleep 20; for s in a b; do echo "PgDog frozen at c, at $s:"; status_at $s | sed -n '/PROBLEMS/,$p'; done; dc exec -T pg-c pkill -CONT -x pgdog; clean_status ;;
 esac
 } | tee "$out/$t.txt"
-! grep -q FAIL "$out/$t.txt"
+! grep -qE 'FAIL|Traceback|No such file' "$out/$t.txt"

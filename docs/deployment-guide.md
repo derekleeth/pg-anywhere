@@ -53,6 +53,7 @@ Every server runs the same container with one config file, and only the `SITE` l
 | pgBackRest | Makes, encrypts and restores backups. Runs only when needed | A, B, C |
 | Garage | The backup storage, which speaks the S3 protocol | A, B, D |
 | Caddy | HTTPS in front of Garage | A, B, D |
+| PgDog | Optional: shares database connections between many app connections | A, B, C |
 
 ### What happens to a write
 
@@ -104,6 +105,7 @@ Each server needs:
 | Port | Used by | Open to |
 | ---: | :--- | :--- |
 | 5432 | Postgres | All four servers, and the apps |
+| 6432 | The connection pool, if it's on | All four servers, and the apps |
 | 2379, 2380 | etcd | All four servers |
 | 8008 | Patroni | All four servers |
 | 3900, 3901 | Backup storage | All four servers |
@@ -166,6 +168,7 @@ BACKUP_AT=02:00
 | `ALLOW` | The address ranges from which servers and apps may connect to Postgres. A single address works too |
 | `STORAGE` | The three sites that keep the backups. A site that is also in `SITES` needs the same address in both |
 | `BACKUP_AT` | When the daily backup starts, in UTC |
+| `POOL` | `on` adds the [connection pool](#use-the-connection-pool). Not in the example above, so it's off |
 
 Then make it private, since it holds the keys:
 
@@ -224,7 +227,7 @@ CREATE DATABASE app OWNER app;
 
 ## Connect an app
 
-There is no proxy. The app lists all three servers, and its driver picks the one that accepts writes.
+There are two ways: directly, or through the [connection pool](#use-the-connection-pool). Directly, the app lists all three servers, and its driver picks the one that accepts writes.
 
 First save the certificate with which apps check that they reach the right servers. Run this at any database server, and give the file to the apps. It isn't secret.
 
@@ -251,6 +254,50 @@ What the unusual parts do:
 - **`pool_pre_ping=True`** drops dead connections before they are used.
 
 Apps must be ready to run a failed transaction again. If the connection breaks during `COMMIT`, the app can't know whether the write was saved, and a retry can save it twice. Give each request a unique key that is saved with it. **Finding that key afterwards isn't proof that the write is safe:** the app must write to that row and commit before it confirms. [Example](app-test-results.md#retries-can-confirm-something-that-gets-lost).
+
+### Use the connection pool
+
+For apps that run into "too many clients". It is off unless the config file has this line, at every site:
+
+```bash
+POOL=on
+```
+
+Then restart the sites one at a time, [the leader last](#restart-or-reboot-a-server). Each database site now also listens on port 6432. Many app connections share a few database connections there, and it finds the leader itself.
+
+An app needs three changes in its connection string:
+
+```python
+engine = create_engine(
+    "postgresql+psycopg://app:PASSWORD@/app"
+    "?host=10.1.0.10:6432&host=10.2.0.10:6432&host=10.3.0.10:6432"  # port 6432, the nearest server first
+    "&connect_timeout=2&tcp_user_timeout=5000"                      # without target_session_attrs
+    "&sslmode=verify-full&sslrootcert=/path/to/ca.crt",
+    pool_pre_ping=True,
+)
+```
+
+> **Leave out `target_session_attrs`.** The pool can keep calling itself read-only after a failover, and an app that asks for a server that accepts writes then finds none. In the tests, that turned a pause of 21 seconds into 54.
+
+To let the standbys answer some of the reads, add a second engine and use it only for those:
+
+```python
+readonly_engine = engine.execution_options(postgresql_readonly=True)
+```
+
+Everything else goes to the leader, also single `SELECT`s. A standby can be a moment behind, so don't use the second engine to look at something that was just saved, or to find out whether a write succeeded.
+
+Good to know:
+
+- **Logins** are the normal Postgres roles and passwords. The pool serves a role for each database that it owns, or that was granted to it by name with `GRANT CONNECT ON DATABASE … TO …`. A new or changed one works after about 5 seconds.
+- **Its size** follows from `max_connections`: all but 25, divided by three sites and by the number of app logins. `pgha status` shows the result. When apps wait in vain for a connection, it says so.
+- **It closes at a site that can't reach the leader** while another site can, so that apps go there. List all three servers in every app. If a database server is cut off from both other sites, its pool stays open for reads, and apps that list it first can't write.
+- **`LISTEN`/`NOTIFY` needs port 5432.** The pool doesn't pass on notifications.
+- **An app that runs on a database server itself must use port 6432** when the pool is on. Port 5432 accepts only the bundle's own connections from there.
+
+[How it was tested](connection-pool.md)
+
+### Migrations
 
 Alembic migrations use the same address and run once. They reach the standbys like any other change. If several app instances migrate when they start, they need a lock, and [the usual one can deadlock](app-test-results.md#migrations).
 
@@ -322,6 +369,7 @@ Edit it at every server, then restart them one at a time as above. Not everythin
 | Setting | Can it be changed later? |
 | :--- | :--- |
 | `ALLOW` | Yes |
+| `POOL` | Yes |
 | `LAST_RESORT`, `BACKUP_KEEP_DAYS`, `BACKUP_AT` | It should work the same way, but wasn't tested |
 | `CLUSTER_KEY` | Only by stopping all sites |
 | `BACKUP_KEY`, the names in `STORAGE` | No |
@@ -335,7 +383,7 @@ Start with `docker exec pgha pgha status` at any working server.
 | :--- | :--- | :--- |
 | The leader's server or site is down | Another site leads after about 20 to 30 seconds | Repair it. Then move the leader home if you like |
 | A standby is down | Writes go on with the other one. **One more loss stops writes** | Repair it soon |
-| One part stopped or froze | Restarts it if it stopped. A frozen one is only reported | If it stays frozen, `docker restart pgha` at that server |
+| One part stopped or froze | Restarts it if it stopped. If Patroni freezes at the leader, it is [replaced, or Postgres is stopped](patroni-guard.md) before another site leads. Any other frozen part is only reported | If it stays frozen, `docker restart pgha` at that server |
 | A server is gone for good | Goes on without it | [Replace it](#replace-a-dead-server) |
 | The link between two sites is cut | Usually nothing changes, but apps that can't reach the leader can't write | Repair the link, or move the leader to a site that all can reach |
 | One storage site is down | Backups and restores go on | Repair it. It catches up by itself |
@@ -442,7 +490,6 @@ In the test, all three sites were whole again about two minutes after the loss, 
 - [ ] A trial on real servers with test data, including a real power cut
 - [ ] Installing a newer version, including Garage
 - [ ] Recovering from the loss of two database sites with one command instead of six steps
-- [ ] A watchdog, which restarts a server whose Patroni has frozen
 - [ ] Changing `CLUSTER_KEY` without stopping all sites
 
 **To be decided:**

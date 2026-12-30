@@ -2,7 +2,7 @@
 
 Local PostgreSQL endpoints for apps in several data centers, without multi-master conflicts and without losing acknowledged writes. The name is a placeholder.
 
-**Status: the [Patroni bundle](prototypes/patroni/README.md) is the base ([ADR 0006](docs/decisions/0006-patroni-bundle.md)), and has only run on a laptop.** There is no proxy, and none is planned for now. Next are alerts and a trial on real servers ([roadmap](ROADMAP.md)). Don't use this for real data.
+**Status: the [Patroni bundle](prototypes/patroni/README.md) is the base ([ADR 0006](docs/decisions/0006-patroni-bundle.md)), and has only run on a laptop.** A [connection pool](docs/connection-pool.md) is optional. No proxy of our own is planned for now. Next are alerts and a trial on real servers ([roadmap](ROADMAP.md)). Don't use this for real data.
 
 ## Problem
 
@@ -42,6 +42,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [Patroni bundle results](docs/patroni-results.md) | The second prototype: it lost nothing and passed the simplicity test |
 | [pgBattery results](docs/pgbattery-results.md) | The third prototype: it lost nothing and fails over faster, but has no passwords yet and failed one simplicity check |
 | [Patroni bundle: encryption and backups](docs/patroni-security-and-backups.md) | The same bundle with both added: still nothing lost, and every restore exact |
+| [When Patroni freezes](docs/patroni-guard.md) | How the bundle keeps an old leader from running on, and the tests |
 | [Backups on a Garage cluster](docs/garage-backups.md) | The backups on our own servers: three sites keep a copy, built into the bundle, and survive losing storage sites |
 | [App test results](docs/app-test-results.md) | What a FastAPI app with SQLAlchemy and Alembic notices when the leader fails, and the settings it needs |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |

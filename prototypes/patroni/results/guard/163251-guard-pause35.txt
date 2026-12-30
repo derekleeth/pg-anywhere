@@ -1,0 +1,13 @@
+case: pause 35; leader before: a, after: b; whole again: after 1 s
+Postgres at a was stopped or restarted
+b became leader at 16:33:17.746
+site a: Patroni froze at 2026-12-30 16:30:04 UTC and was started again; Postgres was stopped, so that another site could take over safely
+site b: Patroni froze at 2026-12-30 16:32:07 UTC and was started again; Postgres was stopped, so that another site could take over safely
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+163251-guard-pause35-a.csv,asyncpg,2640,0,1,0,0,0,5.8,35.68
+163251-guard-pause35-a.csv,psycopg,2712,0,1,0,0,0,5.5,35.68
+163251-guard-pause35-a.csv,sa-psycopg,2256,0,1,0,0,0,6.9,35.64
+163251-guard-pause35-b.csv,asyncpg,2623,0,1,0,0,0,5.7,35.68
+163251-guard-pause35-b.csv,psycopg,2754,0,1,0,0,0,5.6,35.63
+163251-guard-pause35-b.csv,sa-psycopg,2271,0,1,0,0,0,6.7,35.67
+total lost: 0

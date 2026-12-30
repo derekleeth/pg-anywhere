@@ -63,7 +63,7 @@ if want 6; then
   dc restart pg-c >/dev/null 2>&1; mend 6
 fi
 if want 12 && grep -q ^POOL=on "$HERE/run/site-c.conf"; then
-  inc 'pkill -STOP -x pgdog'; report 12-pgdog-frozen "12. PgDog frozen at C"; inc 'pkill -CONT -x pgdog'; mend 12
+  inc 'until pgrep -x pgdog >/dev/null; do sleep 1; done; pkill -STOP -x pgdog'; report 12-pgdog-frozen "12. PgDog frozen at C"; inc 'pkill -CONT -x pgdog'; mend 12
 fi
 grep -q ^STORAGE= "$HERE/run/site-c.conf" || exit 0
 clean() { local i; for i in $(seq 120); do status_at a | grep -q "all good" && { echo "status is clean again after $i tries"; return; }; sleep 1; done; echo "NOT CLEAN AGAIN after: $1"; status_at a; }
