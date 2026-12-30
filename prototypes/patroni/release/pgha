@@ -34,7 +34,7 @@ U
 }
 die() { echo "pgha: $*" >&2; exit 1; }
 conf() { sed -n "s/^$1=//p" $CONF 2>/dev/null | tail -n 1 | tr -d "\"'\r"; }
-state() { $RT inspect -f '{{.State.Status}}' pgha 2>/dev/null || echo missing; }
+state() { local s; s=$($RT inspect -f '{{.State.Status}}' pgha 2>/dev/null) && echo "$s" || echo missing; } # Docker prints an empty line when it fails
 running_image() { $RT inspect -f '{{.Config.Image}}' pgha 2>/dev/null; }
 # A command in a new container, for what doesn't need the bundle to run. It gets the config file if there is one.
 inside() {
@@ -52,7 +52,7 @@ site_address() { # of site $1, from SITES or STORAGE
 }
 own_address() { # is $1 an address of this server?
   case $1 in *[!0-9.]*) return 0 ;; esac # a name; can't tell
-  ip -o addr show 2>/dev/null | grep -qF " $1/"
+  hostname -I | grep -qwF "$1"
 }
 ports_of() { # the ports that site $1 uses
   local p
