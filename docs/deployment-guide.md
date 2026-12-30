@@ -224,7 +224,7 @@ CREATE DATABASE app OWNER app;
 
 ## Connect an app
 
-There is no proxy. The app lists all three servers, and its driver picks the one that accepts writes.
+There is no proxy. The app lists all three servers, the one at its own site first, and its driver picks the one that accepts writes.
 
 First save the certificate with which apps check that they reach the right servers. Run this at any database server, and give the file to the apps. It isn't secret.
 
@@ -239,20 +239,29 @@ engine = create_engine(
     "postgresql+psycopg://app:PASSWORD@/app"
     "?host=10.1.0.10:5432&host=10.2.0.10:5432&host=10.3.0.10:5432"
     "&target_session_attrs=read-write&connect_timeout=2&tcp_user_timeout=5000"
+    "&keepalives_idle=5&keepalives_interval=2&keepalives_count=3"
     "&sslmode=verify-full&sslrootcert=/path/to/ca.crt",
     pool_pre_ping=True,
+    pool_timeout=5,
 )
 ```
+
+These are the settings from the [app test](app-test-results.md#settings-an-app-needs), plus the certificate check. [`db.py`](../prototypes/patroni/app/db.py) has them for asyncpg and async psycopg too.
 
 What the unusual parts do:
 
 - **`target_session_attrs=read-write`** skips the standbys and finds the leader.
-- **`tcp_user_timeout=5000`** gives up on a silent server after 5 seconds. Without it, an app can hang long after a new leader is ready. asyncpg needs [other settings](app-test-results.md#settings-an-app-needs).
-- **`pool_pre_ping=True`** drops dead connections before they are used.
+- **`tcp_user_timeout=5000`** and the **`keepalives`** give up on a server that is dead or cut off. Without them, an app can hang long after a new leader is ready.
+- **`pool_pre_ping=True`** drops dead connections before they are used, and **`pool_timeout=5`** keeps requests from waiting long for a free one.
+
+Two more things to set:
+
+- **Async apps** also need a time limit around each request's database work, such as `asyncio.timeout(10)`. asyncpg doesn't know the settings above and needs its own.
+- **Keep the number of connections below the limit.** Each server allows 100 by default ([how to change it](#change-a-postgres-setting)). Pool size plus overflow, times the number of app processes, should stay well below that. SQLAlchemy's default is up to 15 per process.
 
 Apps must be ready to run a failed transaction again. If the connection breaks during `COMMIT`, the app can't know whether the write was saved, and a retry can save it twice. Give each request a unique key that is saved with it. **Finding that key afterwards isn't proof that the write is safe:** the app must write to that row and commit before it confirms. [Example](app-test-results.md#retries-can-confirm-something-that-gets-lost).
 
-Alembic migrations use the same address and run once. They reach the standbys like any other change. If several app instances migrate when they start, they need a lock, and [the usual one can deadlock](app-test-results.md#migrations).
+Alembic migrations use the same address and run once. They reach the standbys like any other change. If several app instances migrate when they start, they need a lock, and [the usual one can deadlock](app-test-results.md#migrations). [`env.py`](../prototypes/patroni/app/migrations/env.py) has one that doesn't. Start each migration that has `CREATE INDEX CONCURRENTLY` with `DROP INDEX CONCURRENTLY IF EXISTS`, so that it can run again after a failure.
 
 ## Look after it
 
