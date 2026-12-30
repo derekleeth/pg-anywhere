@@ -1,21 +1,20 @@
 == replace, leader b
 copying from the backups
 replaying changes up to that moment
-ready: port 5433 at site b has the database as of 2026-12-30 06:05:41.759539+00; its last change is from 2026-12-30 06:05:37.426684 UTC
+ready: port 5433 at site b has the database as of 2026-12-30 20:44:11.496085+00; its last change is from 2026-12-30 20:44:05.653389 UTC
 stopping the database at every site
 starting it with the copy
-done; the other sites are copying it now. To look at what was replaced: pgha copy latest 5
-whole after 24 s, leader b
-PASS: site a has the restored rows (7840 rows, 4bea28521f56f1f8efa026365d7a9329)
-PASS: site b has the restored rows (7840 rows, 4bea28521f56f1f8efa026365d7a9329)
-PASS: site c has the restored rows (7840 rows, 4bea28521f56f1f8efa026365d7a9329)
+done; the other sites are copying it now. To look at what was replaced: pgha copy latest 13
+whole after 27 s, leader b
+PASS: site a has the restored rows (1000 rows, a90715835eaefb71b8deae3f77b98f01)
+PASS: site b has the restored rows (1000 rows, a90715835eaefb71b8deae3f77b98f01)
+PASS: site c has the restored rows (1000 rows, a90715835eaefb71b8deae3f77b98f01)
 status: all good after 1 tries
 finished (UTC)       type  database  stored
-2026-12-30 05:54:15  full     24 MB    3 MB
-2026-12-30 05:54:43  incr     24 MB    0 MB
-2026-12-30 06:06:46  full     25 MB    3 MB
+2026-12-30 20:19:19  full     24 MB    3 MB
+2026-12-30 20:45:26  full     48 MB   11 MB
 Any moment after the first of these can be restored: pgha copy "<moment>"
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 06:06:23.370831 UTC
-PASS: what was replaced can still be copied (7847 rows, 5f18f693eb9dfec61bf1ff70431702a8)
-ready: port 5433 at site c has the database as of 2026-12-30 06:05:48.603080+00; its last change is from 2026-12-30 06:05:44.371174 UTC
-PASS: so can a moment in between (7845 rows, 77ccacf434518d11de93cb487ebc6529)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 20:44:24.353696 UTC
+PASS: what was replaced can still be copied (1007 rows, 8a9fe0c91d5461b7afa4d16334b95972)
+ready: port 5433 at site c has the database as of 2026-12-30 20:44:20.866085+00; its last change is from 2026-12-30 20:44:14.982842 UTC
+PASS: so can a moment in between (1005 rows, 2b9e4cbd112fee8a7be07ae1c824e380)

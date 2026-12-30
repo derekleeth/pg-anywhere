@@ -1,0 +1,13 @@
+case: wake 1.9; leader before: b, after: a; whole again: after 4 s
+Postgres at b was stopped or restarted
+a became leader at 20:39:06.618
+site a: Patroni froze at 2026-12-30 20:31:24 UTC and was started again; Postgres kept running
+site b: Patroni froze at 2026-12-30 20:29:06 UTC and was started again; Postgres was stopped, so that another site could take over safely
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+203832-guard-wake1.9-a.csv,asyncpg,1290,0,1,0,0,0,18.1,22.75
+203832-guard-wake1.9-a.csv,psycopg,1304,0,1,0,0,0,17.9,22.35
+203832-guard-wake1.9-a.csv,sa-psycopg,1265,0,1,0,0,0,18.2,22.77
+203832-guard-wake1.9-b.csv,asyncpg,664,0,1,0,0,0,59.9,22.32
+203832-guard-wake1.9-b.csv,psycopg,670,0,1,0,0,0,59.5,22.32
+203832-guard-wake1.9-b.csv,sa-psycopg,587,0,1,0,0,0,74.2,22.32
+total lost: 0

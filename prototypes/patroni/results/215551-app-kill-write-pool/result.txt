@@ -1,0 +1,30 @@
+fault: kill; leader before: a, after: b; fault from 1798667783.419 to 1798667821.141; whole again after: 13 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,674,0,0,0,0,24,0,22.9,23.5,159,2267
+a,asyncpg plain,428,0,0,4,0,2,31,43.5,44.0,66,1460
+a,psycopg-async tuned,733,0,0,0,0,26,0,23.2,23.7,118,2216
+a,psycopg plain,428,0,0,4,0,1,31,43.1,43.6,70,1147
+a,psycopg tuned,746,0,0,0,0,26,0,23.2,23.7,118,2218
+b,psycopg-async tuned,971,0,0,0,0,35,0,21.9,22.4,52,218
+b,asyncpg tuned,928,0,0,0,0,30,1,21.6,22.1,54,320
+b,asyncpg plain,976,0,0,0,0,34,0,22.2,22.6,51,265
+b,psycopg plain,977,0,0,0,0,35,0,22.3,22.6,51,183
+b,psycopg tuned,977,0,0,0,0,32,0,22.2,22.7,52,211
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 36 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 56 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  psycopg plain: 33 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg plain: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: server closed the connection unexpectedly
+  psycopg plain: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg plain: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  psycopg plain: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection reset by peer (os error #) #
+  psycopg tuned: 56 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg tuned: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  psycopg-async tuned: 56 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 3 x 500 OperationalError: (psycopg.errors.SystemError) net: io: Connection reset by peer (os error #) #
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: server closed the connection unexpectedly
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #

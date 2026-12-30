@@ -1,0 +1,13 @@
+case: crash ; leader before: b, after: b; whole again: after 5 s
+Postgres at b was stopped or restarted
+20:41:17.714932987Z pgha: patroni exited with -9; starting it again
+site a: Patroni froze at 2026-12-30 20:31:24 UTC and was started again; Postgres kept running
+site b: Patroni froze at 2026-12-30 20:29:06 UTC and was started again; Postgres was stopped, so that another site could take over safely
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+204103-guard-crash-a.csv,asyncpg,797,0,1,0,11,0,61.1,5.60
+204103-guard-crash-a.csv,psycopg,804,0,1,0,11,0,60.6,5.60
+204103-guard-crash-a.csv,sa-psycopg,643,0,1,1,11,0,75.7,5.62
+204103-guard-crash-b.csv,asyncpg,2582,0,1,1,10,0,18.7,5.57
+204103-guard-crash-b.csv,psycopg,2634,0,1,1,10,0,18.3,5.57
+204103-guard-crash-b.csv,sa-psycopg,2551,0,1,1,10,0,18.9,5.57
+total lost: 0
