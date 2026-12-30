@@ -1,12 +1,12 @@
 == moment, leader a
-DELETE 2100
+DELETE 1000
 copying from the backups
 replaying changes up to that moment
-ready: port 5433 at site c has the database as of 2026-12-30 05:55:42.858509+00; its last change is from 2026-12-30 05:55:39.600909 UTC
-took 43 s
-PASS: the copy has the deleted rows (2100 rows, bc28342dc902c6248ff44863f000d428)
+ready: port 5433 at site c has the database as of 2026-12-30 17:03:22.699453+00; its last change is from 2026-12-30 17:03:18.846747 UTC
+took 39 s
+PASS: the copy has the deleted rows (1000 rows, 2186372d16ec6a1ea0c69f087b85226e)
 PASS: the live database is untouched ()
 CREATE TABLE
-site c: a copy of the database from 2026-12-30 05:55:42.858509+00 runs on port 5433
+site c: a copy of the database from 2026-12-30 17:03:22.699453+00 runs on port 5433
 all good
 cluster whole

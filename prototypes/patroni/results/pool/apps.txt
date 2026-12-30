@@ -1,4 +1,4 @@
-== apps, leader a
+== apps, leader c
 PASS: SQLAlchemy with psycopg: a normal read goes to the leader
 PASS: SQLAlchemy with psycopg: a read on the read-only engine goes to a standby
 PASS: SQLAlchemy with psycopg: a write on the read-only engine is refused

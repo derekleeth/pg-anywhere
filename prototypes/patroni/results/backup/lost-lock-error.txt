@@ -1,0 +1,33 @@
+== lost, leader b
+ready: leader at a
+status of the new empty cluster:
+backups: none yet
+  backups: failing at the leader, site a: BACKUP_TO holds the backups of another database; to get that one back here: pgha copy latest, then pgha use-copy
+copying from the backups
+Traceback (most recent call last):
+  File "/usr/local/bin/pgha", line 1336, in <module>
+    copy(*cmd[1:])
+    ~~~~^^^^^^^^^^
+  File "/usr/local/bin/pgha", line 1116, in copy
+    pgbackrest("restore", "--pg1-path=" + COPY, "--archive-mode=off", *args)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/pgha", line 872, in pgbackrest
+    raise RuntimeError(re.sub(r"^.*ERROR: ", "", why)[:200])
+RuntimeError: [050]: unable to acquire lock on file '/var/lib/postgresql/pgbackrest-lock/main-restore-1.lock': Resource temporarily unavailable
+there is no copy at this site; make one with `pgha copy`
+whole after 64 s
+FAIL: site a has the rows: expected 4510 rows, d82318020168212dd173d667b3954519, got 
+FAIL: site b has the rows: expected 4510 rows, d82318020168212dd173d667b3954519, got 
+FAIL: site c has the rows: expected 4510 rows, d82318020168212dd173d667b3954519, got 
+FAIL: status
+site a (10.77.100.11): leader, backup storage, disk 15% full
+site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+site c (10.77.100.13): standby, up to date, disk 15% full
+site d (10.77.100.14): backup storage, disk 15% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: none yet
+PROBLEMS:
+  backups: failing at the leader, site a: BACKUP_TO holds the backups of another database; to get that one back here: pgha copy latest, then pgha use-copy
+finished (UTC)       type  database  stored
+2026-12-30 17:03:09  full     24 MB    3 MB
+Any moment after the first of these can be restored: pgha copy "<moment>"
