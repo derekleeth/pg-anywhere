@@ -1,15 +1,15 @@
 ## 3. Link between A and C cut
 at a:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): standby, up to date, disk 16% full
-  backups: can restore 2026-12-29 07:38:30 to 2026-12-29 08:09:42 UTC, last backup 2026-12-29 08:06:41
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:29:20 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
     link between sites c and a: down, although both sites work
 at b:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): standby, up to date, disk 16% full
-  backups: can restore 2026-12-29 07:38:30 to 2026-12-29 08:09:42 UTC, last backup 2026-12-29 08:06:41
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:29:20 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
     link between sites c and a: down, although both sites work

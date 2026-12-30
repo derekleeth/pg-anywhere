@@ -1,0 +1,32 @@
+== replace d, leader a
+Success.
+Role changes are staged but not yet committed.
+Use `garage layout show` to view staged role changes,
+and `garage layout apply` to enact staged changes.
+New cluster layout with updated role assignment has been applied in cluster.
+all three storage sites have the same 16 data files after 613 s
+new storage server filled after 619 s
+now without the storage at a, so the new one is needed:
+sending changes:
+FAIL: not archived within 120 s
+  took 120360 ms
+backup:
+Traceback (most recent call last):
+  File "/usr/local/bin/pgha", line 885, in <module>
+    backup_now()
+    ~~~~~~~~~~^^
+  File "/usr/local/bin/pgha", line 647, in backup_now
+    before = len(backup_list())
+                 ~~~~~~~~~~~^^
+  File "/usr/local/bin/pgha", line 467, in backup_list
+    raise RuntimeError(f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT') or conf['BACKUP_TO']}")
+RuntimeError: no answer from the storage at store.test
+  took 15485 ms
+FAIL: not archived within 120 s
+restore at C:
+RuntimeError: no answer from the storage at store.test
+  took 15973 ms
+FAIL: every row: expected 3200 rows, 8c15ebd40aa11a82406a30ae81f74ed5, got psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5433" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+all three storage sites have the same 16 data files after 8 s
+status: all good after 16 tries

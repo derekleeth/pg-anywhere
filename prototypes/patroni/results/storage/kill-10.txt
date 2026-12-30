@@ -1,0 +1,11 @@
+== kill 10, leader a
+status: all good after 1 tries
+a: blocks, waiting, errors: 107 55 0
+  lines about damage in its log: 0
+b: blocks, waiting, errors: 107 55 0
+  lines about damage in its log: 0
+d: blocks, waiting, errors: 107 54 0
+  lines about damage in its log: 0
+all three storage sites have the same entries and data after 603 s
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 19:57:19.665872 UTC
+PASS: every row (129500 rows, f74f95b790b0ffed79e83949fa2621a1)

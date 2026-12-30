@@ -1,6 +1,7 @@
 ## healthy
-site a (10.77.100.11): standby, up to date, disk 16% full
-site b (10.77.100.12): leader, disk 16% full
+site a (10.77.100.11): leader, disk 16% full
+site b (10.77.100.12): standby, up to date, disk 16% full
 site c (10.77.100.13): standby, up to date, disk 16% full
-backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:53:26 UTC, last backup 2026-12-29 08:53:26
-all good
+backups: none yet
+PROBLEMS:
+  backups: failing at the leader, site a: the storage refuses BACKUP_S3_KEY and BACKUP_S3_SECRET

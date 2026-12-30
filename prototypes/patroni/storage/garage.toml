@@ -1,0 +1,20 @@
+# Garage's config at one storage site. Only rpc_public_addr differs between the sites.
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+# Slower than the default (lmdb), but the one that Garage's documentation says survives a power cut.
+db_engine = "sqlite"
+metadata_auto_snapshot_interval = "6h"
+# A full copy at each of the three sites.
+replication_factor = 3
+rpc_bind_addr = "[::]:3901"
+rpc_public_addr = "THIS_SERVER:3901"
+# rpc_secret comes from the environment here. On a real server: rpc_secret_file = "/etc/garage/rpc_secret"
+
+[s3_api]
+# A socket file that only Caddy on the same server uses; Caddy adds HTTPS. Over TCP, each small read took 40 ms longer.
+api_bind_addr = "/run/garage/s3.sock"
+s3_region = "garage"
+
+[admin]
+# Only for /health, which tells pgha whether this server can do its work. Caddy passes on nothing else from it.
+api_bind_addr = "/run/garage/admin.sock"

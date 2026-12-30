@@ -1,0 +1,23 @@
+== replace d, leader a
+Success.
+Role changes are staged but not yet committed.
+Use `garage layout show` to view staged role changes,
+and `garage layout apply` to enact staged changes.
+New cluster layout with updated role assignment has been applied in cluster.
+Increased the ACK tracker for node 03d36a04735a379d
+all three storage sites have the same 23 data files after 612 s
+Garage has finished with the old layout
+new storage server filled after 624 s
+now without the storage at a, so the new one is needed:
+sending changes:
+  took 77857 ms
+backup:
+asked the leader for a backup; waiting for it
+done
+  took 18646 ms
+restore at C:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 18:45:59.060691 UTC
+  took 82007 ms
+PASS: every row (5300 rows, 5a5201d21889cef1853ad5c7d1187e61)
+all three storage sites have the same 29 data files after 674 s
+status: all good after 1 tries

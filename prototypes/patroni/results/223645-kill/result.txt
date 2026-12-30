@@ -1,0 +1,13 @@
+fault: kill  ; leader before: b, after: a; fault from 1798583820.729 to 1798583871.421; whole again after: 24 s
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+223645-kill-a.csv,asyncpg,1998,0,2,0,26,0,38.8,27.62
+223645-kill-a.csv,psycopg,2020,0,1,0,25,0,38.0,28.21
+223645-kill-a.csv,psycopg2,2080,0,1,0,25,0,36.9,28.21
+223645-kill-a.csv,sa-asyncpg,1693,0,0,0,28,0,42.5,27.62
+223645-kill-a.csv,sa-psycopg,1919,0,0,0,26,0,38.9,28.29
+223645-kill-b.csv,asyncpg,1207,0,2,1,30,0,78.8,32.81
+223645-kill-b.csv,psycopg,1382,0,2,2,21,0,78.4,27.05
+223645-kill-b.csv,psycopg2,1430,0,2,1,20,0,77.9,27.05
+223645-kill-b.csv,sa-asyncpg,751,0,2,2,30,0,138.9,32.84
+223645-kill-b.csv,sa-psycopg,1200,0,2,2,20,0,93.5,27.06
+total lost: 0

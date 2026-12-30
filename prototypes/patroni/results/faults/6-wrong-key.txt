@@ -1,16 +1,16 @@
 ## 6. Wrong key in C's config file
 at a:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): not working
-  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:53:26 UTC, last backup 2026-12-29 08:53:26
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:31:08 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
     site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
 at b:
-  site a (10.77.100.11): standby, up to date, disk 16% full
-  site b (10.77.100.12): leader, disk 16% full
+  site a (10.77.100.11): leader, disk 16% full
+  site b (10.77.100.12): standby, up to date, disk 16% full
   site c (10.77.100.13): not working
-  backups: can restore 2026-12-29 08:31:46 to 2026-12-29 08:53:26 UTC, last backup 2026-12-29 08:53:26
+  backups: can restore 2026-12-29 22:26:19 to 2026-12-29 22:31:08 UTC, last backup 2026-12-29 22:26:19
   PROBLEMS:
     site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
   site a (10.77.100.11): not working

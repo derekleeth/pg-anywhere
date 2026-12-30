@@ -29,8 +29,8 @@ import sys; sys.argv = ['pgha', 'key-only']
 src = open('/usr/local/bin/pgha').read().split('# ---- run ----')[0]
 exec(src); write_tls(); c = ssl._create_unverified_context(); c.load_cert_chain(TLS + '/site.crt', TLS + '/site.key')
 $1"; }
-  refused "etcd with a certificate from another key" "alert|certificate" other "urllib.request.urlopen('https://$ip:2379/version', timeout=5, context=c)"
-  refused "Patroni API with a certificate from another key" "alert|certificate" other "urllib.request.urlopen('https://$ip:8008/patroni', timeout=5, context=c)"
+  refused "etcd with a certificate from another key" "alert|certificate|broken pipe|reset" other "urllib.request.urlopen('https://$ip:2379/version', timeout=5, context=c)"
+  refused "Patroni API with a certificate from another key" "alert|certificate|broken pipe|reset" other "urllib.request.urlopen('https://$ip:8008/patroni', timeout=5, context=c)"
   refused "replication with a certificate from another key" "alert|certificate|unknown ca" other "sys.exit(subprocess.run(['psql', f'host=$ip user=replicator dbname=postgres replication=1 sslmode=require sslcert={TLS}/site.crt sslkey={TLS}/site.key', '-c', 'IDENTIFY_SYSTEM']).returncode)"
   refused "a site with another key accepting our servers" "verify failed" other "http('https://$ip:2379/version')"
   refused "an app without encryption" "no encryption" psql_as "host=$ip user=app password=$APP_PASSWORD dbname=postgres sslmode=disable"

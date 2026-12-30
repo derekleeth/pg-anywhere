@@ -5,12 +5,12 @@ CHECKPOINT
 CHECKPOINT
 1808 MB in pg_wal after Postgres has removed old files
 status: all good after 1 tries
-storage back at 2026-12-29 09:00:56
+storage back at 2026-12-30 00:44:03
 finished (UTC)       type  database  stored
-2026-12-29 08:58:42  full     24 MB    3 MB
-2026-12-29 09:01:04  full     24 MB    3 MB
-Any moment after the first of these can be restored, except some moments between 2026-12-29 08:58:42 and 2026-12-29 09:01:04: pgha copy "<moment>"
-files sent again from the leader's disk: 0; pgha: 48 WAL files are missing in the backups, the first is 000000010000000000000006
+2026-12-30 00:42:23  full     24 MB    3 MB
+2026-12-30 00:44:33  full     24 MB    3 MB
+Any moment after the first of these can be restored, except some moments between 2026-12-30 00:42:23 and 2026-12-30 00:44:33: pgha copy "<moment>"
+files sent again from the leader's disk: 0; pgha: 48 WAL files are missing in the backups, the first is 000000010000000000000007
 PASS: status names a missing stretch (yes)
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 09:01:43.765313 UTC
-PASS: the latest moment can be restored (100 rows, 3cfc6a3456bc5ff5a1924f961691d163)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 00:44:51.111053 UTC
+PASS: the latest moment can be restored (100 rows, 4e565701801bd58f3987d2473390b50b)

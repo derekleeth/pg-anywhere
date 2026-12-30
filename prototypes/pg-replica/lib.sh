@@ -3,7 +3,7 @@ export MSYS_NO_PATHCONV=1
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && { pwd -W 2>/dev/null || pwd; })
 # SMALL_DISK=1 gives site C a 1 GB disk (compose.small-disk.yml).
 dc() { docker compose --project-directory "$HERE" -f "$HERE/compose.yml" ${SMALL_DISK:+-f "$HERE/compose.small-disk.yml"} "$@"; }
-num() { case $1 in a) echo 1 ;; b) echo 2 ;; c) echo 3 ;; esac; }
+num() { case $1 in a) echo 1 ;; b) echo 2 ;; c) echo 3 ;; d) echo 4 ;; esac; }
 sql() { dc exec -T -u postgres "pg-$1" psql -X -At -U postgres -c "$2" 2>&1 | tr -d '\r'; }
 leader() { # prints the letter of the site that accepts writes
   local s

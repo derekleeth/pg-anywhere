@@ -48,4 +48,4 @@ Automatic failover that provably keeps acknowledged writes.
 iroh comparison on real servers, and one binary to install.
 
 - [#16](https://github.com/derekleeth/pg-anywhere/issues/16) Compare iroh, WireGuard and direct TLS on real servers
-- [#17](https://github.com/derekleeth/pg-anywhere/issues/17) Package as a single binary
+- [#17](https://github.com/derekleeth/pg-anywhere/issues/17) Package as a single binary. It also has to run the backup storage, including [making Garage forget a dead server](docs/garage-backups.md#replacing-a-dead-storage-server)
