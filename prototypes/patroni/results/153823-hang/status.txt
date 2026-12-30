@@ -1,0 +1,10 @@
+status at the end of the fault:
+site a (10.77.100.11): leader, backup storage, disk 78% full
+site b (10.77.100.12): leader, backup storage, disk 78% full
+site c (10.77.100.13): standby, up to date, disk 78% full
+site d (10.77.100.14): backup storage, disk 78% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: can restore 2026-12-30 15:35:52 to 2026-12-30 15:38:37 UTC, last backup 2026-12-30 15:35:52
+PROBLEMS:
+  site a: Patroni is stopped or frozen; last error: 2026-12-30 15:38:56.662 UTC [6222] FATAL:  connection requires a valid client certificate
+  more than one leader: a, b

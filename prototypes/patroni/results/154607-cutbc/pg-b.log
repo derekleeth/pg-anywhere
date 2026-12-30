@@ -1,0 +1,150 @@
+pgdog: 2026-12-30T15:46:43.207882Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:43.220126Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:43.220835Z ERROR lsn monitor checkout error: server error [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:43.220908Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:43.457432Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:43.583431Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862680,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:43.790121Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:44.084610Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862681,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:44.122827Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:44.387322Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:41.387009Z","time spent":"3.000284295s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Put","request count":1,"request size":651,"response count":0,"response size":0,"request content":"key:\"/pgha/site/b\" value_size:634 "}
+etcd: 2026/12/30 15:46:44 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:44.455780Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:44.585545Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862682,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:44.788859Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:45.085938Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862683,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:45.122824Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:45.226536Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.001992046s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:45.226612Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:43.224505Z","time spent":"2.002101524s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/30 15:46:45 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:45.455686Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:45.586047Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862684,"retry-timeout":"500ms"}
+patroni: 2026-12-30 15:46:45.756 UTC [12640] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:45.760 UTC [12641] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:45.788018Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:46.086900Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862685,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:46.121573Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:46.191057Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"4.7835ms","error":"dial tcp 10.77.100.13:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:46.208299Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:46.454072Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:46.587045Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862686,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:46.786861Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:47.088001Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862687,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:47.119809Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:47.453046Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+patroni: 2026-12-30 15:46:47.477 UTC [12660] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:47.482 UTC [12661] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:47.589173Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862688,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:47.785965Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.078993Z","caller":"read/read.go:220","msg":"timed out waiting for read index response (local node might have slow network)","timeout":"8s"}
+pgdog: 2026-12-30T15:46:48.119292Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+patroni: 2026-12-30 15:46:48.170 UTC [12704] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:48.172 UTC [12705] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:48.221983Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:48.223650Z ERROR lsn monitor checkout error: server error [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:48.223709Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.236978Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.000179495s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.237220Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:46.236760Z","time spent":"2.000446099s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/30 15:46:48 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:48.452447Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.580310Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862691,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:48.784934Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:49.081040Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862692,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:49.118110Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:49.208045Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+patroni: 2026-12-30 15:46:49.364 UTC [12716] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:49.371 UTC [12717] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:49.450924Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:49.581949Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862693,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:49.783826Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:50.082531Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862694,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:50.117254Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:50.184905Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.001486422s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/site/\"  range_end:\"/pgha/site0\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:50.185014Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:48.183355Z","time spent":"2.001651575s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":26,"response count":0,"response size":0,"request content":"key:\"/pgha/site/\"  range_end:\"/pgha/site0\""}
+etcd: 2026/12/30 15:46:50 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:50.450165Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:50.583718Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862695,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:50.672091Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:47.671317Z","time spent":"3.00075386s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Put","request count":1,"request size":652,"response count":0,"response size":0,"request content":"key:\"/pgha/site/b\" value_size:635 "}
+etcd: 2026/12/30 15:46:50 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:50.782873Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:51.084491Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862696,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:51.115880Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:51.192309Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"4.7835ms","error":"dial tcp 10.77.100.13:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:51.262488Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"1.999877918s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:51.262615Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:49.262563Z","time spent":"2.000042299s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/30 15:46:51 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:51.448859Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:51.585496Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862697,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:51.781786Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.086169Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862698,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:52.115487Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.195131Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.00347956s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.195246Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:50.191620Z","time spent":"2.003616568s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/30 15:46:52 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+pgdog: 2026-12-30T15:46:52.208244Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:52.447783Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.587144Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862699,"retry-timeout":"500ms"}
+patroni: 2026-12-30 15:46:52.755 UTC [12734] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:52.760 UTC [12735] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:52.780958Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:53.088570Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862700,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:53.114005Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:53.223894Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:53.224800Z ERROR lsn monitor checkout error: server error [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:53.224833Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+pgdog: 2026-12-30T15:46:53.446970Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:53.589205Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862701,"retry-timeout":"500ms"}
+patroni: 2026-12-30 15:46:53.773 UTC [12757] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:53.777 UTC [12758] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:53.779812Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.089999Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862702,"retry-timeout":"500ms"}
+pgdog: 2026-12-30T15:46:54.113247Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.207666Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.000614385s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/gap/\"  range_end:\"/pgha/gap0\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.207769Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:52.207016Z","time spent":"2.000745063s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":24,"response count":0,"response size":0,"request content":"key:\"/pgha/gap/\"  range_end:\"/pgha/gap0\""}
+etcd: 2026/12/30 15:46:54 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.276085Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"2.002462911s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"","error":"context canceled"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.276202Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:52.273543Z","time spent":"2.002651304s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Range","request count":0,"request size":13,"response count":0,"response size":0,"request content":"key:\"/pgha/pause\""}
+etcd: 2026/12/30 15:46:54 WARNING: [core] [Server #4] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.590990Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862703,"retry-timeout":"500ms"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.914361Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"37a6740f84867071","remote-peer-id":"7214081fa53f636c"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:54.930969Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"37a6740f84867071","remote-peer-id":"7214081fa53f636c"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.092470Z","caller":"read/read.go:206","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":8102436182718862705,"retry-timeout":"500ms"}
+patroni: 2026-12-30 15:46:55.148 UTC [12788] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:55.151 UTC [12790] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.432058Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"134.920397ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.432841Z","caller":"v3rpc/interceptor.go:203","msg":"request stats","start time":"2026-12-30T15:46:54.095761Z","time spent":"1.337064723s","remote":"10.77.100.12:51860","response type":"/etcdserverpb.KV/Put","request count":1,"request size":652,"response count":0,"response size":27,"request content":"key:\"/pgha/site/b\" value_size:635 "}
+pgdog: 2026-12-30T15:46:55.778512Z  WARN resuming read queries: expired [app@10.77.100.13:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:56.193197Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"7214081fa53f636c","rtt":"4.7835ms","error":"dial tcp 10.77.100.13:2380: connect: invalid argument"}
+patroni: 2026-12-30 15:46:56.228 UTC [12798] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:56.233 UTC [12799] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:58.459 UTC [12823] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:58.463 UTC [12824] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:58.538 UTC [12831] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:58.543 UTC [12832] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:59.897 UTC [12865] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:59.901 UTC [12866] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:01.809 UTC [12882] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:01.814 UTC [12883] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:01.977 UTC [12886] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:01.986 UTC [12888] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:03.526 UTC [12919] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:03.528 UTC [12920] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:05.146 UTC [12932] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:05.154 UTC [12933] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:05.304 UTC [12936] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:05.308 UTC [12938] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:07.078 UTC [12976] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:07.084 UTC [12977] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:08.481 UTC [12985] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:08.483 UTC [12986] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:08.588 UTC [12988] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:08.596 UTC [12991] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:08.654 UTC [11697] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:47:10.490 UTC [13031] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:10.493 UTC [13032] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:11.816 UTC [13048] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:11.819 UTC [13049] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:12.019 UTC [13053] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:12.024 UTC [13054] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:13.787 UTC [13085] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:13.790 UTC [13086] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption

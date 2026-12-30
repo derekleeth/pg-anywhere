@@ -1,0 +1,150 @@
+patroni: 2026-12-30 15:37:25.449 UTC [4493] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-30 15:37:25.450 UTC [4493] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-30 15:37:25.452 UTC [4499] LOG:  database system was shut down at 2026-12-30 15:36:38 UTC
+patroni: 2026-12-30 15:37:25.453 UTC [4499] WARNING:  specified neither "primary_conninfo" nor "restore_command"
+patroni: 2026-12-30 15:37:25.453 UTC [4499] HINT:  The database server will regularly poll the pg_wal subdirectory to check for files placed there.
+patroni: 2026-12-30 15:37:25.453 UTC [4499] LOG:  entering standby mode
+patroni: 2026-12-30 15:37:25.475 UTC [4499] LOG:  consistent recovery state reached at 0/90000A0
+patroni: 2026-12-30 15:37:25.475 UTC [4499] LOG:  invalid record length at 0/90000A0: expected at least 24, got 0
+patroni: 2026-12-30 15:37:25.475 UTC [4499] LOG:  waiting for WAL to become available at 0/90000B8
+patroni: 2026-12-30 15:37:25.476 UTC [4493] LOG:  database system is ready to accept read-only connections
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-30 15:37:25,493 INFO: demoted self because DCS is not accessible and I was a leader
+patroni: 2026-12-30 15:37:25,495 WARNING: Loop time exceeded, rescheduling immediately.
+patroni: 2026-12-30 15:37:25,495 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 15:37:25,606 INFO: Lock owner: c; I am a
+patroni: 2026-12-30 15:37:25,608 INFO: Local timeline=3 lsn=0/90000A0
+patroni: 2026-12-30 15:37:25,619 INFO: primary_timeline=4
+patroni: 2026-12-30 15:37:25,619 INFO: primary: history=1	0/5554660	no recovery target specified
+patroni: 2	0/80000A0	no recovery target specified
+patroni: 3	0/8690600	no recovery target specified
+patroni: 2026-12-30 15:37:25,669 INFO: running pg_rewind from c
+patroni: 2026-12-30 15:37:25.670 UTC [4493] LOG:  received fast shutdown request
+patroni: 2026-12-30 15:37:25.671 UTC [4493] LOG:  aborting any active transactions
+patroni: 2026-12-30 15:37:25.671 UTC [4516] FATAL:  terminating connection due to administrator command
+patroni: 2026-12-30 15:37:25.674 UTC [4511] FATAL:  terminating connection due to administrator command
+patroni: 2026-12-30 15:37:25.676 UTC [4497] LOG:  shutting down
+patroni: 2026-12-30 15:37:25.684 UTC [4493] LOG:  database system is shut down
+patroni: 2026-12-30 15:37:25,670 INFO: Lock owner: c; I am a
+patroni: 2026-12-30 15:37:25,716 INFO: running pg_rewind from c in progress
+pgdog: 2026-12-30T15:37:26.160327Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:37:26.160364Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:37:26.161514Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:37:26.298831Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:37:26.631697Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:37:26,687 INFO: Trying to archive 000000030000000000000008: /var/lib/postgresql/pgbackrest-push.sh /var/lib/postgresql/18/docker/pg_wal/000000030000000000000008
+patroni: 2026-12-30 15:37:26,691 INFO: Failed to archive WAL segment 000000030000000000000008
+patroni: 2026-12-30 15:37:26,696 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.13 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+pgdog: 2026-12-30T15:37:26.964817Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:37:27,200 INFO: pg_rewind exit code=0
+patroni: 2026-12-30 15:37:27,200 INFO:  stdout=
+patroni: 2026-12-30 15:37:27,200 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/8690600 on timeline 3
+patroni: pg_rewind: rewinding from last common checkpoint at 0/8000260 on timeline 3
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-30 15:37:27,200 WARNING: Postgresql is not running.
+patroni: 2026-12-30 15:37:27,201 INFO: Lock owner: c; I am a
+patroni: 2026-12-30 15:37:27,202 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7725120798311723296
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Wed Dec 30 15:37:27 2026
+patroni:   Latest checkpoint location: 0/882AFF0
+patroni:   Latest checkpoint's REDO location: 0/8806E58
+patroni:   Latest checkpoint's REDO WAL file: 000000040000000000000008
+patroni:   Latest checkpoint's TimeLineID: 4
+patroni:   Latest checkpoint's PrevTimeLineID: 4
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:42696
+patroni:   Latest checkpoint's NextOID: 24576
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 42695
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Wed Dec 30 15:36:52 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/9EBCDA8
+patroni:   Min recovery ending loc's timeline: 4
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: de36e5aa3c5b94039677ecc4265b103abfa24914cfb74b04eda765f5bf51aa10
+patroni: 
+pgdog: 2026-12-30T15:37:27.297218Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:37:27,202 INFO: Lock owner: c; I am a
+patroni: 2026-12-30 15:37:27,297 INFO: starting as a secondary
+patroni: 2026-12-30 15:37:27,298 INFO: closed patroni connections to postgres
+patroni: 2026-12-30 15:37:27,496 INFO: postmaster pid=4535
+patroni: 2026-12-30 15:37:27,512 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 15:37:27.516 UTC [4535] LOG:  starting PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+patroni: 2026-12-30 15:37:27.516 UTC [4535] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-30 15:37:27.517 UTC [4535] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-30 15:37:27.519 UTC [4541] LOG:  database system was interrupted while in recovery at log time 2026-12-30 15:36:52 UTC
+patroni: 2026-12-30 15:37:27.519 UTC [4541] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-30 15:37:27.523 UTC [4541] LOG:  starting backup recovery with redo LSN 0/8000208, checkpoint LSN 0/8000260, on timeline ID 3
+patroni: 2026-12-30 15:37:27.523 UTC [4541] LOG:  entering standby mode
+patroni: 2026-12-30 15:37:27.524 UTC [4541] LOG:  redo starts at 0/8000208
+patroni: 2026-12-30 15:37:27.534 UTC [4543] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-30 15:37:27.534 UTC [4543] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-30 15:37:27.537 UTC [4545] FATAL:  the database system is not yet accepting connections
+patroni: 2026-12-30 15:37:27.537 UTC [4545] DETAIL:  Consistent recovery state has not been yet reached.
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-30 15:37:27.616 UTC [4541] LOG:  completed backup recovery with redo LSN 0/8000208 and end LSN 0/9EBCDA8
+patroni: 2026-12-30 15:37:27.616 UTC [4541] LOG:  consistent recovery state reached at 0/9EBCDA8
+patroni: 2026-12-30 15:37:27.616 UTC [4541] LOG:  invalid record length at 0/9EBCDA8: expected at least 24, got 0
+patroni: 2026-12-30 15:37:27.616 UTC [4535] LOG:  database system is ready to accept read-only connections
+patroni: 2026-12-30 15:37:27.623 UTC [4548] LOG:  started streaming WAL from primary at 0/9000000 on timeline 4
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-30 15:37:28,544 INFO: Lock owner: c; I am a
+patroni: 2026-12-30 15:37:28,544 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 15:37:28,552 INFO: Local timeline=4 lsn=0/9EBCDA8
+patroni: 2026-12-30 15:37:28,564 INFO: primary_timeline=4
+patroni: 2026-12-30 15:37:28,773 INFO: establishing a new patroni restapi connection to postgres
+patroni: 2026-12-30 15:37:29.071 UTC [4569] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:29.072 UTC [4570] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:29.618 UTC [4607] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:29.621 UTC [4608] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:37:29.628423Z  WARN resuming read queries: expired [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:37:29.882 UTC [4609] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:29.883 UTC [4610] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:32.274 UTC [4647] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:32.276 UTC [4649] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:32.874 UTC [4672] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:32.876 UTC [4673] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:33.086 UTC [4674] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:33.089 UTC [4675] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:35.491 UTC [4722] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:35.495 UTC [4723] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:36.128 UTC [4769] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:36.131 UTC [4770] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:37:36.310 UTC [4771] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:37:36.312 UTC [4772] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption

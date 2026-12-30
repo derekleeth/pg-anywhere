@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # The troubleshooting check of docs/simplicity-test.md: causes one fault at a time at site C and records what
 # `pgha status` says at the two sites that still work.
-#   faults.sh [number]...   all, or only these: 1 2a 2b 2c 3 4 6, and with backups on 7 8 9 10 11
+#   faults.sh [number]...   all, or only these: 1 2a 2b 2c 3 4 6, and with backups on 7 8 9 10 11;
+#                           12 with the connection pool on
 #   faults.sh 5             the full disk; first: SMALL_DISK=1 proto.sh reset, and keep SMALL_DISK=1 set
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
 out="$HERE/results/faults"
 mkdir -p "$out"
-all=" ${*:-1 2a 2b 2c 3 4 6 7 8 9 10 11} "
+all=" ${*:-1 2a 2b 2c 3 4 6 7 8 9 10 11 12} "
 want() { [[ "$all" = *" $1 "* ]]; }
 wait_healthy 60 || { echo "the cluster isn't whole"; exit 1; }
 # Patterns for pkill -f start with [x], so that they don't match the shell that runs them.
@@ -60,6 +61,9 @@ if want 6; then
   echo "at c:"; status_at c | sed 's/^/  /' | tee -a "$out/6-wrong-key.txt"
   cat "$HERE/run/site-c.good" >"$HERE/run/site-c.conf"; rm "$HERE/run/site-c.good"
   dc restart pg-c >/dev/null 2>&1; mend 6
+fi
+if want 12 && grep -q ^POOL=on "$HERE/run/site-c.conf"; then
+  inc 'pkill -STOP -x pgdog'; report 12-pgdog-frozen "12. PgDog frozen at C"; inc 'pkill -CONT -x pgdog'; mend 12
 fi
 grep -q ^STORAGE= "$HERE/run/site-c.conf" || exit 0
 clean() { local i; for i in $(seq 120); do status_at a | grep -q "all good" && { echo "status is clean again after $i tries"; return; }; sleep 1; done; echo "NOT CLEAN AGAIN after: $1"; status_at a; }

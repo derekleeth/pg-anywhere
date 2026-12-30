@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs one site of a highly available Postgres and its backup storage as one service with one config file. A site has
-Postgres with Patroni, etcd and pgBackRest, or Garage with Caddy (the storage), or both.
+Postgres with Patroni, etcd and pgBackRest, and with POOL=on also PgDog, or Garage with Caddy (the storage), or both.
 
     pgha run                 start everything and keep it running (the container or systemd unit runs this)
     pgha status              what every site is doing, and what is wrong; works at any site
@@ -73,6 +73,9 @@ if STORAGE:
                 BACKUP_S3_REGION="garage", BACKUP_S3_KEY="GK" + derive("storage key id 1", "BACKUP_KEY")[:12].hex(),
                 BACKUP_S3_SECRET=derive("storage key 1", "BACKUP_KEY").hex(), BACKUP_S3_CA=TLS + "/ca.crt")
 BACKUPS = bool(conf.get("BACKUP_TO"))
+if conf.get("POOL", "off") not in ("on", "off"):
+    sys.exit("pgha: POOL in /etc/pgha.conf must be on or off")
+POOL = conf.get("POOL") == "on"
 
 
 # ---- encryption between the sites ----
@@ -115,17 +118,16 @@ def write_tls():
     subprocess.run(["chown", "-R", "postgres:postgres", TLS], check=True)
 
 
-tls_context = None
+@functools.lru_cache(None)
+def site_context():
+    c = ssl.create_default_context(cafile=TLS + "/ca.crt")
+    c.load_cert_chain(TLS + "/site.crt", TLS + "/site.key")
+    return c
 
 
 def http(url, body=None, timeout=2):
-    global tls_context
-    if not tls_context:
-        c = ssl.create_default_context(cafile=TLS + "/ca.crt")
-        c.load_cert_chain(TLS + "/site.crt", TLS + "/site.key")
-        tls_context = c
     data = json.dumps(body).encode() if body is not None else None
-    with urllib.request.urlopen(urllib.request.Request(url, data), timeout=timeout, context=tls_context) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, data), timeout=timeout, context=site_context()) as r:
         return json.loads(r.read() or b"{}")
 
 
@@ -241,8 +243,11 @@ def write_patroni():
             "pg_hba": ["local all postgres peer map=pgha", "local replication all peer map=pgha", "local all all scram-sha-256",
                        *(f"hostssl {who} {r} cert map=pgha" for r in ALLOW for who in ("replication replicator", "all postgres")),
                        "host all postgres all reject", "host all replicator all reject",
+                       # PgDog has checked the app's password already, and logs in with the certificate of its site. An
+                       # app that runs on one of the database servers itself must therefore go through PgDog too.
+                       *(f"hostssl all all {host_mask(a)} cert map=pghapool" for a in SITES.values() if POOL),
                        *(f"hostssl all all {r} scram-sha-256" for r in ALLOW)],
-            "pg_ident": ["pgha postgres postgres", "pgha postgres replicator", "pgha pgha-site postgres", "pgha pgha-site replicator"],
+            "pg_ident": ["pghapool pgha-site all", "pgha postgres postgres", "pgha postgres replicator", "pgha pgha-site postgres", "pgha pgha-site replicator"],
             "authentication": {"superuser": {"username": "postgres", **login}, "replication": {"username": "replicator", **login}}}}
     if conf.get("AFTER_CREATE"):
         y["bootstrap"]["post_bootstrap"] = conf["AFTER_CREATE"]
@@ -250,6 +255,136 @@ def write_patroni():
         json.dump(y, f, indent=1)  # JSON is valid YAML
     os.chmod(YML, 0o600)
     shutil.chown(YML, "postgres")
+
+
+def host_mask(address):
+    """The address as pg_hba.conf wants it."""
+    try:
+        return str(ipaddress.ip_network(address))
+    except ValueError:
+        return address  # a name
+
+
+# ---- the connection pool ----
+# With POOL=on, every database site also runs PgDog on port 6432. Many app connections share a few database connections there.
+# It sends everything to the leader, wherever that is, except read-only transactions, which go to a standby.
+# Apps log in to it with their Postgres name and password, so there is no second list of users: pgha reads the password
+# hashes from the database here and PgDog checks against those.
+
+POOL_DIR = BASE + "/pgdog"
+pool_state = {}  # this site's part of the report
+# Which apps may use which databases: a role with a password that owns the database, or to which it was granted by name. The
+# right to connect that everybody has by default doesn't count, or every app would get connections to every database.
+POOL_USERS = """
+SELECT r.rolname, d.datname, a.rolpassword FROM pg_roles r JOIN pg_authid a USING (oid), pg_database d
+WHERE r.rolcanlogin AND NOT r.rolsuper AND NOT r.rolreplication AND a.rolpassword LIKE 'SCRAM-SHA-256$%'
+  AND (r.rolvaliduntil IS NULL OR r.rolvaliduntil > now()) AND d.datallowconn AND NOT d.datistemplate
+  AND (d.datdba = r.oid OR EXISTS (SELECT FROM aclexplode(d.datacl) x WHERE x.grantee = r.oid AND x.privilege_type = 'CONNECT'))
+ORDER BY 1, 2"""
+
+
+def write_pool(users, limit):
+    """Writes PgDog's two files. Returns whether anything changed."""
+    # The connections of all sites' PgDogs together never exceed what Postgres accepts. 25 stay free for everything else.
+    size = max(2, (limit - 25) // (len(SITES) * max(1, len(users))))
+    pool_state.update(size=size, users=len(users))
+    q = json.dumps  # a JSON string is a valid TOML string
+    tls = f'"{TLS}/site.crt"', f'"{TLS}/site.key"'
+    main = f"""[general]
+host = "0.0.0.0"
+port = 6432
+workers = 4
+default_pool_size = {size}
+min_pool_size = 0
+pooler_mode = "transaction"
+tls_client_required = true
+tls_certificate = {tls[0]}
+tls_private_key = {tls[1]}
+tls_verify = "verify_full"
+tls_server_ca_certificate = "{TLS}/ca.crt"
+tls_server_certificate = {tls[0]}
+tls_server_private_key = {tls[1]}
+# Everything goes to the leader unless the app asks for a read-only transaction, so no app gets old data by surprise.
+read_write_split = "prefer_primary"
+load_balancing_strategy = "weighted_round_robin"
+ban_replica_lag_bytes = {int(conf.get("LAG_ALERT_MB", 16)) << 20}
+ban_timeout = 10000
+# How PgDog notices a new leader.
+lsn_check_delay = 0
+lsn_check_interval = 1000
+lsn_check_timeout = 2000
+idle_healthcheck_interval = 3000
+healthcheck_timeout = 3000
+connect_timeout = 3000
+# After an error or a lost app, close the connection, as Postgres would, rather than try to use it again.
+connection_recovery = "drop"
+client_connection_recovery = "drop"
+# No shutdown_termination_timeout: it cancels statements, and a cancelled COMMIT is reported as done before a standby has it.
+shutdown_timeout = 5000
+log_connections = false
+log_disconnections = false
+log_level = "warn"
+[tcp]
+time = 5000
+interval = 2000
+retries = 3
+user_timeout = 5000
+[admin]
+name = "admin"
+user = "pgha"
+password = {q(derive("pool admin").hex())}
+"""
+    for db in sorted({u[1] for u in users}):
+        for s, a in SITES.items():  # reads prefer the standby at this site
+            main += f'[[databases]]\nname = {q(db)}\nhost = "{a}"\nrole = "auto"\nlb_weight = {100 if s == ME else 1}\n'
+    # Postgres asks PgDog for its certificate, never for a password, but without one here PgDog doesn't even try.
+    files = {"pgdog.toml": main, "users.toml": "".join(
+        f"[[users]]\nname = {q(u)}\ndatabase = {q(d)}\npassword_hash = {q(h)}\nserver_password = \"unused\"\n" for u, d, h in users)}
+    changed = False
+    for f, content in files.items():
+        path = f"{POOL_DIR}/{f}"
+        if os.path.exists(path) and open(path).read() == content:
+            continue
+        with open(path + ".new", "w", opener=lambda p, fl: os.open(p, fl, 0o600)) as h:
+            h.write(content)
+        shutil.chown(path + ".new", "postgres", "postgres")
+        os.rename(path + ".new", path)
+        changed = True
+    return changed
+
+
+def keep_pool(procs, start, command):
+    """Starts PgDog, and tells it about new apps, databases and passwords."""
+    while True:
+        try:
+            rows = json.loads(psql(f"SELECT coalesce(json_agg(json_build_array(rolname, datname, rolpassword)), '[]') FROM ({POOL_USERS}) x") or "null")
+            limit = psql("SHOW max_connections")
+            if rows is not None and limit and write_pool(rows, int(limit)) and "pgdog" in procs:
+                procs["pgdog"].send_signal(signal.SIGHUP)
+        except Exception as e:
+            print("pgha: connection pool:", str(e)[:200], flush=True)
+        if "pgdog" not in procs and os.path.exists(POOL_DIR + "/users.toml"):  # also when Postgres here is down
+            start("pgdog", command)
+        time.sleep(5)
+
+
+def watch_pool():
+    """What PgDog itself says: which server it sends writes to, and whether apps gave up waiting for a connection."""
+    env = {**os.environ, "PGPASSWORD": derive("pool admin").hex(), "PGCONNECT_TIMEOUT": "3"}
+
+    def show(what):
+        p = subprocess.run(["psql", f"host={SITES[ME]} port=6432 user=pgha dbname=admin sslmode=verify-full sslrootcert={TLS}/ca.crt",
+                            "-XAc", "SHOW " + what], capture_output=True, text=True, timeout=5, env=env)
+        lines = [l.split("|") for l in p.stdout.splitlines() if "|" in l]
+        return [dict(zip(lines[0], l)) for l in lines[1:]]
+    # When all connections are in use, PgDog's own check has none left and calls the server unhealthy.
+    up = [l for l in show("POOLS") if l["role"] == "primary" and (l["healthy"] == "t" or l["sv_active"] != "0")]
+    leads = {l["addr"] for l in up}
+    # Only for the server that is the leader; the others count tries during a failover.
+    gave_up = sum(int(l["total_checkout_timeouts"]) for l in show("STATS") if l["role"] == "primary")
+    if gave_up > pool_state.get("gave_up", gave_up) and any(int(l["sv_total"]) >= pool_state["size"] for l in up):
+        pool_state["short"] = time.time()
+    pool_state.update(leader=next((s for s in SITES if leads == {SITES[s]}), None), gave_up=gave_up)
 
 
 last_error = {}
@@ -260,7 +395,8 @@ def follow(p, name):
         line = raw.decode(errors="replace").rstrip()
         print(f"{name}: {line}", flush=True)
         if name == "patroni" and any(w in line for w in ("FATAL", "PANIC", "No space left", "could not")):
-            if "the database system is" not in line and "administrator command" not in line:
+            # (The last two come from pgha's own check of whether Postgres answers.)
+            if "the database system is" not in line and 'user "root"' not in line and "valid client certificate" not in line and "administrator command" not in line:
                 last_error.update(t=time.time(), line=line[-200:])
 
 
@@ -284,6 +420,15 @@ def answers(site):
             if wrong_key(e):
                 r["wrong key"] = True
     r["Postgres"] = subprocess.run([BIN + "/pg_isready", "-q", "-t", "3", "-h", a]).returncode in (0, 1)
+    if POOL:
+        try:  # begin a connection as every Postgres client does, up to the point where it would log in
+            with socket.create_connection((a, 6432), 3) as c:
+                c.settimeout(3)
+                c.sendall(bytes.fromhex("0000000804d2162f"))
+                r["PgDog"] = c.recv(1) == b"S"
+                site_context().wrap_socket(c, server_hostname=a).close()
+        except OSError:
+            r["PgDog"] = False
     return r
 
 
@@ -308,6 +453,13 @@ def report():
                 put("/pgha/site/" + ME, json.dumps(r), 3)
                 time.sleep(3)
                 continue
+            if POOL:
+                try:
+                    if r["sees"][ME]["PgDog"]:  # a frozen one would only cost time
+                        watch_pool()
+                except Exception:
+                    pool_state.update(leader=None)
+                r["pool"] = dict(pool_state)
             try:
                 r["copying"] = http(f"https://{SITES[ME]}:8008/patroni")["state"] == "creating replica"
             except urllib.error.HTTPError as e:
@@ -355,8 +507,8 @@ def run():
 
     def stop(*_):
         stopping.append(1)
-        # Patroni first: it stops Postgres, which sends its last changes to the storage, and releases the leader key in etcd.
-        for n in ("patroni", "etcd", "caddy", "garage"):
+        # PgDog first, so that apps can go to another site. Then Patroni: it stops Postgres, which sends its last changes to the storage, and releases the leader key in etcd.
+        for n in ("pgdog", "patroni", "etcd", "caddy", "garage"):
             if n in procs and procs[n].poll() is None:
                 procs[n].send_signal(signal.SIGTERM)
                 try:
@@ -401,6 +553,11 @@ def run():
         threading.Thread(target=watch_stores, daemon=True).start()
     if BACKUPS:
         threading.Thread(target=backups, daemon=True).start()
+    if POOL:
+        os.makedirs(POOL_DIR, mode=0o700, exist_ok=True)
+        shutil.chown(POOL_DIR, "postgres", "postgres")
+        pgdog = ["pgdog", "--config", POOL_DIR + "/pgdog.toml", "--users", POOL_DIR + "/users.toml"]
+        threading.Thread(target=keep_pool, args=(procs, start, pgdog), daemon=True).start()
     paused = None
     while True:
         time.sleep(1)
@@ -418,7 +575,8 @@ def run():
         except Exception:
             pass
         if not stopping:
-            restart_dead(procs, {**commands, "etcd": etcd_cmd, **({} if paused else {"patroni": ["patroni", YML]})}, start)
+            restart_dead(procs, {**commands, "etcd": etcd_cmd, **({} if paused else {"patroni": ["patroni", YML]}),
+                                 **({"pgdog": pgdog} if "pgdog" in procs else {})}, start)
 
 
 def restart_dead(procs, commands, start):
@@ -1069,8 +1227,8 @@ def status():
         if r and r.get("copying"):
             problems.append(f"site {s}: is copying the database from the leader; wait for it to finish")
             continue
-        for part in ("etcd", "Patroni", "Postgres"):
-            if ok and not any(v[part] for v in ok):
+        for part in ("etcd", "Patroni", "Postgres") + (("PgDog",) if POOL else ()):
+            if ok and not any(v.get(part, True) for v in ok):
                 problems.append(f"site {s}: {part} is stopped or frozen{why}")
         if not r:
             problems.append(f"site {s}: pgha has stopped reporting")
@@ -1086,6 +1244,11 @@ def status():
         for s, lag in fresh[l].get("lag", {}).items():
             if int(lag) > int(conf.get("LAG_ALERT_MB", 16)) << 20:
                 problems.append(f"site {s}: its Postgres is {int(lag) >> 20} MB behind the leader")
+    for s, p in ((s, r["pool"]) for s, r in fresh.items() if r.get("pool")) if len(leaders) == 1 else []:
+        if p.get("users") and p.get("leader") != leaders[0] and fresh[s]["sees"].get(leaders[0], {}).get("Postgres") and fresh[s]["sees"].get(s, {}).get("PgDog"):
+            problems.append(f"site {s}: its PgDog doesn't reach the leader, so apps that use it can't write")
+        elif now - p.get("short", 0) < 60:
+            problems.append(f"site {s}: apps waited 5 s in vain for one of PgDog's {p['size']} connections; look for long transactions, or raise max_connections")
     for l in leaders if len(leaders) == 1 else []:
         b = fresh[l].get("backup") or {}
         if not BACKUPS:
@@ -1123,6 +1286,10 @@ def status():
         r = fresh.get(s, {})
         full = "" if "storage_disk" not in r else f", disk {r['storage_disk']}% full"
         print(f"site {s} ({STORAGE[s]}): backup storage" + (full if r.get("storage") is not None else ", not working"))
+    p = next((r["pool"] for r in fresh.values() if r.get("pool", {}).get("size")), None)
+    if POOL and p:
+        print(f"connection pool: port 6432 at each database site; {p['users']} app logins with up to {p['size']} database connections each per site"
+              if p["users"] else "connection pool: no app can use it yet; it needs a role with a password that owns a database")
     b = next((fresh[l].get("backup") or {} for l in leaders), {})
     if not BACKUPS:
         print("backups: off; set STORAGE or BACKUP_TO to turn them on")

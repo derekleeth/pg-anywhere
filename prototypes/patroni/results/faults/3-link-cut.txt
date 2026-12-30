@@ -1,19 +1,21 @@
 ## 3. Link between A and C cut
 at a:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:20:01 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): standby, up to date, backup storage, disk 79% full
+  site b (10.77.100.12): leader, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 15:35:52 to 2026-12-30 16:04:48 UTC, last backup 2026-12-30 15:35:52
   PROBLEMS:
     link between sites c and a: down, although both sites work
     backup storage at site a (10.77.100.11): doesn't answer to site c
 at b:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:20:01 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): standby, up to date, backup storage, disk 79% full
+  site b (10.77.100.12): leader, backup storage, disk 79% full
+  site c (10.77.100.13): standby, up to date, disk 79% full
+  site d (10.77.100.14): backup storage, disk 79% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 15:35:52 to 2026-12-30 16:04:48 UTC, last backup 2026-12-30 15:35:52
   PROBLEMS:
     link between sites c and a: down, although both sites work
     backup storage at site a (10.77.100.11): doesn't answer to site c

@@ -1,0 +1,150 @@
+patroni: 2026-12-30 15:39:44.989 UTC [5170] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:39:44.996 UTC [5171] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:39:46.164 UTC [5181] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:39:46.173 UTC [5183] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:39:48.393 UTC [5208] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:39:48.395 UTC [5209] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:39:49.234508Z ERROR lsn monitor query timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:39:49.588 UTC [5227] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:39:49.590 UTC [5228] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:39:50.783930Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.13:47828->10.77.100.11:2380: i/o timeout"}
+etcd: {"level":"warn","ts":"2026-12-30T15:39:50.784053Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"bd62664b87d4a0d1","error":"failed to read bd62664b87d4a0d1 on stream MsgApp v2 (read tcp 10.77.100.13:47828->10.77.100.11:2380: i/o timeout)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:39:51.720841Z","caller":"rafthttp/stream.go:425","msg":"lost TCP streaming connection with remote peer","stream-reader-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1","error":"read tcp 10.77.100.13:47844->10.77.100.11:2380: i/o timeout"}
+pgdog: 2026-12-30T15:39:52.236018Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:39:52.560924Z ERROR read queries banned: pool is not healthy [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:39:55.237100Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:39:55.238023Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:39:55.905097Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:39:55.905173Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+pgdog: 2026-12-30T15:39:57.237588Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:39:57.238804Z ERROR lsn monitor checkout error: connect timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:39:58.239021Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:00.240197Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:01.240903Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:03.243562Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:04,055 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-30 15:39:32.927344+00:00", "role": "replica", "server_version": 180007, "xlog": {"received_location": 288284936, "replayed_location": 288284936, "replayed_timestamp": "2026-12-30 15:39:46.746003+00:00", "paused": false}, "quorum_standby": true, "timeline": 7, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798645204, "tags": {"failover_priority": 2}, "database_system_identifier": "7725120798311723296", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+pgdog: 2026-12-30T15:40:04.243053Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:05.241392Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:05.242505Z ERROR lsn monitor checkout error: connect timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:06,010 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ProtocolError('Connection aborted.', TimeoutError('_ssl.c:1063: The handshake operation timed out'))))
+patroni: 2026-12-30 15:40:06,011 INFO: Got quorum vote from b
+patroni: 2026-12-30 15:40:06,011 INFO: b has equally tolerable WAL position and priority 2, while this node has priority 1
+patroni: 2026-12-30 15:40:06,013 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: server signaled
+patroni: 2026-12-30 15:40:06.018 UTC [4035] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 15:40:06.018 UTC [4035] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-30 15:40:06.018 UTC [4035] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-30 15:40:06.019 UTC [4046] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-30 15:40:06.019 UTC [4978] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-30 15:40:06.019 UTC [4046] LOG:  invalid record length at 0/112EE108: expected at least 24, got 0
+patroni: 2026-12-30 15:40:06.019 UTC [4046] LOG:  waiting for WAL to become available at 0/11002000
+patroni: 2026-12-30 15:40:06.020 UTC [4046] LOG:  waiting for WAL to become available at 0/11002000
+patroni: 2026-12-30 15:40:06,067 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-30 15:40:06,105 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:40:06,109 INFO: Local timeline=7 lsn=0/112EE108
+patroni: 2026-12-30 15:40:06,111 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-30 15:40:06.115 UTC [4035] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 15:40:06.115 UTC [4035] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.12 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-30 15:40:06.115 UTC [4035] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-30 15:40:06.123 UTC [5320] LOG:  started streaming WAL from primary at 0/11000000 on timeline 7
+patroni: 2026-12-30 15:40:06.178 UTC [5320] LOG:  replication terminated by primary server
+patroni: 2026-12-30 15:40:06.178 UTC [5320] DETAIL:  End of WAL reached on timeline 7 at 0/112EE108.
+patroni: 2026-12-30 15:40:06.178 UTC [5320] LOG:  fetching timeline history file for timeline 8 from primary server
+patroni: 2026-12-30 15:40:06.179 UTC [4046] LOG:  new target timeline is 8
+patroni: 2026-12-30 15:40:06.179 UTC [5320] LOG:  restarted WAL streaming at 0/11000000 on timeline 8
+patroni: 2026-12-30 15:40:06,210 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:40:06,213 INFO: Local timeline=8 lsn=0/112EE140
+pgdog: 2026-12-30T15:40:06.235266Z  WARN new primary chosen: app@10.77.100.12:5432/postgres
+pgdog: 2026-12-30T15:40:06.235292Z  WARN database role changed in shard 0 [app/postgres]
+patroni: 2026-12-30 15:40:06.574 UTC [5330] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:06.576 UTC [5331] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:07.245891Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:07,261 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:40:07,264 INFO: Local timeline=8 lsn=0/1137E9D0
+patroni: 2026-12-30 15:40:07.773 UTC [5336] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:07.775 UTC [5337] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:40:07.909422Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:40:07.909506Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+pgdog: 2026-12-30T15:40:08.244185Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:08,659 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:40:08,663 INFO: Local timeline=8 lsn=0/11C44D08
+patroni: 2026-12-30 15:40:08,674 INFO: primary_timeline=8
+pgdog: 2026-12-30T15:40:10.247696Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:11.245831Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:13.244557Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:13.245698Z ERROR lsn monitor checkout error: connect timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:13.250073Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:16.246636Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:16.251521Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:19.060 UTC [5397] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:19.062 UTC [5398] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:19.249517Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:19.253686Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:40:19.912621Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:40:19.912730Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+pgdog: 2026-12-30T15:40:21.248027Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:21.249140Z ERROR lsn monitor checkout error: connect timeout [app@10.77.100.11:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:40:22.022508Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"6.921173ms","error":"read tcp 10.77.100.13:42104->10.77.100.11:2380: i/o timeout"}
+pgdog: 2026-12-30T15:40:22.255607Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:24.249941Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:24.809 UTC [5442] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:24.812 UTC [5443] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:25.258057Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:25.961 UTC [5446] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:25.963 UTC [5447] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:40:27.023121Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"6.921173ms","error":"read tcp 10.77.100.13:59900->10.77.100.11:2380: i/o timeout"}
+pgdog: 2026-12-30T15:40:27.251716Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:28.259800Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:29.250722Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:29.251831Z ERROR lsn monitor checkout error: connect timeout [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:31.262039Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:40:31.917253Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.11:2380/version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:40:31.917313Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"bd62664b87d4a0d1","error":"Get \"https://10.77.100.11:2380/version\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:40:32.023272Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"bd62664b87d4a0d1","rtt":"6.921173ms","error":"read tcp 10.77.100.13:59938->10.77.100.11:2380: i/o timeout"}
+pgdog: 2026-12-30T15:40:32.252804Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:40:34.214957Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"bd62664b87d4a0d1"}
+pgdog: 2026-12-30T15:40:34.263815Z ERROR server connection timeout [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:34.335 UTC [5493] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:34.352 UTC [5494] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:34.518796Z  WARN resuming read queries: expired [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:35.234423Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:35.235984Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:35.518076Z ERROR read queries banned: pool is not healthy [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:35.518891Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:35.851493Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:36.187938Z ERROR error connecting to server: FATAL: 57P03 the database system is not yet accepting connections
+pgdog: Consistent recovery state has not been yet reached. [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:37.793 UTC [5528] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:37.798 UTC [5529] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:37.987 UTC [5544] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:37.993 UTC [5545] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:38.234219Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:38.234973Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:38.362 UTC [5554] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:38.372 UTC [5555] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:38.515931Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:38.852185Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:39.181328Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:39.514534Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:39.846948Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:40.179907Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:40.235704Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:40:40.512776Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:41.140 UTC [5571] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:41.143 UTC [5574] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:41.284 UTC [5596] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:41.287 UTC [5597] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:41.940 UTC [5607] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:41.944 UTC [5608] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:44.355 UTC [5624] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:44.358 UTC [5627] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:44.522 UTC [5657] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:44.529 UTC [5658] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:45.218 UTC [5660] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:45.220 UTC [5661] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:40:45.841003Z  WARN resuming read queries: expired [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:40:47.622 UTC [5680] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:47.623 UTC [5681] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:40:47.768 UTC [5702] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:40:47.770 UTC [5703] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption

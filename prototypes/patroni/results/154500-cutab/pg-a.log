@@ -1,0 +1,150 @@
+pgdog: 2026-12-30T15:45:26.371086Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:26.704333Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:27.036740Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:27.369750Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:27.515 UTC [3082] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:27.520 UTC [3083] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:27.702730Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:28.036270Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:28.165674Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:28.368713Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:28.702221Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:29.034849Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:29.367776Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:29.465 UTC [3242] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:29.467 UTC [3243] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:29.700780Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:45:29.808453Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"6.360892ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:45:30.033712Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:30.366738Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:30.699858Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:30.848 UTC [3248] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:30.850 UTC [3249] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+garage: 2026-12-30T15:45:30.978439Z  WARN garage_net::peering: Error pinging 40f752c3b0c3e00a: Ping timeout
+pgdog: 2026-12-30T15:45:31.032796Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.164713Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.172909Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.173701Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.173730Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.366163Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:31.698916Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:32.031968Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:32.364781Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:32.698105Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:32.712 UTC [3312] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:32.714 UTC [3313] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:33.030780Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:33.363926Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:33.696851Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:34.030077Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:34.164933Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:34.190 UTC [3316] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:34.193 UTC [3318] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:34.362925Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:34.695835Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:45:34.809036Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"6.360892ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:45:35.028734Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:35.362029Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:35.695188Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:35.950 UTC [3363] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:35.953 UTC [3364] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:36.027772Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:36.174882Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:36.175803Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:36.175842Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:36.360809Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:36.694159Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:37.026893Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:37.164859Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:37.359754Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:37.534 UTC [3392] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:37.538 UTC [3393] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:37.692811Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:38.025797Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:38.359019Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:38.691934Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:39.024801Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:39.214 UTC [3431] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:39.217 UTC [3432] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:39.357741Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:39.690859Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:45:39.809286Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"6.360892ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:45:40.023968Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:40.164760Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:40.356885Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:40.690475Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:40.898 UTC [3443] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:40.901 UTC [3444] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:41.022822Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:41.176831Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:41.177822Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:41.177922Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:45:41.355873Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:45:42.037639Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"37a6740f84867071"}
+etcd: {"level":"warn","ts":"2026-12-30T15:45:42.038714Z","caller":"rafthttp/stream.go:269","msg":"closed TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"bd62664b87d4a0d1","remote-peer-id":"37a6740f84867071"}
+patroni: 2026-12-30 15:45:42.499 UTC [3520] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:42.501 UTC [3521] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:45:43.353915Z  WARN resuming read queries: expired [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:45:44.268 UTC [3555] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:44.273 UTC [3556] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:45.067 UTC [3601] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:45.077 UTC [3602] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:45.841 UTC [3603] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:45.846 UTC [3604] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+garage: 2026-12-30T15:45:45.995984Z  WARN garage_net::peering: Error pinging 40f752c3b0c3e00a: Ping timeout
+patroni: 2026-12-30 15:45:47.916 UTC [3645] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:47.925 UTC [3646] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:48.454 UTC [3683] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:48.457 UTC [3684] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:49.174 UTC [3686] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:49.178 UTC [3687] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:51.608 UTC [3699] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:51.614 UTC [3700] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:51.920 UTC [3719] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:51.929 UTC [3726] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:52.494 UTC [3750] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:52.499 UTC [3751] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:55.324 UTC [3780] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:55.330 UTC [3781] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:55.360 UTC [3785] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:55.364 UTC [3786] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:55.843 UTC [3826] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:55.849 UTC [3827] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:58.739 UTC [3866] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:58.745 UTC [3867] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:59.007 UTC [3871] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:59.011 UTC [3872] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:45:59.187 UTC [3880] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:45:59.189 UTC [3881] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+garage: 2026-12-30T15:46:01.015874Z  WARN garage_net::peering: Error pinging 40f752c3b0c3e00a: Ping timeout
+patroni: 2026-12-30 15:46:02.169 UTC [4037] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:02.172 UTC [4038] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:02.531 UTC [4054] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:02.533 UTC [4055] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:02.658 UTC [4065] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:02.661 UTC [4066] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:03.122 UTC [2631] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.123 UTC [2557] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.123 UTC [1830] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.123 UTC [1830] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.123 UTC [2095] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.123 UTC [2095] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.124 UTC [2559] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.124 UTC [2559] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.124 UTC [2565] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.124 UTC [2565] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.124 UTC [2554] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.124 UTC [2554] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.125 UTC [2563] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.125 UTC [2563] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.125 UTC [2560] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.125 UTC [2560] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.125 UTC [2567] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 15:46:03.125 UTC [2567] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:03.126 UTC [2557] LOG:  unexpected EOF on client connection with an open transaction
+patroni: 2026-12-30 15:46:05.390 UTC [4134] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:05.392 UTC [4135] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:05.760 UTC [4136] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:05.762 UTC [4137] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:05.955 UTC [4147] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:05.959 UTC [4149] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption

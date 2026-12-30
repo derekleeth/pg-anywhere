@@ -1,0 +1,10 @@
+status at the end of the fault:
+site a (10.77.100.11): not working, backup storage
+site b (10.77.100.12): standby, up to date, backup storage, disk 78% full
+site c (10.77.100.13): leader, disk 78% full
+site d (10.77.100.14): backup storage, not working
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: can restore 2026-12-30 15:35:52 to 2026-12-30 15:37:03 UTC, last backup 2026-12-30 15:35:52
+PROBLEMS:
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down

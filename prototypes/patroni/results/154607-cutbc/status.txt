@@ -1,0 +1,11 @@
+status at the end of the fault:
+site a (10.77.100.11): leader, backup storage, disk 79% full
+site b (10.77.100.12): standby, up to date, backup storage, disk 79% full
+site c (10.77.100.13): standby, up to date, disk 79% full
+site d (10.77.100.14): backup storage, disk 79% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: can restore 2026-12-30 15:35:52 to 2026-12-30 15:46:37 UTC, last backup 2026-12-30 15:35:52
+PROBLEMS:
+  link between sites c and b: down, although both sites work
+  site b: apps wait 2 s for one of PgDog's 25 connections; raise max_connections or look for long transactions
+  backup storage at site b (10.77.100.12): doesn't answer to site c

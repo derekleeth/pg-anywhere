@@ -5,7 +5,7 @@
 #   proto.sh reset    start again with empty databases
 #   proto.sh down     remove the containers and their data
 #   proto.sh wipe     remove the databases but not the backups, as if all three sites were lost
-# BACKUPS=off leaves out the backups. TTL (20) is the seconds until a silent leader is replaced.
+# BACKUPS=off leaves out the backups, POOL=off the connection pool. TTL (20) is the seconds until a silent leader is replaced.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 write_conf() {
@@ -32,6 +32,7 @@ BACKUP_KEEP_DAYS=14
 BACKUP_AT=02:00
 BACKUP_QUEUE_GB=${BACKUP_QUEUE_GB:-8}
 C
+    [ "${POOL:-on}" = off ] || echo POOL=on >>"$HERE/run/site-$s.conf"
   done
 }
 # What the clients need: the cluster's CA certificate.

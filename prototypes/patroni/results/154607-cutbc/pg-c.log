@@ -1,0 +1,150 @@
+pgdog: 2026-12-30T15:46:36.157811Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:36.490469Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:36.619086Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.12:2380/version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:36.619198Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:36.823060Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:37.022727Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"4.718967ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:37.155790Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.233569Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.247812Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.248934Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.248982Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.489081Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:37.822053Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:38.155556Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:38.488397Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:38.608 UTC [10311] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:38.610 UTC [10312] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:38.632 UTC [10313] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:38.638 UTC [10314] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:38.821234Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:39.154264Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:39.487105Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:39.820120Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:40.153448Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:40.233929Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:40.485934Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:40.621561Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.12:2380/version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:40.621615Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:40.819075Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:41.152452Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:41.485064Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:41.817683Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:41.971 UTC [10363] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:41.976 UTC [10364] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:42.022871Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"4.718967ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:42.150882Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:42.249747Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:42.250902Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:42.250983Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:42.273 UTC [10386] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:42.277 UTC [10387] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:42.483947Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:42.816704Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:43.149981Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:43.233761Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:43.483242Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:43.816162Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:44.149209Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:44.482100Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:44.624621Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.12:2380/version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:44.624656Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:44.815265Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:45.147715Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:45.242 UTC [10406] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:45.244 UTC [10407] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:45.481450Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: 2026/12/30 15:46:45 ERROR: Failed to decode request: http: invalid Read on closed Body
+etcd: 2026/12/30 15:46:45 ERROR: Failed to decode request: http: invalid Read on closed Body
+patroni: 2026-12-30 15:46:45.754 UTC [10436] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:45.761 UTC [10437] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:45.813520Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:46.147046Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:46.234399Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:46.479664Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:46.813409Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:47.023503Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"4.718967ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:47.145857Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:47.251725Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:47.252859Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:47.252899Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:47.478815Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:47.812301Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:48.145335Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:48.477992Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:48.519 UTC [10441] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:48.522 UTC [10443] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.625955Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.12:2380/version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:48.626002Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:48.810960Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:49.144469Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:49.234003Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:49.369 UTC [10473] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:49.372 UTC [10474] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:49.476873Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:49.809593Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:50.142973Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:50.475864Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:50.809453Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:51.141950Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:51.474928Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:51.807652Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:51.827 UTC [10493] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:51.829 UTC [10495] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.024165Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"4.718967ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+pgdog: 2026-12-30T15:46:52.141125Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:52.233604Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:52.254181Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:52.255306Z ERROR lsn monitor checkout error: server error [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:52.255338Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:52.473949Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.627436Z","caller":"etcdserver/cluster_util.go:261","msg":"failed to reach the peer URL","address":"https://10.77.100.12:2380/version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:52.627477Z","caller":"etcdserver/cluster_util.go:162","msg":"failed to get version","remote-member-id":"37a6740f84867071","error":"Get \"https://10.77.100.12:2380/version\": dial tcp 10.77.100.12:2380: connect: invalid argument"}
+patroni: 2026-12-30 15:46:52.751 UTC [10518] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:52.755 UTC [10519] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:46:52.807271Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:53.139664Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:53.472587Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:53.806270Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:54.138714Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:54.472286Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+pgdog: 2026-12-30T15:46:54.804918Z ERROR error connecting to server: Invalid argument (os error 22) [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:55.140 UTC [10545] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:55.143 UTC [10547] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.317720Z","caller":"rafthttp/peer_status.go:66","msg":"peer became inactive (message send to peer failed)","peer-id":"37a6740f84867071","error":"failed to write 37a6740f84867071 on stream Message (write tcp 10.77.100.13:2380->10.77.100.12:43614: write: connection reset by peer)"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.317784Z","caller":"rafthttp/stream.go:227","msg":"lost TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"7214081fa53f636c","remote-peer-id":"37a6740f84867071"}
+etcd: {"level":"warn","ts":"2026-12-30T15:46:55.382694Z","caller":"rafthttp/stream.go:227","msg":"lost TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"7214081fa53f636c","remote-peer-id":"37a6740f84867071"}
+pgdog: 2026-12-30T15:46:55.471396Z  WARN resuming read queries: expired [app@10.77.100.12:5432/postgres]
+patroni: 2026-12-30 15:46:56.225 UTC [10579] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:56.228 UTC [10580] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+etcd: {"level":"warn","ts":"2026-12-30T15:46:57.025135Z","caller":"rafthttp/probing_status.go:68","msg":"prober detected unhealthy status","round-tripper-name":"ROUND_TRIPPER_RAFT_MESSAGE","remote-peer-id":"37a6740f84867071","rtt":"4.718967ms","error":"dial tcp 10.77.100.12:2380: connect: invalid argument"}
+patroni: 2026-12-30 15:46:58.471 UTC [10592] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:58.479 UTC [10594] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:58.532 UTC [10596] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:58.537 UTC [10597] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:46:59.893 UTC [10633] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:46:59.900 UTC [10634] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:01.810 UTC [10645] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:01.813 UTC [10646] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:01.972 UTC [10660] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:01.977 UTC [10662] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:03.518 UTC [10672] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:03.522 UTC [10673] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:05.147 UTC [10690] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:05.155 UTC [10692] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:05.308 UTC [10700] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:05.310 UTC [10702] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:07.090 UTC [10724] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:07.093 UTC [10725] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:08.482 UTC [10729] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:08.484 UTC [10730] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:08.599 UTC [10738] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:08.605 UTC [10739] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:10.487 UTC [10778] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:10.490 UTC [10779] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:11.820 UTC [10791] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:11.824 UTC [10792] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:12.021 UTC [10815] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:12.024 UTC [10816] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:47:13.790 UTC [10817] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:47:13.794 UTC [10818] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption

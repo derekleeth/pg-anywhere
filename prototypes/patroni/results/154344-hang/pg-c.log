@@ -1,0 +1,150 @@
+patroni: 2026-12-30 15:43:50.522 UTC [8128] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:43:50.526 UTC [8129] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:43:52.799 UTC [8145] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:43:52.804 UTC [8146] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:43:53.923 UTC [8148] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:43:53.926 UTC [8149] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:43:53.964 UTC [8150] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:43:53.970 UTC [8151] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:43:59.084 UTC [8197] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:43:59.089 UTC [8199] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:00.328 UTC [8209] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:00.331 UTC [8210] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:02.463 UTC [8246] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:02.468 UTC [8247] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:05.393 UTC [8256] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:05.398 UTC [8257] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:06.687 UTC [8259] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:06.689 UTC [8260] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:10,067 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-30 15:43:38.547914+00:00", "role": "replica", "server_version": 180007, "xlog": {"received_location": 606231400, "replayed_location": 606231400, "replayed_timestamp": "2026-12-30 15:44:10.020543+00:00", "paused": false}, "quorum_standby": true, "timeline": 13, "replication_state": "streaming", "cluster_unlocked": true, "dcs_last_seen": 1798645450, "tags": {"failover_priority": 2}, "database_system_identifier": "7725120798311723296", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+patroni: 2026-12-30 15:44:10.887 UTC [8307] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:10.890 UTC [8308] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:11.665 UTC [8313] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:11.669 UTC [8315] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:12,014 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<HTTPSConnection(host='10.77.100.11', port=8008) at 0x7f9150fe6710>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-30 15:44:12,015 INFO: Wal position of b is ahead of my wal position
+patroni: 2026-12-30 15:44:12,021 INFO: Recovery parameters changed, reload required: primary_conninfo
+patroni: server signaled
+patroni: 2026-12-30 15:44:12.027 UTC [7093] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 15:44:12.028 UTC [7093] LOG:  parameter "primary_conninfo" removed from configuration file, reset to default
+patroni: 2026-12-30 15:44:12.028 UTC [7093] LOG:  parameter "primary_slot_name" removed from configuration file, reset to default
+patroni: 2026-12-30 15:44:12.031 UTC [7099] LOG:  WAL receiver process shutdown requested
+patroni: 2026-12-30 15:44:12.032 UTC [7941] FATAL:  terminating walreceiver process due to administrator command
+patroni: 2026-12-30 15:44:12.034 UTC [7099] LOG:  invalid record length at 0/24418DC0: expected at least 24, got 0
+patroni: 2026-12-30 15:44:12.034 UTC [7099] LOG:  waiting for WAL to become available at 0/24002000
+patroni: 2026-12-30 15:44:12.034 UTC [7099] LOG:  waiting for WAL to become available at 0/24002000
+patroni: 2026-12-30 15:44:12,121 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-30 15:44:13.019 UTC [8331] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:13.021 UTC [8332] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:15,055 INFO: Got response from b https://10.77.100.12:8008/patroni: {"state": "running", "postmaster_start_time": "2026-12-30 15:43:38.547914+00:00", "role": "replica", "server_version": 180007, "xlog": {"received_location": 608280720, "replayed_location": 608280720, "replayed_timestamp": "2026-12-30 15:44:12.038479+00:00", "paused": false}, "quorum_standby": true, "timeline": 13, "cluster_unlocked": true, "dcs_last_seen": 1798645455, "tags": {"failover_priority": 2}, "database_system_identifier": "7725120798311723296", "patroni": {"version": "5.0.0", "scope": "main", "name": "b"}}
+patroni: 2026-12-30 15:44:17,013 WARNING: Request failed to a: GET https://10.77.100.11:8008/patroni (HTTPSConnectionPool(host='10.77.100.11', port=8008): Max retries exceeded with url: /patroni (Caused by ConnectTimeoutError(<HTTPSConnection(host='10.77.100.11', port=8008) at 0x7f9150fe6ad0>, 'Connection to 10.77.100.11 timed out. (connect timeout=2)')))
+patroni: 2026-12-30 15:44:17,014 INFO: Wal position of b is ahead of my wal position
+patroni: 2026-12-30 15:44:17.038 UTC [7099] LOG:  waiting for WAL to become available at 0/24002000
+patroni: 2026-12-30 15:44:17,112 INFO: following a different leader because i am not the healthiest node
+patroni: 2026-12-30 15:44:17,113 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:44:17,116 INFO: Local timeline=13 lsn=0/24418DC0
+patroni: 2026-12-30 15:44:17,118 INFO: Recovery parameters changed, reload required: primary_conninfo, primary_slot_name
+patroni: server signaled
+patroni: 2026-12-30 15:44:17.121 UTC [7093] LOG:  received SIGHUP, reloading configuration files
+patroni: 2026-12-30 15:44:17.121 UTC [7093] LOG:  parameter "primary_conninfo" changed to "dbname=postgres user=replicator host=10.77.100.12 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt application_name=c gssencmode=prefer channel_binding=prefer sslnegotiation=postgres"
+patroni: 2026-12-30 15:44:17.121 UTC [7093] LOG:  parameter "primary_slot_name" changed to "c"
+patroni: 2026-12-30 15:44:17.129 UTC [8382] LOG:  started streaming WAL from primary at 0/24000000 on timeline 13
+patroni: 2026-12-30 15:44:17,164 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:44:17,168 INFO: Local timeline=13 lsn=0/2441A090
+patroni: 2026-12-30 15:44:17.176 UTC [8382] LOG:  replication terminated by primary server
+patroni: 2026-12-30 15:44:17.176 UTC [8382] DETAIL:  End of WAL reached on timeline 13 at 0/2441A090.
+patroni: 2026-12-30 15:44:17.176 UTC [8382] LOG:  fetching timeline history file for timeline 14 from primary server
+patroni: 2026-12-30 15:44:17.177 UTC [7099] LOG:  new target timeline is 14
+patroni: 2026-12-30 15:44:17.177 UTC [7099] LOG:  invalid record length at 0/2441A090: expected at least 24, got 0
+patroni: 2026-12-30 15:44:17.177 UTC [8382] LOG:  restarted WAL streaming at 0/24000000 on timeline 14
+pgdog: 2026-12-30T15:44:17.234902Z  WARN new primary chosen: app@10.77.100.12:5432/postgres
+pgdog: 2026-12-30T15:44:17.234926Z  WARN database role changed in shard 0 [app/postgres]
+patroni: 2026-12-30 15:44:17.823 UTC [8387] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:17.825 UTC [8388] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:18,293 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:44:18,296 INFO: Local timeline=14 lsn=0/2441A120
+patroni: 2026-12-30 15:44:18,299 INFO: Local timeline=14 lsn=0/2441A120
+patroni: 2026-12-30 15:44:19.074 UTC [8392] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:19.076 UTC [8393] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:19.195 UTC [8394] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:19.196 UTC [8395] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:19,633 INFO: Lock owner: b; I am c
+patroni: 2026-12-30 15:44:19,636 INFO: Local timeline=14 lsn=0/2441A2F0
+patroni: 2026-12-30 15:44:19,645 INFO: primary_timeline=14
+patroni: 2026-12-30 15:44:24.000 UTC [8446] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:24.005 UTC [8447] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:24.858 UTC [8454] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:24.861 UTC [8455] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:25.473 UTC [8456] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:25.477 UTC [8457] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:27.297 UTC [8493] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:27.299 UTC [8494] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:28.241215Z ERROR health check server error: net: io: Connection reset by peer (os error 104) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.251795Z ERROR error connecting to server: FATAL: 57P03 the database system is shutting down [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.257721Z ERROR error connecting to server: Connection reset by peer (os error 104) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.285129Z ERROR read queries banned: pool is not healthy [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.285609Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.618554Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:28.951302Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:29.284598Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:29.617118Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:29.959909Z ERROR error connecting to server: FATAL: 57P03 the database system is not yet accepting connections
+pgdog: Consistent recovery state has not been yet reached. [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:30.228 UTC [8505] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:30.234 UTC [8507] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:31.233999Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:31.234026Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:31.234805Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:31.282266Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:31.615634Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:31.706 UTC [8529] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:31.710 UTC [8530] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:31.947900Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:32.157 UTC [8531] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:32.159 UTC [8532] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:32.281331Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:32.614290Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:32.947210Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:33.280256Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:33.614109Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:33.631 UTC [8549] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:33.643 UTC [8550] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:33.946164Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:34.235004Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:34.279194Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:34.612094Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:34.945349Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:35.050 UTC [8582] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:35.053 UTC [8583] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:35.277648Z ERROR error connecting to server: Connection refused (os error 111) [app@10.77.100.11:5432/postgres]
+pgdog: 2026-12-30T15:44:35.618337Z ERROR error connecting to server: FATAL: 57P03 the database system is not yet accepting connections
+pgdog: Consistent recovery state has not been yet reached. [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:35.664 UTC [8584] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:35.673 UTC [8585] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:35.946788Z ERROR error connecting to server: FATAL: 57P03 the database system is not yet accepting connections
+pgdog: Consistent recovery state has not been yet reached. [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:37.011 UTC [8589] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:37.015 UTC [8590] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+pgdog: 2026-12-30T15:44:38.608295Z  WARN resuming read queries: expired [app@10.77.100.11:5432/postgres]
+patroni: 2026-12-30 15:44:40.191 UTC [8634] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:40.195 UTC [8635] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:40.355 UTC [8638] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:40.359 UTC [8641] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:40.498 UTC [8649] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:40.502 UTC [8650] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:43.715 UTC [8692] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:43.722 UTC [8694] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:43.730 UTC [8693] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:43.734 UTC [8695] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:44.188 UTC [8718] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:44.192 UTC [8719] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:47.030 UTC [8729] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:47.035 UTC [8731] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:47.175 UTC [8752] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:47.179 UTC [8753] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:47.855 UTC [8775] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:47.858 UTC [8776] FATAL:  no pg_hba.conf entry for host "10.77.100.12", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:50.265 UTC [8788] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:50.267 UTC [8789] FATAL:  no pg_hba.conf entry for host "10.77.100.13", user "root", database "root", no encryption
+patroni: 2026-12-30 15:44:50.406 UTC [8810] FATAL:  connection requires a valid client certificate
+patroni: 2026-12-30 15:44:50.409 UTC [8812] FATAL:  no pg_hba.conf entry for host "10.77.100.11", user "root", database "root", no encryption

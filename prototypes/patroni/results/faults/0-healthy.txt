@@ -1,7 +1,10 @@
 ## healthy
-site a (10.77.100.11): standby, up to date, backup storage, disk 15% full
-site b (10.77.100.12): leader, backup storage, disk 15% full
-site c (10.77.100.13): standby, up to date, disk 15% full
-site d (10.77.100.14): backup storage, disk 15% full
-backups: can restore 2026-12-30 08:39:46 to 2026-12-30 08:51:22 UTC, last backup 2026-12-30 08:48:13
-all good
+site a (10.77.100.11): standby, up to date, backup storage, disk 79% full
+site b (10.77.100.12): leader, backup storage, disk 79% full
+site c (10.77.100.13): standby, up to date, disk 79% full
+site d (10.77.100.14): backup storage, disk 79% full
+backups: none yet
+PROBLEMS:
+  backup storage at site a (10.77.100.11): doesn't answer to site d
+  backup storage at site b (10.77.100.12): doesn't answer to site d
+  backup storage at site d (10.77.100.14): doesn't answer to site d
