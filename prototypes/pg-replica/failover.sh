@@ -20,7 +20,8 @@ wait_healthy 60 || { echo "the cluster isn't whole"; statuses; exit 1; }
 old=$(leader)
 echo "== $name: leader is $old"
 for x in a b; do
-  # The local app of an isolated site can only reach its own server, so it lists that one first, as an app there would.
+  # Each app lists its local server first. Only the database server of an isolated site is cut off, its app still reaches the
+  # other sites; ../patroni/app.sh cuts off both.
   hosts=1,2,3; [ $x = b ] && hosts=2,1,3
   dc exec -T client-$x python /app/writer.py ${WRITE:-40} "/logs/$name-$x.csv" --hosts $hosts ${WRITER_ARGS:-} &
 done

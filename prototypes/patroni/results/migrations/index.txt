@@ -1,0 +1,14 @@
+before:
+  version 0002, column note: 1, index: 
+during:
+  version 0002, column note: 1, index: INVALID
+leader b killed
+new leader a after 20 s
+Alembic said: sqlalchemy.exc.PendingRollbackError: Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/21/8s2b)
+after:
+  version 0002, column note: 1, index: INVALID
+running it again: sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateTable) relation "orders_created" already exists
+  version 0002, column note: 1, index: INVALID
+after a version that first drops what is left:
+  version 0003, column note: 1, index: valid
+whole again
