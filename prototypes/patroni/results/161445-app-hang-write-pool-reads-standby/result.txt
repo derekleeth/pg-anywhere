@@ -1,0 +1,26 @@
+fault: hang; leader before: a, after: b; fault from 1798647300.499 to 1798647329.353; whole again after: 13 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg plain,1157,0,1,0,0,8,0,5.7,27.4,19,168
+a,psycopg tuned,1151,0,0,0,0,8,0,5.7,27.4,22,188
+a,psycopg-async tuned,1111,0,0,0,0,8,0,5.7,27.4,24,260
+a,asyncpg tuned,1074,0,0,0,0,8,0,5.8,27.5,25,236
+a,asyncpg plain,1159,0,0,0,0,8,0,5.6,27.4,22,267
+b,psycopg-async tuned,1123,0,0,0,0,8,0,5.7,27.4,26,280
+b,psycopg tuned,1123,0,0,0,0,8,0,5.8,27.5,21,158
+b,asyncpg plain,1137,0,1,0,0,8,0,5.7,27.4,22,196
+b,asyncpg tuned,1061,0,1,0,0,8,0,5.7,27.5,27,197
+b,psycopg plain,1162,0,0,0,0,8,0,5.7,27.4,20,185
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 16 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg plain: 1 x 404 
+  asyncpg tuned: 11 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 5 x 500 InternalError: (sqlalchemy.dialects.postgresql.asyncpg.InternalError) cannot execute INSERT in a read-only tra
+  asyncpg tuned: 1 x 404 
+  psycopg plain: 12 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg plain: 4 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg plain: 1 x 404 
+  psycopg tuned: 9 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
+  psycopg tuned: 7 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 12 x 500 OperationalError: (psycopg.errors.SystemError) checkout timeout #
+  psycopg-async tuned: 4 x 500 OperationalError: (psycopg.errors.SystemError) net: connection closed by peer #
