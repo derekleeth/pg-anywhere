@@ -5,7 +5,8 @@ at a:
   site c (10.77.100.13): standby, up to date, disk 15% full
   site d (10.77.100.14): backup storage, disk 15% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:54:47 UTC, last backup 2026-12-30 16:20:23
+  backups: can restore 2026-12-30 18:03:46 to 2026-12-30 18:18:49 UTC, last backup 2026-12-30 18:03:46
+  site a: Patroni froze at 2026-12-30 18:07:15 UTC and was started again; Postgres kept running
   PROBLEMS:
     site c: PgDog is stopped or frozen
 at b:
@@ -14,6 +15,7 @@ at b:
   site c (10.77.100.13): standby, up to date, disk 15% full
   site d (10.77.100.14): backup storage, disk 15% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:54:47 UTC, last backup 2026-12-30 16:20:23
+  backups: can restore 2026-12-30 18:03:46 to 2026-12-30 18:18:49 UTC, last backup 2026-12-30 18:03:46
+  site a: Patroni froze at 2026-12-30 18:07:15 UTC and was started again; Postgres kept running
   PROBLEMS:
     site c: PgDog is stopped or frozen
