@@ -1,0 +1,13 @@
+# Puts the app of app/ in the place of the two clients, so that everything that cuts and delays them works for it too.
+x-app: &app
+  build: app
+  image: pg-anywhere-pat/app
+services:
+  client-a:
+    <<: *app
+    environment: { DB_HOSTS: "10.77.100.11,10.77.100.12,10.77.100.13", LOOKUP: "${LOOKUP:-write}", GIVE_UP: "${GIVE_UP:-10}" }
+    volumes: ["./app:/shop:ro"]
+  client-b:
+    <<: *app
+    environment: { DB_HOSTS: "10.77.100.12,10.77.100.11,10.77.100.13", LOOKUP: "${LOOKUP:-write}", GIVE_UP: "${GIVE_UP:-10}" }
+    volumes: ["./app:/shop:ro"]

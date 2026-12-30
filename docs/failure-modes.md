@@ -49,7 +49,7 @@ Expected behavior:
 - The endpoint doesn't forward a cancel request once a commit has been sent. For autocommit statements it can't tell whether the wait has begun, so the next rule still matters.
 - If the answer carries that warning, the endpoint reports "commit result unknown", never success.
 - If the client disconnects, the endpoint lets the commit finish and doesn't kill the server connection.
-- After an unknown result, nothing retries automatically. An app that must know can store its own request ID in the same transaction and look for it.
+- After an unknown result, nothing retries automatically. An app that must know can store its own request ID in the same transaction and look for it. **Finding it isn't proof:** the old leader may be the only one that has it. The app has to write to that row and commit before it trusts it ([seen in the app test](app-test-results.md#retries-can-confirm-something-that-gets-lost)).
 - Client timeouts are the usual cause, so they should be longer than the longest expected failover.
 
 ## Two sites lost

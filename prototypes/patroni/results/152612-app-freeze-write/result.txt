@@ -1,0 +1,17 @@
+fault: freeze; leader before: a, after: b; fault from 1798644393.819 to 1798644437.632; whole again after: 57 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg plain,86,0,0,4,0,0,20,40.2,42.5,1096,7463
+a,psycopg tuned,164,0,0,0,0,43,2,24.7,27.1,745,4190
+a,psycopg-async tuned,166,0,0,0,0,36,2,24.8,27.0,836,4388
+a,asyncpg plain,79,0,0,4,0,0,21,41.5,43.8,1290,8843
+a,asyncpg tuned,162,0,0,0,0,35,5,23.9,25.4,849,3807
+b,psycopg tuned,166,0,0,0,0,43,4,23.7,25.8,770,3809
+b,psycopg plain,82,0,0,4,0,0,23,40.4,42.5,1122,7292
+b,asyncpg plain,78,0,0,4,0,0,22,40.7,43.0,1274,8031
+b,asyncpg tuned,147,0,0,0,0,40,3,25.4,27.5,995,3447
+b,psycopg-async tuned,153,0,0,0,0,41,3,23.9,26.1,900,4145
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg tuned: 76 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  psycopg tuned: 88 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 78 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se

@@ -4,7 +4,7 @@ Existing apps should need a new connection string and nothing else. The first ta
 
 ## What was checked
 
-On 2026-12-28, against the benchmark's leader with `ANY 1` quorum commit, by logging every statement the server received. **There was no proxy in between**, so this shows what a proxy must handle, not that one does. Versions: PostgreSQL 16, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13, asyncpg 0.32.0. It should be repeated on PostgreSQL 19 as an automated test.
+On 2026-12-28, against the benchmark's leader with `ANY 1` quorum commit, by logging every statement the server received. **There was no proxy in between**, so this shows what a proxy must handle, not that one does. Versions: PostgreSQL 16, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13, asyncpg 0.32.0. What works is now also an automated test, [`compat.py`](../prototypes/patroni/app/compat.py), which passed on 2026-12-30 against the Patroni bundle (PostgreSQL 18.6) and a plain PostgreSQL 19.0. How apps behave during a failover is in the [app test results](app-test-results.md).
 
 ### SQLAlchemy
 
@@ -29,7 +29,7 @@ Physical replication copies DDL, sequences and `alembic_version` like any other 
 ## Rules a proxy must follow for Alembic
 
 - Everything goes to the leader. Alembic reads `alembic_version` to decide what to run, and a stale answer from a standby would run a migration twice. The read happens inside `BEGIN`, so the normal routing rule covers it.
-- One client connection keeps one server connection for the whole migration when it uses session features, such as an advisory lock that stops two app instances from migrating at once.
+- One client connection keeps one server connection for the whole migration when it uses session features, such as an advisory lock that stops two app instances from migrating at once. Take that lock [without waiting inside a statement](app-test-results.md#migrations), or `CREATE INDEX CONCURRENTLY` deadlocks.
 - `CREATE INDEX CONCURRENTLY` must reach Postgres outside a transaction, exactly as sent.
 - Never time out a long migration as if it were stuck.
 

@@ -1,0 +1,14 @@
+fault: none; leader before: a, after: a; fault from 1798642002.656 to 1798642003.269; whole again after: 4 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,519,0,0,0,0,0,0,0.3,9.4,31,188
+a,psycopg-async tuned,521,0,0,0,0,0,0,0.3,9.4,31,148
+a,psycopg plain,523,0,0,0,0,0,0,0.4,9.0,30,236
+a,psycopg tuned,522,0,0,0,0,0,0,0.3,9.0,30,145
+a,asyncpg plain,522,0,0,0,0,0,0,0.3,9.0,30,188
+b,psycopg plain,386,0,0,0,0,0,0,0.4,9.0,99,381
+b,psycopg-async tuned,363,0,0,0,0,0,0,0.4,-7.5,114,324
+b,asyncpg plain,384,0,0,0,0,0,0,0.5,-7.5,99,370
+b,asyncpg tuned,317,0,0,0,0,0,0,0.5,-7.4,143,349
+b,psycopg tuned,361,0,0,0,0,0,0,0.4,-7.4,113,343
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:

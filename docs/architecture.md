@@ -1,6 +1,6 @@
 # Architecture
 
-A working design, not a description of something that exists. Statements marked **Assumption** are untested.
+A working design with an endpoint of our own, not a description of something that exists. Statements marked **Assumption** are untested. **What is used for now is the [Patroni bundle](decisions/0006-patroni-bundle.md)**: no local endpoint, etcd in the place of our own Raft, and apps that find the leader through their connection string.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 ## Parts
 
 - **Postgres**, unmodified, at each of three sites. One leader; two physical standbys.
-- **Local endpoint** at each site. It speaks the Postgres wire protocol, knows who the leader is, and forwards. Whether this is our own proxy or an existing one is decided in [phase 2](../ROADMAP.md).
+- **Local endpoint** at each site. It speaks the Postgres wire protocol, knows who the leader is, and forwards. On hold since [phase 2](../ROADMAP.md): the driver finds the leader itself.
 - **Raft** between the sites decides who leads. It carries only control state (leader, term, membership), never table data.
 - **Links between sites**, encrypted. The transport is open ([ADR 0004](decisions/0004-iroh-transport.md)).
 
@@ -49,7 +49,7 @@ Distance to the leader costs more than quorum commit does. An app waits one roun
 
 "One write" is a single SQLAlchemy transaction: `BEGIN`, `INSERT`, `COMMIT`.
 
-If each app writes from one home site, putting that app's leader at its home site removes the remote columns entirely in normal operation. [ADR 0005](decisions/0005-leader-placement.md) proposes this.
+If each app writes from one home site, putting that app's leader at its home site removes the remote columns entirely in normal operation. [ADR 0005](decisions/0005-leader-placement.md) decides this.
 
 ## Write flow
 
@@ -110,5 +110,4 @@ SQLAlchemy opens a transaction even for a plain read, so **by default all of its
 ## Open questions
 
 - What write latency is acceptable? Targets follow the baseline results.
-- Is a custom proxy needed at all, if each app writes from one site?
 - How much of LISTEN/NOTIFY, session state and COPY must work in the first version? ([compatibility](compatibility.md))

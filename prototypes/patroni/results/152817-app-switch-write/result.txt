@@ -1,0 +1,29 @@
+fault: switch; leader before: a, after: b; fault from 1798644530.082 to 1798644534.860; whole again after: 5 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,1099,0,0,0,0,16,0,2.3,4.7,142,264
+a,asyncpg plain,1290,0,0,0,0,16,0,2.3,4.7,98,247
+a,psycopg tuned,1219,0,0,0,0,16,0,2.2,4.7,113,215
+a,psycopg plain,1290,0,0,0,0,17,0,2.2,4.7,98,212
+a,psycopg-async tuned,1214,0,0,0,0,16,0,2.2,4.7,114,175
+b,psycopg tuned,1573,0,0,0,0,19,0,2.3,4.6,31,231
+b,psycopg-async tuned,1570,0,0,0,0,17,0,2.2,4.6,32,231
+b,asyncpg plain,1587,0,0,1,0,18,0,2.3,4.6,31,283
+b,psycopg plain,1585,0,0,0,0,20,0,2.3,4.6,31,216
+b,asyncpg tuned,1543,0,0,0,0,17,0,2.1,4.7,32,271
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 18 x 500 ConnectionRefusedError: [Errno #] Connect call failed ('#', #)
+  asyncpg plain: 14 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) the database system is shutting do
+  asyncpg plain: 2 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg plain: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  asyncpg tuned: 34 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  asyncpg tuned: 2 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  psycopg plain: 33 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg plain: 3 x 500 OperationalError: (psycopg.errors.AdminShutdown) terminating connection due to administrator command #
+  psycopg plain: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL connection has been closed unexpected
+  psycopg tuned: 33 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.errors.AdminShutdown) terminating connection due to administrator command #
+  psycopg tuned: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 
+  psycopg-async tuned: 36 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 2 x 500 OperationalError: (psycopg.errors.AdminShutdown) terminating connection due to administrator command #
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL connection has been closed unexpected

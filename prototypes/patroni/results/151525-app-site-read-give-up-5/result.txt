@@ -1,0 +1,31 @@
+fault: site; leader before: a, after: c; fault from 1798643764.224 to 1798643802.534; whole again after: 49 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg plain,401,0,0,0,0,477,0,37.5,38.2,199,533
+a,asyncpg tuned,343,0,0,0,0,452,0,37.6,38.3,290,706
+a,psycopg tuned,383,0,0,1,0,475,0,37.5,38.2,230,552
+a,psycopg-async tuned,383,0,0,1,0,466,0,37.6,38.3,230,534
+a,asyncpg plain,373,0,0,0,0,462,0,37.6,38.4,200,701
+b,psycopg tuned,526,0,0,0,0,46,0,19.7,20.3,239,2532
+b,psycopg plain,265,0,0,4,0,0,32,47.2,47.9,204,4933
+b,asyncpg plain,258,0,0,4,0,0,32,47.3,47.9,204,5236
+b,asyncpg tuned,459,0,0,0,0,40,1,20.7,21.5,304,2663
+b,psycopg-async tuned,532,0,0,0,0,32,4,21.1,21.8,240,2614
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 454 x 500 OSError: [Errno #] Invalid argument
+  asyncpg plain: 8 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 444 x 500 ConnectionError: no server accepts writes: OSError: [Errno #] Invalid argument
+  asyncpg tuned: 37 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  asyncpg tuned: 8 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 5 x 500 TimeoutError: 
+  psycopg plain: 469 x 500 OperationalError: (psycopg.OperationalError) connection is bad: connection to server at "#", port # failed: In
+  psycopg plain: 8 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL connection has been closed unexpected
+  psycopg tuned: 467 x 500 OperationalError: (psycopg.OperationalError) connection is bad: connection to server at "#", port # failed: In
+  psycopg tuned: 44 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 7 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL connection has been closed unexpected
+  psycopg tuned: 2 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: could not receive data from server: Conne
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.errors.AdminShutdown) terminating connection due to administrator command CONTEXT: 
+  psycopg-async tuned: 458 x 500 OperationalError: (psycopg.OperationalError) connection is bad: connection to server at "#", port # failed: In
+  psycopg-async tuned: 32 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 8 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL connection has been closed unexpected
+  psycopg-async tuned: 1 x 500 TimeoutError: 

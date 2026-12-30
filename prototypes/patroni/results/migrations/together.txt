@@ -1,0 +1,13 @@
+  sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "note" of relation "orders" already exists
+  sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "note" of relation "orders" already exists
+  sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "note" of relation "orders" already exists
+  sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "note" of relation "orders" already exists
+  sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "note" of relation "orders" already exists
+lock=no: in 5 starts of two instances, 5 failed
+  sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+  sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+  sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+  sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+  sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+lock=wait: in 5 starts of two instances, 5 failed
+lock=try: in 5 starts of two instances, 0 failed

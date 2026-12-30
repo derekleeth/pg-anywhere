@@ -2,7 +2,7 @@
 
 Local PostgreSQL endpoints for apps in several data centers, without multi-master conflicts and without losing acknowledged writes. The name is a placeholder.
 
-**Status: planning and baseline benchmarks (phase 0).** There is no proxy yet, and there may never be one: the [roadmap](ROADMAP.md) has a go/no-go decision after existing tools have been tried. Don't use this for real data.
+**Status: the [Patroni bundle](prototypes/patroni/README.md) is the base ([ADR 0006](docs/decisions/0006-patroni-bundle.md)), and has only run on a laptop.** There is no proxy, and none is planned for now. Next are alerts and a trial on real servers ([roadmap](ROADMAP.md)). Don't use this for real data.
 
 ## Problem
 
@@ -44,6 +44,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | [Patroni bundle: encryption and backups](docs/patroni-security-and-backups.md) | The same bundle with both added: still nothing lost, and every restore exact |
 | [When Patroni freezes](docs/patroni-guard.md) | How the bundle keeps an old leader from running on, and the tests |
 | [Backups on a Garage cluster](docs/garage-backups.md) | The backups on our own servers: three sites keep a copy, built into the bundle, and survive losing storage sites |
+| [App test results](docs/app-test-results.md) | What a FastAPI app with SQLAlchemy and Alembic notices when the leader fails, and the settings it needs |
 | [Benchmark plan](docs/benchmark-plan.md) | What is measured, and how |
 | [Baseline results](docs/baseline-results.md) | What quorum commit and distance cost, measured on one laptop |
 | [Four-site results](docs/four-site-results.md) | The same with uneven distances between four sites |
