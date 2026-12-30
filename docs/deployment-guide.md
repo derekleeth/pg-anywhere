@@ -291,6 +291,7 @@ Good to know:
 
 - **Logins** are the normal Postgres roles and passwords. The pool serves a role for each database that it owns, or that was granted to it by name with `GRANT CONNECT ON DATABASE … TO …`. A new or changed one works after about 5 seconds.
 - **Its size** follows from `max_connections`: all but 25, divided by three sites and by the number of app logins. `pgha status` shows the result. When apps wait in vain for a connection, it says so.
+- **It closes at a site that can't reach the leader** while another site can, so that apps go there. List all three servers in every app. If a database server is cut off from both other sites, its pool stays open for reads, and apps that list it first can't write.
 - **`LISTEN`/`NOTIFY` needs port 5432.** The pool doesn't pass on notifications.
 - **An app that runs on a database server itself must use port 6432** when the pool is on. Port 5432 accepts only the bundle's own connections from there.
 

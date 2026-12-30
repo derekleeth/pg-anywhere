@@ -363,9 +363,42 @@ def keep_pool(procs, start, command):
                 procs["pgdog"].send_signal(signal.SIGHUP)
         except Exception as e:
             print("pgha: connection pool:", str(e)[:200], flush=True)
-        if "pgdog" not in procs and os.path.exists(POOL_DIR + "/users.toml"):  # also when Postgres here is down
+        if "pgdog" not in procs and not pool_state.get("closed") and os.path.exists(POOL_DIR + "/users.toml"):  # also when Postgres here is down
             start("pgdog", command)
         time.sleep(5)
+
+
+def others_do_better():
+    """Whether PgDog at another site reaches the leader, and this one can't."""
+    try:
+        leader = get("/patroni/main/leader").get("/patroni/main/leader")
+        reports = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True).items()}
+    except Exception:  # Cut off from the majority. The others may be down, so stay open for reads.
+        return False
+    if leader not in SITES or leader == ME or subprocess.run([BIN + "/pg_isready", "-q", "-t", "2", "-h", SITES[leader]]).returncode in (0, 1):
+        return False
+    return any(s != ME and time.time() - r["t"] < 10 and r.get("pool", {}).get("leader") == leader for s, r in reports.items())
+
+
+def close_pool(procs):
+    """An app stays with the first PgDog that lets it in, also when that one can't reach the leader. So this site's PgDog stops
+    while another site's reaches the leader, and the app goes there. restart_dead starts it again."""
+    changes = 0
+    while True:
+        time.sleep(2)
+        closed = bool(pool_state.get("closed"))
+        changes = changes + 1 if others_do_better() != closed else 0
+        if changes < 3:  # just after a failure, the reports of the others can still name a dead leader
+            continue
+        changes = 0
+        pool_state["closed"] = not closed
+        print("pgha: connection pool:", "open again" if closed else "closed, because only the other sites reach the leader", flush=True)
+        if not closed and "pgdog" in procs:
+            procs["pgdog"].send_signal(signal.SIGTERM)
+            try:
+                procs["pgdog"].wait(10)
+            except subprocess.TimeoutExpired:
+                procs["pgdog"].kill()
 
 
 def watch_pool():
@@ -558,6 +591,7 @@ def run():
         shutil.chown(POOL_DIR, "postgres", "postgres")
         pgdog = ["pgdog", "--config", POOL_DIR + "/pgdog.toml", "--users", POOL_DIR + "/users.toml"]
         threading.Thread(target=keep_pool, args=(procs, start, pgdog), daemon=True).start()
+        threading.Thread(target=close_pool, args=(procs,), daemon=True).start()
     paused = None
     while True:
         time.sleep(1)
@@ -576,7 +610,7 @@ def run():
             pass
         if not stopping:
             restart_dead(procs, {**commands, "etcd": etcd_cmd, **({} if paused else {"patroni": ["patroni", YML]}),
-                                 **({"pgdog": pgdog} if "pgdog" in procs else {})}, start)
+                                 **({"pgdog": pgdog} if "pgdog" in procs and not pool_state.get("closed") else {})}, start)
 
 
 def restart_dead(procs, commands, start):
@@ -1228,7 +1262,9 @@ def status():
             problems.append(f"site {s}: is copying the database from the leader; wait for it to finish")
             continue
         for part in ("etcd", "Patroni", "Postgres") + (("PgDog",) if POOL else ()):
-            if ok and not any(v.get(part, True) for v in ok):
+            if part == "PgDog" and r and r.get("pool", {}).get("closed"):
+                problems.append(f"site {s}: its PgDog is closed until it reaches the leader again; apps can use another site's")
+            elif ok and not any(v.get(part, True) for v in ok):
                 problems.append(f"site {s}: {part} is stopped or frozen{why}")
         if not r:
             problems.append(f"site {s}: pgha has stopped reporting")

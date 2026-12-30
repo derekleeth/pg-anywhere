@@ -1,6 +1,6 @@
 # Connection pool results
 
-**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 10 failure runs. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
+**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 15 failure runs. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
 
 Tested on 2026-12-30 with PgDog 0.1.69, PostgreSQL 18, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13 and asyncpg 0.32.0. These results come from simulated servers without distances between the sites, and from a stand-in image with the same program versions on another Linux. The run with the real image and simulated distances isn't in here yet.
 
@@ -19,23 +19,22 @@ The apps wrote one short transaction per second each. The pool helps with many c
 
 PgDog's own documentation warns that [it can't protect against two leaders](https://docs.pgdog.dev/features/load-balancer/replication-failover/). In the bundle it doesn't have to: a commit is confirmed only when a second site has it, and an old leader without a second site can't confirm any. PgDog only has to pass on what Postgres says, and to find the new leader. When two servers claim to lead, it takes the one that was promoted last.
 
-Five drivers wrote through the pool, from apps at A (the leader) and B. Every confirmed write was looked up afterwards.
+Five drivers wrote from apps at A (the leader) and B, once through the pool and once directly. Every confirmed write was looked up afterwards, and none was missing. This is the longest time without writes, in seconds. The faults lasted 32 to 48 seconds.
 
-| What failed | Runs | Lost | Longest time without writes |
-| :--- | ---: | ---: | :--- |
-| The leader's server is killed | 2 | 0 | 15 to 21 s; asyncpg at A 45 s in one run |
-| The leader is cut off from the other sites | 1 | 0 | 21 s at B, 48 s at A, which was cut off |
-| The leader is cut off, and B and C are uneven | 1 | 0 | 21 s at B, 52 s at A |
-| The leader's server freezes | 1 | 0 | 20 to 22 s with asyncpg at B, 48 s with the others |
-| Postgres at the leader hangs | 2 | 0 | 10 to 17 s |
-| The link between A and B is cut | 1 | 0 | 34 s at B, none at A |
-| The link between B and C is cut | 1 | 0 | Under 1 s |
-| The leader is cut off, apps with `target_session_attrs=read-write` | 1 | 0 | 54 s |
+| What failed | Through the pool | Directly |
+| :--- | :--- | :--- |
+| The leader's server is killed | 15 to 35; asyncpg at A 45 in one of 3 runs | 19 to 45 |
+| The leader's server freezes, but its network still answers | asyncpg at B 20, the others 48 | The same |
+| The database server at A is cut off from the other sites: apps at B | 20 to 21 | 20; asyncpg 48 |
+| The same: apps at A, which still reach all servers | **48** | **19** |
+| The link between A and B is cut: apps at B | **5** | **34** |
+| The link between B and C is cut | Under 1 | Not measured |
+| Postgres at the leader hangs | 10 to 17 | Not measured |
+| A planned switch | 2 | Not measured |
 
-
+- **The pool is better when only one link breaks.** When PgDog at one site can't reach the leader but another site's can, `pgha` closes the first one within about 5 seconds, and the apps go to the other. It opens again by itself. Before this was built, the pause was 34 seconds.
+- **The pool is worse when a database server is cut off and its apps aren't.** Such a server can't tell whether the others are down or only out of reach. So its pool stays open, which keeps reads going when two sites are down. An app that lists it first can't write until the link is back.
 - **An app must not ask the pool for `target_session_attrs=read-write`.** After a failover the pool can go on calling itself read-only, because it remembers what a server said when it was still a standby. Apps with that setting stayed without a leader for 54 seconds instead of 21.
-- An app at a cut-off site can't write until the site is back, as without the pool.
-- With a server that freezes but whose network still answers, some apps hang until it is back, as without the pool.
 
 ## Canceled commits
 
@@ -74,7 +73,7 @@ It still passes all four checks, counted with the pool turned on.
 | Install | Pass. No extra step: `POOL=on` is one line in the same config file |
 | Running parts | Pass. PgDog is in the same package, and is started, stopped, upgraded, logged and checked with the rest |
 | Replace a dead site | Pass, as nothing is added: PgDog keeps no data. Not run again with the pool |
-| Troubleshoot | Pass. A stopped or frozen PgDog is named with its site, and so is a pool that is full. The other faults were run again with the pool on, except the full disk |
+| Troubleshoot | Pass. A stopped or frozen PgDog is named with its site, and so is a pool that is full or closed. The other faults were run again with the pool on, except the full disk |
 
 ## Limits
 
