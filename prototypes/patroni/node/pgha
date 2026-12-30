@@ -140,14 +140,19 @@ def wrong_key(e):
 
 
 def etcd(path, body, timeout=2):
-    """Asks this site's etcd first, then the others."""
+    """Asks this site's etcd first, then the one that answered last, so that a dead site isn't waited for again and again."""
     err = None
-    for s in sorted(SITES, key=lambda s: s != ME):
+    for s in sorted(SITES, key=lambda s: (s != ME, s != etcd.last)):
         try:
-            return http(f"https://{SITES[s]}:2379/v3/{path}", body, timeout)
+            r = http(f"https://{SITES[s]}:2379/v3/{path}", body, timeout)
+            etcd.last = s
+            return r
         except Exception as e:
             err = e
     raise err
+
+
+etcd.last = None
 
 
 b64 = lambda s: base64.b64encode(s.encode()).decode()
