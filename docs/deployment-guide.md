@@ -95,7 +95,7 @@ The layout is databases at A, B and C, and backups at A, B and D. It needs four 
 
 Each server needs:
 
-- **Linux on an x86-64 processor, with Docker.** The package isn't built for ARM.
+- **Linux on an x86-64 processor, with Docker or Podman.** The package isn't built for ARM.
 - **A fixed IP address** that the other servers can reach. Use addresses in the config file, not names.
 - **A synchronized clock** (NTP). A site whose clock is off by 15 seconds or more can be reported as not working.
 - **Disk space.** For the database: its own size, about 15 GB of room for waiting changes, and as much again as the database if you want to restore copies there. For backups: roughly three to four compressed full copies plus the daily changes, at *each* storage server. That is an estimate, not a measurement. Put the backups on their own disk, so that they can't fill the database's.
@@ -116,36 +116,46 @@ Everything on these ports is encrypted and needs a key or a password. Still, let
 
 ## Set it up
 
-### 1. Build the package, once
+### 1. Install the package at each server
 
-On any x86-64 computer with Docker and internet access, in a clone of this repository:
+Each server needs Docker or Podman, but no internet access:
 
 ```bash
-docker build -t pgha:1 prototypes/patroni/node
-docker save pgha:1 | gzip > pgha-1.tar.gz
+sudo apt install docker.io   # Ubuntu
+sudo dnf install podman      # Red Hat 9 and 10
 ```
 
-Copy `pgha-1.tar.gz` to all four servers. Build it once and use that same file everywhere, since a later build can pick up a newer PostgreSQL 18 release.
+Download `pg-anywhere-<version>-linux-amd64.tar.gz` from the [releases](https://github.com/derekleeth/pg-anywhere/releases), copy it to all four servers, and at each one:
+
+```bash
+tar xzf pg-anywhere-<version>-linux-amd64.tar.gz
+cd pg-anywhere-<version>-linux-amd64
+sudo ./install.sh
+```
+
+This loads the package, checks that each of its programs can run there, and adds the command `pgha`. It doesn't start anything. To build the package yourself, use [`build.sh`](../prototypes/patroni/release/build.sh).
 
 ### 2. Make the keys, once
 
 ```bash
-docker run --rm --entrypoint pgha pgha:1 key
+sudo pgha key
 ```
 
 This prints a `CLUSTER_KEY`, which protects the connections between the sites, and a `BACKUP_KEY`, which encrypts the backups.
 
 > **Keep a copy of both keys away from these servers, such as in a password manager.** Without `BACKUP_KEY`, no backup can ever be read. It also can't be changed later. Anyone who has the keys can take over the database.
 
-### 3. Load the package at each server
+### 3. Open the ports
+
+Red Hat's firewall blocks [the ports](#open-these-ports) at first. This opens them to everyone, so limit it to the right addresses for real use:
 
 ```bash
-docker load -i pgha-1.tar.gz
+sudo firewall-cmd --permanent --add-port={2379,2380,5432,6432,8008,3900,3901}/tcp && sudo firewall-cmd --reload
 ```
 
 ### 4. Write the config file at each server
 
-Save this as `/etc/pgha.conf`. **Only the `SITE` line differs between servers.** The addresses are examples.
+`install.sh` has put an example at `/etc/pgha.conf`. Change it to this. **Only the `SITE` line differs between servers.** The addresses are examples.
 
 ```bash
 SITE=a
@@ -170,33 +180,27 @@ BACKUP_AT=02:00
 | `BACKUP_AT` | When the daily backup starts, in UTC |
 | `POOL` | `on` adds the [connection pool](#use-the-connection-pool). Not in the example above, so it's off |
 
-Then make it private, since it holds the keys:
+Only root can read the file, since it holds the keys.
+
+### 5. Check, then start each server
+
+The same at every server, in any order:
 
 ```bash
-chmod 600 /etc/pgha.conf
+sudo pgha check
+sudo pgha start
 ```
 
-### 5. Start each server
+`check` looks for a wrong config file, a clock that isn't synchronized and blocked ports, and says in a few short lines what is wrong. Before the start, every other server should show up as "can be reached".
 
-The same command everywhere, in any order:
-
-```bash
-docker run -d --name pgha --network host --init --restart unless-stopped \
-  --stop-timeout 60 --shm-size 1g --log-opt max-size=50m --log-opt max-file=5 \
-  -v /etc/pgha.conf:/etc/pgha.conf:ro \
-  -v /srv/pgha/db:/var/lib/postgresql \
-  -v /srv/pgha/backups:/var/lib/pgha-storage \
-  pgha:1
-```
-
-The database is then in `/srv/pgha/db` and the backups are in `/srv/pgha/backups`, so mount your disks there first. After a reboot, the container starts by itself.
+The database is then in `/srv/pgha/db` and the backups are in `/srv/pgha/backups`, so mount your disks there before the start. After a reboot, the container starts by itself.
 
 ### 6. Check it
 
 At any server:
 
 ```bash
-docker exec pgha pgha status
+sudo pgha status
 ```
 
 After about a minute it should look like this:
@@ -241,7 +245,7 @@ ALERT_SMTP_PASSWORD=<password>
 If the servers run already, restart them [one at a time](#restart-or-reboot-a-server). Then send a test message from each one:
 
 ```bash
-docker exec pgha pgha test-alert
+sudo pgha test-alert
 ```
 
 ### 8. Create a database for an app
@@ -249,7 +253,7 @@ docker exec pgha pgha test-alert
 Only at the leader. The standbys copy it.
 
 ```bash
-docker exec -it -u postgres pgha psql
+sudo pgha psql
 ```
 
 ```sql
@@ -264,7 +268,7 @@ There are two ways: directly, or through the [connection pool](#use-the-connecti
 First save the certificate with which apps check that they reach the right servers. Run this at any database server, and give the file to the apps. It isn't secret.
 
 ```bash
-docker exec pgha pgha ca > ca.crt
+sudo pgha ca > ca.crt
 ```
 
 SQLAlchemy with psycopg:
@@ -347,7 +351,7 @@ Alembic migrations use the same address and run once. They reach the standbys li
 ### Every day: is it healthy?
 
 ```bash
-docker exec pgha pgha status
+sudo pgha status
 ```
 
 It works at any server and names the site and the part at fault. With [alerts](#7-turn-on-alerts) on, you don't have to look, because a message comes when:
@@ -366,13 +370,13 @@ Every hour, each site checks that it can still reach Slack and the mail server. 
 For details, every part writes to one log:
 
 ```bash
-docker logs --since 1h pgha
+sudo pgha logs --since 1h
 ```
 
 ### Move the leader
 
 ```bash
-docker exec pgha pgha switch b
+sudo pgha switch b
 ```
 
 Writes pause for about 3 to 4 seconds, and open transactions fail. Use this before maintenance at the leader, or to bring the leader home after a failure.
@@ -382,36 +386,34 @@ Writes pause for about 3 to 4 seconds, and open transactions fail. Use this befo
 One server at a time:
 
 1. If it is the leader, move the leader away first.
-2. Reboot, or run `docker restart pgha`.
+2. Reboot, or run `sudo pgha restart`.
 3. Wait until `pgha status` says "all good" before you go on to the next server.
 
 Never stop two database sites at once, since writes stop then.
 
 ### Install a newer version
 
-**Never tried with a different version.** The plan is to replace the container at one server after the other, in the order D, C, B, and A last, after moving the leader to B. The data stays on the disk:
+**Never tried with a version that really differs.** Going from one package to another with the same contents worked. Install it at one server after the other, in the order D, C, B, and A last, after moving the leader to B. The data stays on the disk. At each one, unpack the new package, and then:
 
 ```bash
-docker load -i pgha-2.tar.gz
-docker stop pgha && docker rm pgha
-# then the start command from step 5, with pgha:2
+sudo ./install.sh    # changes nothing yet
+sudo pgha start      # switches to the new version
 ```
 
-Replacing containers this way worked with the same version. Try a new version on test servers first. A new major version, such as PostgreSQL 19, needs work on the bundle itself.
+Wait for "all good" before the next server. Try a new version on test servers first. A new major version, such as PostgreSQL 19, needs work on the bundle itself.
 
 ### Change a Postgres setting
 
 Postgres starts with 256 MB of `shared_buffers` and 100 connections, which is small for a real server. A common starting point for `shared_buffers` is a quarter of the server's memory. Run at any database server:
 
 ```bash
-docker exec -u postgres pgha patronictl -c /var/lib/postgresql/patroni.yml \
-  edit-config --force -s postgresql.parameters.shared_buffers=8GB -s postgresql.parameters.max_connections=200
+sudo pgha patronictl edit-config --force -s postgresql.parameters.shared_buffers=8GB -s postgresql.parameters.max_connections=200
 ```
 
 This applies to all three sites. Some settings, like these two, also need a restart of Postgres. Do the standbys first and the leader last, and wait for "all good" in between:
 
 ```bash
-docker exec -u postgres pgha patronictl -c /var/lib/postgresql/patroni.yml restart main c --force
+sudo pgha patronictl restart main c --force
 ```
 
 ### Change the config file
@@ -429,13 +431,13 @@ Edit it at every server, then restart them one at a time as above. Not everythin
 
 ## When something breaks
 
-Start with `docker exec pgha pgha status` at any working server.
+Start with `sudo pgha status` at any working server.
 
 | What happened | What the bundle does | What you do |
 | :--- | :--- | :--- |
 | The leader's server or site is down | Another site leads after about 20 to 30 seconds | Repair it. Then move the leader home if you like |
 | A standby is down | Writes go on with the other one. **One more loss stops writes** | Repair it soon |
-| One part stopped or froze | Restarts it if it stopped. If Patroni freezes at the leader, it is [replaced, or Postgres is stopped](patroni-guard.md) before another site leads. Any other frozen part is only reported | If it stays frozen, `docker restart pgha` at that server |
+| One part stopped or froze | Restarts it if it stopped. If Patroni freezes at the leader, it is [replaced, or Postgres is stopped](patroni-guard.md) before another site leads. Any other frozen part is only reported | If it stays frozen, `sudo pgha restart` at that server |
 | A server is gone for good | Goes on without it | [Replace it](#replace-a-dead-server) |
 | The link between two sites is cut | Usually nothing changes, but apps that can't reach the leader can't write | Repair the link, or move the leader to a site that all can reach |
 | One storage site is down | Backups and restores go on | Repair it. It catches up by itself |
@@ -447,7 +449,7 @@ Start with `docker exec pgha pgha status` at any working server.
 
 ### Replace a dead server
 
-Set up an empty server with the **same address and the same config file** as the dead one: install Docker, then do steps 3 to 5 of [Set it up](#set-it-up). There is nothing to do at the other servers.
+Set up an empty server with the **same address and the same config file** as the dead one: install Docker or Podman, then do steps 1 and 3 to 5 of [Set it up](#set-it-up). There is nothing to do at the other servers.
 
 It copies the database and the backups by itself. With small test databases, that took about a minute; it takes longer with more data. Make sure that the old server can't come back with the same address.
 
@@ -461,18 +463,18 @@ Two empty replacements can't join the surviving server by themselves. When that 
 2. At C, stop the bundle and save a copy of its database:
 
    ```bash
-   docker stop pgha && docker rm pgha
-   cp -a /srv/pgha/db /srv/pgha/db-saved
+   sudo pgha stop && sudo docker rm pgha     # with Podman: sudo podman rm pgha
+   sudo cp -a /srv/pgha/db /srv/pgha/db-saved
    ```
 
 3. Still at C, make it forget the old group of three. The database itself stays:
 
    ```bash
-   rm -rf /srv/pgha/db/etcd /srv/pgha/db/generation
+   sudo rm -r /srv/pgha/db/etcd /srv/pgha/db/generation
    ```
 
 4. Set `HOME=c` in the config file at every site. **This matters:** the home site is the one whose database the others copy.
-5. Start C with the command from step 5 of [Set it up](#set-it-up), then set up the two new servers (steps 3 to 5).
+5. Start C with the command from step 5 of [Set it up](#set-it-up), then set up the two new servers (steps 1 and 3 to 5).
 6. Check with `pgha status`, and look at the newest rows.
 
 If C was a standby, it can lack the very last writes that only the two lost servers had. The design protects against losing one site, not two.
@@ -486,27 +488,26 @@ A restore never touches the live database at first. It makes a **separate copy**
 At the leader, with a moment just before the mistake. Times are in UTC:
 
 ```bash
-docker exec pgha pgha copy "2026-12-31 14:05:00"
+sudo pgha copy "2026-12-31 14:05:00"
 ```
 
 The copy runs on port 5433 of that server. Look at it:
 
 ```bash
-docker exec -it -u postgres pgha psql -p 5433 -d app
+sudo pgha psql -p 5433 -d app
 ```
 
 Then bring over what is missing. This example copies rows of one table back into the live database:
 
 ```bash
-docker exec -u postgres pgha sh -c '
-  psql -p 5433 -d app -c "COPY (SELECT * FROM orders WHERE id <= 300) TO STDOUT" |
-  psql -d app -c "COPY orders FROM STDIN"'
+sudo pgha psql -p 5433 -d app -c "COPY (SELECT * FROM orders WHERE id <= 300) TO STDOUT" |
+  sudo pgha psql -d app -c "COPY orders FROM STDIN"
 ```
 
 Remove the copy when you are done, since it takes as much disk space as the database:
 
 ```bash
-docker exec pgha pgha drop-copy
+sudo pgha drop-copy
 ```
 
 `pgha backups` lists the backups and the moments that can be restored.
@@ -516,7 +517,7 @@ docker exec pgha pgha drop-copy
 If the entire database should return to an earlier moment, make a copy as above, check it, and then:
 
 ```bash
-docker exec pgha pgha use-copy --yes
+sudo pgha use-copy --yes
 ```
 
 **This replaces the database at every site and disconnects all apps.** Changes made since that moment are then only in the backups, and `pgha` prints the command with which you can still look at them.
@@ -525,9 +526,9 @@ docker exec pgha pgha use-copy --yes
 
 At least two storage servers and the config file with `BACKUP_KEY` must have survived.
 
-1. Set up new, empty database servers with the same config file (steps 3 to 5). Leave the surviving storage in place.
+1. Set up new, empty database servers with the same config file (steps 1 and 3 to 5). Leave the surviving storage in place.
 2. `pgha status` says "BACKUP_TO holds the backups of another database". That is expected.
-3. At site A, run `docker exec pgha pgha copy latest`, look at the copy, and then run `docker exec pgha pgha use-copy --yes`.
+3. At site A, run `sudo pgha copy latest`, look at the copy, and then run `sudo pgha use-copy --yes`.
 
 In the test, all three sites were whole again about two minutes after the loss, with a small database.
 
@@ -557,7 +558,8 @@ On 2026-12-30, the commands above ran on four simulated servers, each with its o
 What differed from this guide:
 
 - The servers were containers with a network of their own in place of `--network host`. With `--network host`, only a start was tried.
-- The package couldn't be built there from its Dockerfile, so a stand-in with the same Patroni, etcd, Garage and Caddy versions was used, but with PostgreSQL 18.7 and pgBackRest 2.58.0 from Ubuntu. Saving and loading the package wasn't tried.
+- There was no `pgha` command on the server itself yet, so the same commands were typed as `docker exec pgha pgha …`.
+- The package couldn't be built there from its Dockerfile, so a stand-in with the same Patroni, etcd, Garage and Caddy versions was used, but with PostgreSQL 18.7 and pgBackRest 2.58.0 from Ubuntu. The [release test](../prototypes/patroni/release/test-vms.sh) has since installed the real package on four simulated servers with Ubuntu and Rocky Linux.
 - The machine had no IPv6. Garage crashed there at first, which is fixed: the bundle uses only IPv4 now.
 
 The alerts were tested the same day in the same way, with stand-ins for Slack and for a mail server that insists on encryption and a login. In 10 kinds of failure, one message per channel came when it began and one when it was over, except where new trouble was added or a cut-off site also spoke for itself. The first message came 77 to 105 seconds after the failure. It also arrived when only site D was left, when the site that sends was frozen, and when that site couldn't reach Slack or the mail server. [What arrived](../prototypes/patroni/results/alerts). Nothing has been sent through the real Slack or a real mail server yet.
