@@ -92,6 +92,13 @@ echo "$new leads after $((SECONDS - begin)) s"
 app "INSERT INTO t VALUES (1001)"
 on "$new" pgha check || true
 sleep 15 # until the last report of a is too old to count
+# The new leader's first tries to reach the backup storage can still go to the dead server. Until the next ones, status rightly
+# says that the backups fail, but that must end by itself.
+begin=$SECONDS
+until ! { on "$new" pgha status || true; } | sed '1,/^PROBLEMS/d' | grep "^  backups:"; do
+  [ $((SECONDS - begin)) -lt 120 ] || fail "the backups still fail with one storage server left out"; sleep 5
+done
+echo "backups work $((SECONDS - begin)) s later"
 for i in 1 2 3; do
   for s in b c d; do
     begin=$SECONDS; on $s pgha status >"$T/one-dead" || true; took=$((SECONDS - begin))

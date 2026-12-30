@@ -69,7 +69,7 @@ sudo pgha copy latest        # at a, b or c: restore the backups into a separate
 sudo pgha drop-copy
 ```
 
-Then turn off the leader's server, watch `sudo pgha status` on another one, and turn it on again.
+Then turn off the leader's server, watch `sudo pgha status` on another one, and turn it on again. For a minute or two, it can also say that the backups fail, until they go to another storage server.
 
 ## When something doesn't work
 
