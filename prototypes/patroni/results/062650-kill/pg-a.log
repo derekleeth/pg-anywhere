@@ -1,0 +1,150 @@
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 0
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Wed Dec 30 06:27:53 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/0
+patroni:   Min recovery ending loc's timeline: 0
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 0b9ade9829ebcf2e70e57e759ca805790fce97424eb2ea6e72364450ceda8af1
+patroni: 
+patroni: 2026-12-30 06:27:53,690 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:27:53,692 INFO: Local timeline=13 lsn=0/FB000028
+patroni: 2026-12-30 06:27:53,848 INFO: primary_timeline=14
+patroni: 2026-12-30 06:27:53,862 INFO: primary: history=10	0/F50000A0	no recovery target specified
+patroni: 11	0/F60000A0	no recovery target specified
+patroni: 12	0/F80000A0	no recovery target specified
+patroni: 13	0/FA2F5D38	no recovery target specified
+patroni: 2026-12-30 06:27:53,963 INFO: running pg_rewind from b
+patroni: 2026-12-30 06:27:53,987 INFO: Trying to archive 0000000900000000000000D8: /var/lib/postgresql/pgbackrest-push.sh /var/lib/postgresql/18/docker/pg_wal/0000000900000000000000D8
+patroni: 2026-12-30 06:27:54.079 P00   WARN: WAL file '0000000900000000000000D8' already exists in the repo1 archive with the same checksum
+patroni:                                     HINT: this is valid in some recovery scenarios but may also indicate a problem.
+patroni: 2026-12-30 06:27:54,082 INFO: Trying to archive 0000000900000000000000D9: /var/lib/postgresql/pgbackrest-push.sh /var/lib/postgresql/18/docker/pg_wal/0000000900000000000000D9
+patroni: 2026-12-30 06:27:54.212 P00   WARN: WAL file '0000000900000000000000D9' already exists in the repo1 archive with the same checksum
+patroni:                                     HINT: this is valid in some recovery scenarios but may also indicate a problem.
+patroni: 2026-12-30 06:27:54,214 INFO: Trying to archive 0000000900000000000000DA: /var/lib/postgresql/pgbackrest-push.sh /var/lib/postgresql/18/docker/pg_wal/0000000900000000000000DA
+patroni: 2026-12-30 06:27:54.288 P00   WARN: WAL file '0000000900000000000000DA' already exists in the repo1 archive with the same checksum
+patroni:                                     HINT: this is valid in some recovery scenarios but may also indicate a problem.
+patroni: 2026-12-30 06:27:54,290 INFO: Trying to archive 0000000D00000000000000FA: /var/lib/postgresql/pgbackrest-push.sh /var/lib/postgresql/18/docker/pg_wal/0000000D00000000000000FA
+patroni: 2026-12-30 06:27:54,731 INFO: running pg_rewind from dbname=postgres user=postgres host=10.77.100.12 port=5432 sslmode=verify-full sslcert=/var/lib/postgresql/tls/site.crt sslkey=/var/lib/postgresql/tls/site.key sslrootcert=/var/lib/postgresql/tls/ca.crt target_session_attrs=read-write keepalives_idle=10 keepalives_interval=3 keepalives_count=3 tcp_user_timeout=20000
+patroni: 2026-12-30 06:27:55,089 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:27:55,105 INFO: running pg_rewind from b in progress
+patroni: 2026-12-30 06:27:59,091 INFO: pg_rewind exit code=0
+patroni: 2026-12-30 06:27:59,091 INFO:  stdout=
+patroni: 2026-12-30 06:27:59,091 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/FA2F5D38 on timeline 13
+patroni: pg_rewind: rewinding from last common checkpoint at 0/F8000130 on timeline 13
+patroni: pg_rewind: Done!
+patroni: 
+patroni: 2026-12-30 06:27:59,092 WARNING: Postgresql is not running.
+patroni: 2026-12-30 06:27:59,092 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:27:59,094 INFO: pg_controldata:
+patroni:   pg_control version number: 1800
+patroni:   Catalog version number: 202506291
+patroni:   Database system identifier: 7724971145005466029
+patroni:   Database cluster state: in archive recovery
+patroni:   pg_control last modified: Wed Dec 30 06:27:58 2026
+patroni:   Latest checkpoint location: 0/FA339200
+patroni:   Latest checkpoint's REDO location: 0/FA3391A8
+patroni:   Latest checkpoint's REDO WAL file: 0000000E00000000000000FA
+patroni:   Latest checkpoint's TimeLineID: 14
+patroni:   Latest checkpoint's PrevTimeLineID: 14
+patroni:   Latest checkpoint's full_page_writes: on
+patroni:   Latest checkpoint's NextXID: 0:31277
+patroni:   Latest checkpoint's NextOID: 57349
+patroni:   Latest checkpoint's NextMultiXactId: 1
+patroni:   Latest checkpoint's NextMultiOffset: 0
+patroni:   Latest checkpoint's oldestXID: 744
+patroni:   Latest checkpoint's oldestXID's DB: 1
+patroni:   Latest checkpoint's oldestActiveXID: 31270
+patroni:   Latest checkpoint's oldestMultiXid: 1
+patroni:   Latest checkpoint's oldestMulti's DB: 1
+patroni:   Latest checkpoint's oldestCommitTsXid: 0
+patroni:   Latest checkpoint's newestCommitTsXid: 0
+patroni:   Time of latest checkpoint: Wed Dec 30 06:27:28 2026
+patroni:   Fake LSN counter for unlogged rels: 0/3E8
+patroni:   Minimum recovery ending location: 0/FA811AB0
+patroni:   Min recovery ending loc's timeline: 14
+patroni:   Backup start location: 0/0
+patroni:   Backup end location: 0/0
+patroni:   End-of-backup record required: no
+patroni:   wal_level setting: replica
+patroni:   wal_log_hints setting: on
+patroni:   max_connections setting: 100
+patroni:   max_worker_processes setting: 8
+patroni:   max_wal_senders setting: 10
+patroni:   max_prepared_xacts setting: 0
+patroni:   max_locks_per_xact setting: 64
+patroni:   track_commit_timestamp setting: off
+patroni:   Maximum data alignment: 8
+patroni:   Database block size: 8192
+patroni:   Blocks per segment of large relation: 131072
+patroni:   WAL block size: 8192
+patroni:   Bytes per WAL segment: 16777216
+patroni:   Maximum length of identifiers: 64
+patroni:   Maximum columns in an index: 32
+patroni:   Maximum size of a TOAST chunk: 1996
+patroni:   Size of a large-object chunk: 2048
+patroni:   Date/time type storage: 64-bit integers
+patroni:   Float8 argument passing: by value
+patroni:   Data page checksum version: 1
+patroni:   Default char data signedness: signed
+patroni:   Mock authentication nonce: 0b9ade9829ebcf2e70e57e759ca805790fce97424eb2ea6e72364450ceda8af1
+patroni: 
+patroni: 2026-12-30 06:27:59,094 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:27:59,153 INFO: starting as a secondary
+patroni: 2026-12-30 06:27:59,438 INFO: postmaster pid=285
+patroni: 2026-12-30 06:27:59.470 UTC [285] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+patroni: 2026-12-30 06:27:59.470 UTC [285] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+patroni: 2026-12-30 06:27:59.475 UTC [285] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+patroni: 2026-12-30 06:27:59.483 UTC [292] LOG:  database system was interrupted while in recovery at log time 2026-12-30 06:27:28 UTC
+patroni: 2026-12-30 06:27:59.483 UTC [292] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+patroni: 2026-12-30 06:27:59.483 UTC [293] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-30 06:27:59.488 UTC [295] FATAL:  the database system is starting up
+patroni: /var/run/postgresql:5432 - rejecting connections
+patroni: 2026-12-30 06:27:59,505 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 06:27:59.506 UTC [296] FATAL:  the database system is starting up
+patroni: 2026-12-30 06:27:59,864 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 06:27:59.865 UTC [299] FATAL:  the database system is starting up
+patroni: 2026-12-30 06:27:59.994 UTC [292] LOG:  starting backup recovery with redo LSN 0/F80000D8, checkpoint LSN 0/F8000130, on timeline ID 13
+patroni: 2026-12-30 06:27:59.994 UTC [292] LOG:  entering standby mode
+patroni: 2026-12-30 06:28:00.002 UTC [292] LOG:  redo starts at 0/F80000D8
+patroni: 2026-12-30 06:28:00.028 UTC [292] LOG:  invalid record length at 0/FA8061B0: expected at least 24, got 0
+patroni: 2026-12-30 06:28:00.122 UTC [300] LOG:  started streaming WAL from primary at 0/FA000000 on timeline 14
+patroni: 2026-12-30 06:28:00,089 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:28:00,231 INFO: restarting after failure in progress
+patroni: 2026-12-30 06:28:00.259 UTC [292] LOG:  completed backup recovery with redo LSN 0/F80000D8 and end LSN 0/FA811AB0
+patroni: 2026-12-30 06:28:00.259 UTC [292] LOG:  consistent recovery state reached at 0/FA811AB0
+patroni: 2026-12-30 06:28:00.259 UTC [285] LOG:  database system is ready to accept read-only connections
+patroni: /var/run/postgresql:5432 - accepting connections
+patroni: 2026-12-30 06:28:00,509 INFO: Lock owner: b; I am a
+patroni: 2026-12-30 06:28:00,509 INFO: establishing a new patroni heartbeat connection to postgres
+patroni: 2026-12-30 06:28:01,126 INFO: establishing a new patroni restapi connection to postgres
+etcd: {"level":"warn","ts":"2026-12-30T06:28:15.202653Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"114.671901ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"/pgha/pause\"","response":"range_response_count:0 size:5"}

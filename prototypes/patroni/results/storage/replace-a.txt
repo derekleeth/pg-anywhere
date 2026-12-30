@@ -1,0 +1,24 @@
+== replace a, leader c
+status:
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 07:45:41 UTC, last backup 2026-12-30 07:35:47
+PROBLEMS:
+  backup storage at site a (10.77.100.11): is new and is being filled from the other storage sites
+restore while the new server is being filled:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:39:07.102929 UTC
+PASS: every row (9700 rows, a8f1e04cebe48d5847917d5ca6dfd175)
+pgha says full after about 64 s
+all three storage sites have the same entries and data after 4 s, besides 7 files that no backup uses any more
+status: all good after 1 tries
+now without site b, so the new one is needed:
+sending changes:
+  took 154541 ms
+backup:
+asked the leader for a backup; waiting for it
+done
+  took 29254 ms
+restore at C:
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:50:37.166126 UTC
+  took 100584 ms
+PASS: every row (10800 rows, 2e14384ad4bfd9aeec969e513beeba32)
+all three storage sites have the same entries and data after 22 s, besides 5 files that no backup uses any more
+status: all good after 1 tries

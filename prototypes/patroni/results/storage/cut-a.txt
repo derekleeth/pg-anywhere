@@ -1,18 +1,18 @@
-== cut a, leader a
+== cut a, leader c
 sending changes:
-  took 94709 ms
+  took 154970 ms
 backup:
 asked the leader for a backup; waiting for it
 done
-  took 21025 ms
+  took 20786 ms
 restore at C:
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 23:05:37.749592 UTC
-  took 85476 ms
-PASS: every row (3300 rows, 971aed5644a9c21f0d411c02fe767c70)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:17:21.783123 UTC
+  took 83758 ms
+PASS: every row (5500 rows, 4ae9b1e3b41a7da9a7f09d41dbe419c6)
 status:
-backups: can restore 2026-12-29 22:59:57 to 2026-12-29 23:06:39 UTC, last backup 2026-12-29 23:05:28
-site c: a copy of the database from latest runs on port 5433
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 07:18:24 UTC, last backup 2026-12-30 07:17:11
 PROBLEMS:
-  backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
-all three storage sites have the same entries and data after 805 s
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
+all three storage sites have the same entries and data after 87 s, besides 4 files that no backup uses any more
 status: all good after 1 tries

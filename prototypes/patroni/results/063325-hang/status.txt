@@ -1,0 +1,11 @@
+status at the end of the fault:
+site a (10.77.100.11): leader, backup storage, disk 16% full
+site b (10.77.100.12): leader, backup storage, disk 16% full
+site c (10.77.100.13): standby, up to date, disk 16% full
+site d (10.77.100.14): backup storage, disk 16% full
+backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:33:32 UTC, last backup 2026-12-30 06:17:01
+PROBLEMS:
+  site a: Patroni is stopped or frozen
+  link between sites d and c: down, although both sites work
+  more than one leader: a, b
+  backup storage at site d (10.77.100.14): doesn't answer to site c

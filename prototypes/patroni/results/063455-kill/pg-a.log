@@ -1,0 +1,150 @@
+garage: 2026-12-30T06:36:11.091299Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.233971Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.305262Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.447826Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.519103Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.661710Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.732965Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.875593Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:11.946841Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.089436Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.160773Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.303525Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.374692Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.517395Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.588732Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.731327Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.802458Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:12.945474Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.016761Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.159352Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.230670Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.373215Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.444532Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.587225Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.658443Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.801044Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:13.872522Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.015049Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.086283Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.228957Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.300266Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.442829Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.514122Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.656715Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.728384Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.799991Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.871602Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:14.943152Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.014841Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.086680Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.158410Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.230048Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.301601Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.373248Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.445000Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.516691Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.588327Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.660056Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.731437Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.802962Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.874441Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:15.946046Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.017453Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.089159Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.160695Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.232475Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.303975Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+patroni: 2026-12-30 06:36:16.338 UTC [7701] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7699] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7699] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.338 UTC [7697] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7701] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.338 UTC [7695] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7697] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.338 UTC [7696] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7695] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.338 UTC [7694] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.338 UTC [7696] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.338 UTC [7694] LOG:  could not receive data from client: Connection reset by peer
+garage: 2026-12-30T06:36:16.375761Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+patroni: 2026-12-30 06:36:16.397 UTC [7705] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.397 UTC [8106] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.397 UTC [7708] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.397 UTC [8107] LOG:  SSL error: unexpected eof while reading
+patroni: 2026-12-30 06:36:16.397 UTC [7705] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.397 UTC [7708] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.397 UTC [8107] LOG:  could not receive data from client: Connection reset by peer
+patroni: 2026-12-30 06:36:16.397 UTC [8106] LOG:  could not receive data from client: Connection reset by peer
+garage: 2026-12-30T06:36:16.447305Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.518898Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.590781Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.662151Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.733610Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.805077Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.876631Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:16.948103Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.019596Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.091322Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.162830Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.179313Z  WARN garage_table::sync: (bucket_alias) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.234395Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.377366Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.449029Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.520746Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.592525Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.664167Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.735905Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.807695Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.879357Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:17.951182Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.022549Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.094253Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.166266Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.169728Z  WARN garage_table::sync: (bucket_v2) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.169856Z  WARN garage_table::sync: (key) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.237788Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.380854Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.452404Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.523861Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.666531Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.738304Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.810043Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.881797Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:18.953995Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.025735Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.097442Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.169150Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.240727Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.312569Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.384396Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.456376Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.528089Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.599707Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.671508Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.743177Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.814766Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.886529Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:19.958337Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.030063Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.101763Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.173401Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.245038Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.316852Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.388273Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.460120Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.531745Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.603348Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.674791Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.746237Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.817824Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:20.889178Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.032048Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.103550Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.246248Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.317901Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.389495Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.532323Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.603352Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.745997Z  WARN garage_table::sync: (block_ref) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c
+garage: 2026-12-30T06:36:21.817248Z  WARN garage_table::sync: (version) Sync error with 9744ea0e4e385b6c: Network error: Not connected: 9744ea0e4e385b6c

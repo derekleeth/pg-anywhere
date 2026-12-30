@@ -1,11 +1,8 @@
-== kill 10, leader a
+== kill 10, leader c
 status: all good after 1 tries
-a: blocks, waiting, errors: 107 55 0
-  lines about damage in its log: 0
-b: blocks, waiting, errors: 107 55 0
-  lines about damage in its log: 0
-d: blocks, waiting, errors: 107 54 0
-  lines about damage in its log: 0
-all three storage sites have the same entries and data after 603 s
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 19:57:19.665872 UTC
-PASS: every row (129500 rows, f74f95b790b0ffed79e83949fa2621a1)
+a: starts after a kill: 10, lines about damage in its log: 0
+b: starts after a kill: 10, lines about damage in its log: 0
+d: starts after a kill: 10, lines about damage in its log: 0
+all three storage sites have the same entries and data after 4 s, besides 2 files that no backup uses any more
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:59:42.346658 UTC
+PASS: every row (131900 rows, 688ad80f38a07c2aba1645d1544804b4)

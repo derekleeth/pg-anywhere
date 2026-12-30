@@ -1,0 +1,17 @@
+## 10. Only Garage frozen at B, its HTTPS still answers
+at a:
+  site a (10.77.100.11): leader, backup storage, disk 16% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
+  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:24:51 UTC, last backup 2026-12-30 06:17:01
+  PROBLEMS:
+    backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
+at b:
+  site a (10.77.100.11): leader, backup storage, disk 16% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
+  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:24:51 UTC, last backup 2026-12-30 06:17:01
+  PROBLEMS:
+    backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down

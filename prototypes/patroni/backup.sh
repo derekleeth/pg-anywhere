@@ -31,7 +31,7 @@ case $t in
       for x in c b a; do dc exec -T pg-$x sed -i 's/^            lost = fill_wal(.*/            lost = []/' /usr/local/bin/pgha; dc restart pg-$x >/dev/null 2>&1; wait_healthy 90; done
       echo "CONTROL: catching up is turned off at $(for x in a b c; do dc exec -T pg-$x grep -c '^            lost = \[\]$' /usr/local/bin/pgha; done | xargs) places"
     fi
-    dc stop -t 2 $STORES >/dev/null 2>&1
+    freeze_store a b d
     l=$(leader)
     for i in 1 2 3; do add 1000; sql "$l" "SELECT pg_switch_wal()" >/dev/null; done
     want=$(sql "$l" "$fingerprint"); when=$(utcnow); add 500; sql "$l" "SELECT pg_switch_wal()" >/dev/null
@@ -40,13 +40,13 @@ case $t in
     dc kill "pg-$l" >/dev/null 2>&1
     for i in $(seq 60); do n=$(leader) && break; sleep 1; done; echo "killed leader: $l, new leader: $n"
     all=$(sql "$n" "$fingerprint")
-    dc start $STORES >/dev/null 2>&1; sleep 45; add 10; backed_up
+    thaw_store a b d; sleep 45; add 10; backed_up
     pgha c copy "$when"
     same "the copy has every row up to that moment" "$want" "$(copy_sql c "$fingerprint")"
     pgha c drop-copy
     dc start "pg-$l" >/dev/null 2>&1; wait_healthy 90 && echo "cluster whole"; clean_status ;;
   chain)
-    dc pause $STORES >/dev/null 2>&1
+    freeze_store a b d
     wants=() whens=()
     for i in 1 2 3; do
       l=$(leader); add 1000; sql "$l" "SELECT pg_switch_wal()" >/dev/null; add 100
@@ -55,7 +55,7 @@ case $t in
       dc kill "pg-$l" >/dev/null 2>&1; for j in $(seq 60); do sleep 1; n=$(leader) && break; done
       dc start "pg-$l" >/dev/null 2>&1; wait_healthy 150 || echo "FAIL: not whole"
     done
-    dc unpause $STORES >/dev/null 2>&1; sleep 20; backed_up; clean_status 150
+    thaw_store a b d; sleep 20; backed_up; clean_status 150
     for i in 0 1 2; do pgha c copy "${whens[$i]}" | grep -v "^copying\|^replaying"; same "moment $((i + 1))" "${wants[$i]}" "$(copy_sql c "$fingerprint")"; done
     pgha c drop-copy; for x in a b c; do dc logs --no-log-prefix "pg-$x" 2>&1 | grep "^pgha: sending" | sed "s/^/  $x: /"; done ;;
   replace)
@@ -102,13 +102,13 @@ case $t in
     dc exec -T client-a python /app/check.py /logs/dies-a.csv /logs/dies-b.csv
     pgha a backup; clean_status; pgha a backups ;;
   queue)
-    dc stop -t 2 $STORES >/dev/null 2>&1; l=$(leader)
+    freeze_store a b d; l=$(leader)
     sql "$l" "CREATE TABLE IF NOT EXISTS filler (i int, t text)" >/dev/null
     for i in 1 2 3 4; do sql "$l" "INSERT INTO filler SELECT i, repeat('x', 400) FROM generate_series(1, 1000000) i; TRUNCATE filler" >/dev/null; done
     for i in $(seq 40); do dc logs --no-log-prefix "pg-$l" 2>&1 | grep -q "dropped WAL file" && break; sleep 2; done
     echo "WAL files dropped: $(dc logs --no-log-prefix "pg-$l" 2>&1 | grep -c 'dropped WAL file')"; sql "$l" "SELECT pg_size_pretty(sum(size)) || ' in pg_wal' FROM pg_ls_waldir()"
     [ -n "${KEEP:-}" ] || { sql "$l" CHECKPOINT; sql "$l" CHECKPOINT; sql "$l" "SELECT pg_size_pretty(sum(size)) || ' in pg_wal after Postgres has removed old files' FROM pg_ls_waldir()"; }
-    n=$(date -u '+%Y-%m-%d %H:%M:%S'); dc start $STORES >/dev/null 2>&1
+    n=$(date -u '+%Y-%m-%d %H:%M:%S'); thaw_store a b d
     sleep 40; backed_up; clean_status; echo "storage back at $n"; pgha a backups
     echo "files sent again from the leader's disk: $(dc logs --no-log-prefix "pg-$l" 2>&1 | grep -c '^pgha: sending'); $(dc logs --no-log-prefix "pg-$l" 2>&1 | grep '^pgha: .*missing')"
     pgha b backups | tail -n 1 | grep -q "except some moments" && named=yes || named=no

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Runs one site of a highly available Postgres: Postgres, Patroni, etcd and pgBackRest as one service with one config file.
+"""Runs one site of a highly available Postgres and its backup storage as one service with one config file. A site has
+Postgres with Patroni, etcd and pgBackRest, or Garage with Caddy (the storage), or both.
 
     pgha run                 start everything and keep it running (the container or systemd unit runs this)
     pgha status              what every site is doing, and what is wrong; works at any site
@@ -17,7 +18,7 @@
 
 It reads /etc/pgha.conf and nothing else.
 """
-import base64, collections, datetime, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, socket, ssl, subprocess, sys, tempfile
+import base64, collections, datetime, functools, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, socket, ssl, subprocess, sys, tempfile
 import threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 
@@ -28,6 +29,7 @@ BASE = "/var/lib/postgresql"
 DATA, ETCD, YML, TLS = BASE + "/18/docker", BASE + "/etcd", BASE + "/patroni.yml", BASE + "/tls"
 COPY, COPY_INFO, GENERATION, BR_CONF, ARCHIVE = BASE + "/18/copy", BASE + "/copy.json", BASE + "/generation", BASE + "/pgbackrest.conf", BASE + "/pgbackrest-push.sh"
 BIN = "/usr/lib/postgresql/18/bin"
+STORE = "/var/lib/pgha-storage"  # can be a disk of its own, so that backups never fill the database's disk
 conf = {}
 for line in open("/etc/pgha.conf"):
     if "=" in line and not line.startswith("#"):
@@ -35,8 +37,31 @@ for line in open("/etc/pgha.conf"):
         conf[k] = v.strip("'\"")
 ME = conf["SITE"]
 SITES = dict(p.split("@") for p in conf["SITES"].split())  # name -> address
+STORAGE = dict(p.split("@") for p in conf.get("STORAGE", "").split())  # the sites that keep the backups, the same way
+ALL = {**STORAGE, **SITES}
+if ME not in ALL:
+    sys.exit(f"pgha: SITE={ME} is neither in SITES nor in STORAGE in /etc/pgha.conf")
+if any(ALL[s] != a for s, a in STORAGE.items()):
+    sys.exit("pgha: a site that is in both SITES and STORAGE must have the same address in both")
+if STORAGE and len(STORAGE) != 3:
+    sys.exit("pgha: STORAGE needs three sites, each of which keeps a full copy; with fewer, losing one would stop the backups")
 if len(conf.get("CLUSTER_KEY", "")) < 32:
     sys.exit("pgha: set CLUSTER_KEY in /etc/pgha.conf, the same at every site; `pgha key` prints new ones")
+
+
+def derive(what, key="CLUSTER_KEY"):
+    """32 bytes that are the same at every site and tell nothing about the key itself."""
+    return hmac.new(conf[key].encode(), b"pgha " + what.encode(), hashlib.sha256).digest()
+
+
+if STORAGE:
+    if conf.get("BACKUP_TO"):
+        sys.exit("pgha: set either STORAGE or BACKUP_TO in /etc/pgha.conf, not both")
+    if len(conf.get("BACKUP_KEY", "")) < 32:
+        sys.exit("pgha: set BACKUP_KEY in /etc/pgha.conf; `pgha key` prints new ones. Keep a copy outside these servers")
+    conf.update(BACKUP_TO="s3://backups/main", BACKUP_S3_ENDPOINT="storage.pgha:3900", BACKUP_S3_HOSTS=conf["STORAGE"],
+                BACKUP_S3_REGION="garage", BACKUP_S3_KEY="GK" + derive("storage key id 1", "BACKUP_KEY")[:12].hex(),
+                BACKUP_S3_SECRET=derive("storage key 1", "BACKUP_KEY").hex(), BACKUP_S3_CA=TLS + "/ca.crt")
 BACKUPS = bool(conf.get("BACKUP_TO"))
 
 
@@ -52,8 +77,7 @@ def make_ca(d):
     """Writes ca.key and ca.crt to directory d. The key comes out the same at every site.
 
     Not Ed25519: Postgres clients can't log in with a password then, since channel binding has no digest for it."""
-    seed = hmac.new(conf["CLUSTER_KEY"].encode(), b"pgha certificate authority 1", hashlib.sha256).digest()
-    der = bytes.fromhex("30310201010420") + seed + bytes.fromhex("a00a06082a8648ce3d030107")  # a P-256 private key, RFC 5915
+    der = bytes.fromhex("30310201010420") + derive("certificate authority 1") + bytes.fromhex("a00a06082a8648ce3d030107")  # a P-256 private key, RFC 5915
     with open(d + "/ca.key", "w", opener=lambda p, f: os.open(p, f, 0o600)) as f:
         f.write("-----BEGIN EC PRIVATE KEY-----\n" + base64.b64encode(der).decode() + "\n-----END EC PRIVATE KEY-----\n")
     openssl("req", "-x509", "-new", "-key", d + "/ca.key", "-subj", "/CN=pgha cluster", "-set_serial", "1",
@@ -67,12 +91,12 @@ def write_tls():
     with tempfile.TemporaryDirectory() as d:
         make_ca(d)
         try:
-            name = f"IP:{ipaddress.ip_address(SITES[ME])}"
+            name = f"IP:{ipaddress.ip_address(ALL[ME])}"
         except ValueError:
-            name = "DNS:" + SITES[ME]
+            name = "DNS:" + ALL[ME]
         openssl("genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", d + "/site.key")
         openssl("req", "-x509", "-new", "-key", d + "/site.key", "-CA", d + "/ca.crt", "-CAkey", d + "/ca.key",
-                "-subj", "/CN=pgha-site", "-days", "3650", "-addext", f"subjectAltName={name},IP:127.0.0.1",
+                "-subj", "/CN=pgha-site", "-days", "3650", "-addext", f"subjectAltName={name},IP:127.0.0.1,DNS:storage.pgha",
                 "-addext", "basicConstraints=critical,CA:false", "-addext", "extendedKeyUsage=serverAuth,clientAuth",
                 "-out", d + "/site.crt")
         for f in ("ca.crt", "site.key", "site.crt"):
@@ -265,7 +289,15 @@ def report():
         try:
             u = shutil.disk_usage(BASE)
             r = {"t": time.time(), "disk": round(100 * (u.total - u.free) / u.total),
-                 "sees": dict(zip(SITES, pool.map(answers, SITES)))}
+                 "sees": dict(zip(SITES, pool.map(answers, SITES))), "stores": dict(store_state),
+                 "backup_key": derive("check 1", "BACKUP_KEY")[:6].hex() if BACKUPS else None}
+            if ME in STORAGE:
+                u = shutil.disk_usage(STORE)
+                r.update(storage_disk=round(100 * (u.total - u.free) / u.total), storage=dict(storage_state))
+            if ME not in SITES:
+                put("/pgha/site/" + ME, json.dumps(r), 3)
+                time.sleep(3)
+                continue
             try:
                 r["copying"] = http(f"https://{SITES[ME]}:8008/patroni")["state"] == "creating replica"
             except urllib.error.HTTPError as e:
@@ -287,7 +319,6 @@ def report():
                 pass
             if time.time() - last_error.get("t", 0) < 30:
                 r["error"] = last_error["line"]
-            r["stores"] = dict(store_state)
             if r.get("leader"):
                 r["backup"] = dict(backup_state)
                 # Asked here, since a backup can keep the other thread busy for hours.
@@ -309,13 +340,13 @@ def run():
     subprocess.run(["chown", "postgres:postgres", BASE, BASE + "/18"])
     subprocess.run(["chown", "-R", "postgres:postgres", ETCD])
     write_tls()
-    write_patroni()
     write_pgbackrest()
-    procs, stopping = {}, []
+    procs, stopping, commands = {}, [], {}
 
     def stop(*_):
         stopping.append(1)
-        for n in ("patroni", "etcd"):  # Patroni first: it stops Postgres and releases the leader key through etcd
+        # Patroni first: it stops Postgres, which sends its last changes to the storage, and releases the leader key in etcd.
+        for n in ("patroni", "etcd", "caddy", "garage"):
             if n in procs and procs[n].poll() is None:
                 procs[n].send_signal(signal.SIGTERM)
                 try:
@@ -327,10 +358,22 @@ def run():
     signal.signal(signal.SIGINT, stop)
 
     def start(name, cmd):
-        env = {**os.environ, "PATH": BIN + ":" + os.environ["PATH"]}
+        env = {**os.environ, "PATH": BIN + ":" + os.environ["PATH"], "RUST_LOG": "garage=warn", "NO_COLOR": "1", "HOME": BASE}
         procs[name] = subprocess.Popen(["gosu", "postgres"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
         threading.Thread(target=follow, args=(procs[name], name), daemon=True).start()
 
+    if ME in STORAGE:
+        commands.update(write_storage())
+        for n, cmd in commands.items():
+            start(n, cmd)
+        threading.Thread(target=keep_storage, daemon=True).start()
+    if ME not in SITES:  # only storage here
+        threading.Thread(target=report, daemon=True).start()
+        threading.Thread(target=watch_stores, daemon=True).start()
+        while True:
+            time.sleep(1)
+            restart_dead(procs, commands, start)
+    write_patroni()
     etcd_cmd = start_etcd()
     start("etcd", etcd_cmd)
     while not stopping:  # Only the home site creates the database; the others wait for it.
@@ -340,8 +383,7 @@ def run():
                 break
         except Exception:
             pass
-        if procs["etcd"].poll() is not None:
-            start("etcd", etcd_cmd)
+        restart_dead(procs, {**commands, "etcd": etcd_cmd}, start)
         time.sleep(0.5)
     follow_generation(start)
     threading.Thread(target=report, daemon=True).start()
@@ -365,10 +407,15 @@ def run():
             paused = pause
         except Exception:
             pass
-        for n, cmd in (("etcd", etcd_cmd), ("patroni", ["patroni", YML])):
-            if procs[n].poll() is not None and not stopping and not (n == "patroni" and paused):
-                print(f"pgha: {n} exited with {procs[n].returncode}; starting it again", flush=True)
-                start(n, cmd)
+        if not stopping:
+            restart_dead(procs, {**commands, "etcd": etcd_cmd, **({} if paused else {"patroni": ["patroni", YML]})}, start)
+
+
+def restart_dead(procs, commands, start):
+    for n, cmd in commands.items():
+        if procs[n].poll() is not None:
+            print(f"pgha: {n} exited with {procs[n].returncode}; starting it again", flush=True)
+            start(n, cmd)
 
 
 def follow_generation(start):
@@ -393,6 +440,204 @@ def follow_generation(start):
 def set_generation(g):
     with open(GENERATION, "w") as f:
         f.write(g)
+
+
+# ---- the backup storage ----
+# Garage keeps a full copy of the backups at each of the three STORAGE sites and works as long as two of them do. Caddy
+# adds HTTPS, which pgBackRest insists on. All keys come from BACKUP_KEY, also the one that is a Garage server's identity.
+# So every server knows the others from the start, and a new empty server simply takes over the place of a dead one.
+# (With an identity of its own, Garage would have to be told to forget the dead server, or it keeps waiting for it.)
+#
+# An empty server would answer that there are no backups. So as long as the file STORE/filling exists, Caddy refuses
+# everything there and the sites use the other storage servers, which always count their own full copy.
+
+storage_state = {}  # this site's part of the report
+
+
+@functools.lru_cache(None)
+def storage_identity(site):
+    """An Ed25519 key pair. Its public half is the Garage server's name."""
+    seed = derive("storage server " + site, "BACKUP_KEY")
+    public = openssl("pkey", "-inform", "DER", "-pubout", "-outform", "DER",
+                     input=bytes.fromhex("302e020100300506032b657004220420") + seed)[-32:]
+    return seed, public
+
+
+def write_storage():
+    """Writes the configuration of Garage and Caddy, and returns the commands that start them."""
+    meta, run_dir = STORE + "/meta", "/run/pgha-storage"
+    for d in (meta, STORE + "/data", run_dir):
+        os.makedirs(d, mode=0o700, exist_ok=True)
+    new = not os.path.exists(meta + "/node_key")
+    if new:
+        open(STORE + "/filling", "w").close()  # until keep_storage finds that everything is here
+        seed, public = storage_identity(ME)
+        for f, content in (("node_key.pub", public), ("node_key", seed + public)):
+            with open(f"{meta}/{f}", "wb", opener=lambda p, fl: os.open(p, fl, 0o600)) as h:
+                h.write(content)
+    peers = ", ".join(f'"{storage_identity(s)[1].hex()}@{a}:3901"' for s, a in STORAGE.items())
+    # SQLite, since the default (LMDB) can be damaged by a power cut. A socket file between Caddy and Garage, since over TCP
+    # each small read took 40 ms longer.
+    files = {"garage.toml": f"""metadata_dir = "{meta}"
+data_dir = "{STORE}/data"
+db_engine = "sqlite"
+metadata_auto_snapshot_interval = "6h"
+replication_factor = 3
+rpc_bind_addr = "[::]:3901"
+rpc_public_addr = "{STORAGE[ME]}:3901"
+rpc_secret = "{derive("storage rpc 1", "BACKUP_KEY").hex()}"
+bootstrap_peers = [{peers}]
+[s3_api]
+api_bind_addr = "{run_dir}/s3.sock"
+s3_region = "garage"
+[admin]
+api_bind_addr = "{run_dir}/admin.sock"
+""", "Caddyfile": f"""{{
+	admin off
+	persist_config off
+	auto_https off
+	log {{
+		level WARN
+	}}
+}}
+:3900 {{
+	tls {TLS}/site.crt {TLS}/site.key
+	@filling file {{
+		root {STORE}
+		try_files /filling
+	}}
+	respond @filling 503
+	reverse_proxy /health unix/{run_dir}/admin.sock
+	reverse_proxy unix/{run_dir}/s3.sock
+}}
+"""}
+    for f, content in files.items():
+        with open(f"{run_dir}/{f}", "w", opener=lambda p, fl: os.open(p, fl, 0o600)) as h:
+            h.write(content)
+    subprocess.run(["chown", "-R", "postgres:postgres", run_dir] + ([STORE] if new else []), check=True)
+    return {"garage": ["garage", "-c", run_dir + "/garage.toml", "server"],
+            "caddy": ["caddy", "run", "--adapter", "caddyfile", "--config", run_dir + "/Caddyfile"]}
+
+
+def garage(endpoint, payload=None, site=ME):
+    """Calls Garage's admin API at a storage site, through its encrypted port."""
+    env = {**os.environ, "GARAGE_RPC_HOST": f"{storage_identity(site)[1].hex()}@{STORAGE[site]}:3901",
+           "GARAGE_RPC_SECRET": derive("storage rpc 1", "BACKUP_KEY").hex(), "RUST_LOG": "off"}
+    p = subprocess.run(["garage", "json-api", endpoint, json.dumps(payload)], env=env, capture_output=True, text=True, timeout=20)
+    if p.returncode:
+        raise RuntimeError(f"Garage: {endpoint}: " + (p.stderr.strip().splitlines() or ["no answer"])[-1][:200])
+    return json.loads(p.stdout or "null")
+
+
+def garage_node(endpoint, body, node="self"):
+    """The same for calls that a server answers about itself. "*" asks all servers. Returns {server: answer}."""
+    r = garage(endpoint, {"node": node, "body": body})
+    if r["error"]:
+        raise RuntimeError(f"Garage: {endpoint}: " + str(next(iter(r["error"].values())))[:200])
+    return r["success"]
+
+
+def set_up_storage():
+    """Once in the life of the storage: who keeps what, the bucket, and the key for it."""
+    ids = {s: storage_identity(s)[1].hex() for s in STORAGE}
+    if garage("GetClusterLayout")["version"] == 0:
+        garage("UpdateClusterLayout", {"roles": [{"id": i, "zone": s, "capacity": 10 ** 12, "tags": []} for s, i in ids.items()]})
+        garage("ApplyClusterLayout", {"version": 1})
+        time.sleep(3)
+    try:
+        bucket = garage("GetBucketInfo", {"globalAlias": "backups"})
+    except RuntimeError as e:
+        if "NoSuchBucket" not in str(e):
+            raise
+        bucket = garage("CreateBucket", {"globalAlias": "backups"})
+    try:
+        garage("ImportKey", {"accessKeyId": conf["BACKUP_S3_KEY"], "secretAccessKey": conf["BACKUP_S3_SECRET"], "name": "pgha"})
+    except RuntimeError as e:
+        if "KeyAlreadyExists" not in str(e):
+            raise
+    garage("AllowBucketKey", {"bucketId": bucket["id"], "accessKeyId": conf["BACKUP_S3_KEY"],
+                              "permissions": {"read": True, "write": True, "owner": False}})
+
+
+def storage_stats():
+    """How many entries the tables of each storage server have."""
+    return {node: {x["tableName"]: x["items"] for x in s["tableStats"] if x["tableName"] in ("bucket_v2", "key", "object", "version", "block_ref")}
+            for node, s in garage_node("GetNodeStatistics", None, "*").items()}
+
+
+def fill_storage(me):
+    """Gets everything that the two others have and this server lacks, because it is new or was away, and waits for it.
+    Both must be there, since either of them may have entries that the other missed. An exception makes keep_storage
+    begin again. Garage would do the same by itself, but takes 10 to 15 minutes."""
+    for name, value in (("resync-worker-count", "4"), ("resync-tranquility", "0")):
+        garage_node("SetWorkerVariable", {"variable": name, "value": value})
+    idle = True
+    while True:  # first the entries
+        if idle:  # a server only sends what others lack, it doesn't ask for what it lacks itself. Asking again before the
+            # comparison is done would begin it anew, and it takes a minute or two over a long distance.
+            garage_node("LaunchRepairOperation", {"repairType": "tables"}, "*")
+        time.sleep(5)
+        stats = storage_stats()
+        mine = stats.pop(me)
+        if len(stats) != 2:
+            raise RuntimeError("filling needs both other storage sites")
+        lacking = sum(max(0, max(o[t] for o in stats.values()) - n) for t, n in mine.items())
+        storage_state["waiting"] = lacking
+        idle = all(w["state"] == "idle" and not w["queueLength"] for ws in garage_node("ListWorkers", {}, "*").values()
+                   for w in ws if w["name"].endswith(" sync"))
+        if idle and not lacking:
+            break
+    # Then the files that the entries mention. Garage has put them on a list to fetch, but for 10 minutes later.
+    garage_node("LaunchRepairOperation", {"repairType": "clearResyncQueue"})
+    time.sleep(3)
+    garage_node("LaunchRepairOperation", {"repairType": "blocks"})
+    quiet = 0
+    while quiet < 4:
+        time.sleep(5)
+        workers = next(iter(garage_node("ListWorkers", {}).values()))
+        # A fetching worker is idle when only files are left that arrived lately and that Garage looks at again later.
+        busy = [w for w in workers if w["name"] == "Block repair worker" and w["state"] != "done"
+                or w["name"].startswith("Block resync worker") and w["state"] != "idle"]
+        # Garage can also fail to fetch a file that no backup uses any more. That one doesn't matter.
+        failed = [e for e in next(iter(garage_node("ListBlockErrors", None).values())) if e.get("refcount", 1)]
+        storage_state["waiting"] = next(iter(garage_node("GetNodeStatistics", None).values()))["blockManagerStats"]["resyncQueueLen"] + len(failed)
+        quiet = 0 if busy or failed else quiet + 1
+    for name, value in (("resync-worker-count", "1"), ("resync-tranquility", "2")):
+        garage_node("SetWorkerVariable", {"variable": name, "value": value})
+
+
+def keep_storage():
+    """Sets up the storage, and fills this server when it is new or was away."""
+    me, setting_up, filling, up = storage_identity(ME)[1].hex(), STORE + "/setting-up", STORE + "/filling", set()
+    back = set()  # servers that were out of reach
+    while True:
+        time.sleep(5)
+        try:
+            storage_state["filling"] = os.path.exists(filling)
+            was, up = up, {n["id"] for n in garage("GetClusterStatus")["nodes"] if n["isUp"]}
+            back |= up - was
+            version = garage("GetClusterLayout")["version"]
+            # Only one site does this, and only while no server knows of any earlier setup.
+            if version == 0 and ME == next(iter(STORAGE)) and len(up) == 3 and not any(
+                    garage("GetClusterLayout", site=s)["version"] for s in STORAGE):
+                open(setting_up, "w").close()
+            if os.path.exists(setting_up):
+                set_up_storage()
+                os.remove(setting_up)
+            elif version == 0:
+                continue
+            if len(up) == 3 and up == was and (storage_state["filling"] or len(back - {me}) == 2):  # two came back: this one was away
+                fill_storage(me)
+                back = set()
+                if storage_state["filling"]:
+                    os.remove(filling)
+                storage_state.update(filling=False, waiting=0)
+                print("pgha: this storage server has a full copy of the backups", flush=True)
+            elif len(up) == 3 and up == was:
+                back = set()  # the one that was away asks for what it lacks
+        except Exception as e:
+            up = set()  # if Garage here didn't answer, this server may have missed something, so all count as back later
+            print("pgha: backup storage:", str(e)[:300], flush=True)
 
 
 # ---- backups ----
@@ -444,7 +689,8 @@ def pgbackrest(*args, timeout=None):
                        capture_output=True, text=True, timeout=timeout)
     if p.returncode:
         out = p.stdout + p.stderr
-        for sign, meaning in (("403 (Forbidden)", "the storage refuses BACKUP_S3_KEY and BACKUP_S3_SECRET"),
+        for sign, meaning in (("403 (Forbidden)", "the storage refuses " + ("the key made from BACKUP_KEY" if STORAGE else "BACKUP_S3_KEY and BACKUP_S3_SECRET")),
+                              ("[503]", "the storage isn't ready yet, or two of its three sites are away"),
                               ("[HostConnectError]", f"can't reach the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
                               ("[042]", f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
                               ("[049]", f"can't reach the storage at {conf.get('BACKUP_S3_ENDPOINT')}"),
@@ -471,7 +717,7 @@ def backup_list():
 # The storage can have several servers with the same content (BACKUP_S3_HOSTS), such as a Garage cluster. pgBackRest waits
 # long for one that is down, so each site keeps only those that answer in /etc/hosts, the fastest first.
 STORES = dict(p.split("@") for p in conf.get("BACKUP_S3_HOSTS", "").split()) if BACKUPS else {}  # site -> address
-store_state = {}  # site -> True, False if it doesn't answer from here, or "alone" if it answers but can't do its work
+store_state = {}  # site -> True, False if it doesn't answer from here, "alone" if it answers but can't do its work, or "wrong key"
 
 
 def store_time(address):
@@ -486,6 +732,8 @@ def store_time(address):
             t.sendall(f"GET /health HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
             code = int(t.recv(100).split()[1])
             return time.time() - begin if code < 500 else "alone" if code == 503 else None
+    except ssl.SSLCertVerificationError:
+        return "wrong key" if STORAGE else None
     except Exception:
         return None
 
@@ -505,7 +753,7 @@ def watch_stores():
             for s, t in zip(STORES, pool.map(store_time, STORES.values())):
                 recent[s].append(t)
                 good = any(isinstance(x, float) for x in recent[s])  # not after two bad tries in a row
-                store_state[s] = good or ("alone" if t == "alone" else False)
+                store_state[s] = good or (t if isinstance(t, str) else False)
             up = {s for s in STORES if store_state[s] is True}
             if up != listed:
                 write_hosts([STORES[s] for s in sorted(up, key=lambda s: min(x for x in recent[s] if isinstance(x, float))) or STORES])
@@ -804,7 +1052,7 @@ def status():
             problems.append(f"site {s}: nothing there answers; the server is down, frozen or cut off from every site")
             continue
         for o in blind:
-            if s < o or o not in fresh or not r:
+            if s < o or o not in fresh or o not in SITES or not r:
                 problems.append(f"link between sites {o} and {s}: down, although both sites work")
         ok = [v for v in seen.values() if any(v.values())]
         why = f"; last error: {r['error']}" if r and r.get("error") else ""
@@ -840,18 +1088,34 @@ def status():
             problems.append(f"backups: the last one is from {utc(b['last'])} UTC")
     for x, a in STORES.items():
         seen = {s: r["stores"][x] for s, r in fresh.items() if x in r.get("stores", {})}
-        if "alone" in seen.values():
+        mine = fresh.get(x, {}).get("storage", {}) if x in STORAGE else {}
+        if mine.get("filling"):
+            problems.append(f"backup storage at site {x} ({a}): is new and is being filled from the other storage sites" + (
+                f", {mine['waiting']} files or entries to go" if mine.get("waiting") else ""))
+        elif "wrong key" in seen.values():
+            problems.append(f"backup storage at site {x} ({a}): CLUSTER_KEY in its /etc/pgha.conf differs from the other sites")
+        elif "alone" in seen.values():
             problems.append(f"backup storage at site {x} ({a}): its Garage runs, but can't reach enough of the other storage sites")
         elif not all(seen.values()):
             problems.append(f"backup storage at site {x} ({a}): doesn't answer" + (
                 " to site " + ", ".join(s for s in seen if not seen[s]) if any(seen.values()) else "; the server, Garage or its HTTPS is down"))
+        if fresh.get(x, {}).get("storage_disk", 0) >= 90:
+            problems.append(f"backup storage at site {x} ({a}): the disk is {fresh[x]['storage_disk']}% full")
+    keys = collections.Counter(r["backup_key"] for r in fresh.values() if r.get("backup_key"))
+    if len(keys) > 1:
+        odd = [s for s, r in fresh.items() if r.get("backup_key") and r["backup_key"] != keys.most_common(1)[0][0]]
+        problems.append(f"site {', '.join(odd)}: BACKUP_KEY in its /etc/pgha.conf differs from the other sites")
     for s in SITES:
         r = fresh.get(s, {})
         role = "leader" if r.get("leader") else "standby, up to date" if r.get("streaming") else "not working"
-        print(f"site {s} ({SITES[s]}): {role}" + (f", disk {r['disk']}% full" if "disk" in r else ""))
+        print(f"site {s} ({SITES[s]}): {role}" + (", backup storage" if s in STORAGE else "") + (f", disk {r['disk']}% full" if "disk" in r else ""))
+    for s in [s for s in STORAGE if s not in SITES]:
+        r = fresh.get(s, {})
+        full = "" if "storage_disk" not in r else f", disk {r['storage_disk']}% full"
+        print(f"site {s} ({STORAGE[s]}): backup storage" + (full if r.get("storage") is not None else ", not working"))
     b = next((fresh[l].get("backup") or {} for l in leaders), {})
     if not BACKUPS:
-        print("backups: off; set BACKUP_TO to turn them on")
+        print("backups: off; set STORAGE or BACKUP_TO to turn them on")
     elif b.get("last"):
         try:
             except_for = gaps(b["first"])
@@ -886,7 +1150,7 @@ elif cmd == ["ca"]:
         make_ca(tmp)
         print(open(tmp + "/ca.crt").read(), end="")
 elif cmd[0] in ("backup", "backups", "copy", "drop-copy", "use-copy") and not BACKUPS:
-    sys.exit("backups are off; set BACKUP_TO in /etc/pgha.conf")
+    sys.exit("backups are off; set STORAGE or BACKUP_TO in /etc/pgha.conf")
 elif cmd == ["backup"]:
     backup_now()
 elif cmd == ["backups"]:

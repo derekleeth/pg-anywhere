@@ -1,11 +1,13 @@
-== two , leader a
+== two , leader c
 status:
-backups: can restore 2026-12-29 22:59:57 to 2026-12-29 23:27:44 UTC, last backup 2026-12-29 23:22:31
+backups: can restore 2026-12-30 06:51:29 to 2026-12-30 07:51:54 UTC, last backup 2026-12-30 07:49:39
 PROBLEMS:
-  backups: failing at the leader, site a: no answer from the storage at store.test
-  backup storage at site a (10.77.100.31): doesn't answer; the server, Garage or its HTTPS is down
-  backup storage at site d (10.77.100.34): doesn't answer; the server, Garage or its HTTPS is down
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  site a: its Postgres is 16 MB behind the leader
+  backups: the leader, site c, can't send changes to the storage
+  backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
+  backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down
 status: all good after 1 tries
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-29 23:36:39.069125 UTC
-PASS: every row (5500 rows, ec3fab029cbd36084a3be90df31325b5)
-all three storage sites have the same entries and data after 4 s
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 07:53:45.710413 UTC
+PASS: every row (11900 rows, 03b298b95012a7c4296afc8de9bc78ce)
+all three storage sites have the same entries and data after 3 s, besides 2 files that no backup uses any more

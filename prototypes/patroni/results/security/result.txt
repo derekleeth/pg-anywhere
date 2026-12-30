@@ -11,7 +11,10 @@ refused: an app without encryption
 refused: an app with a wrong password
 refused: the superuser from another machine, with a password
 refused: replication from another machine, with a password
+refused: the backup storage without its key
+refused: the backup storage without encryption
+refused: Garage's own port with a wrong secret
 accepted: an app with its password, checking the server's certificate
 replication connections at the leader:
+  a: TLSv1.3, TLS_AES_256_GCM_SHA384, client certificate /CN=pgha-site
   b: TLSv1.3, TLS_AES_256_GCM_SHA384, client certificate /CN=pgha-site
-  c: TLSv1.3, TLS_AES_256_GCM_SHA384, client certificate /CN=pgha-site

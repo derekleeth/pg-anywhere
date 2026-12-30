@@ -2,11 +2,11 @@
 WAL files dropped: 48
 1808 MB in pg_wal
 status: all good after 1 tries
-storage back at 2026-12-30 00:48:08
+storage back at 2026-12-30 06:47:49
 finished (UTC)       type  database  stored
-2026-12-30 00:46:29  full     24 MB    3 MB
+2026-12-30 06:46:27  full     24 MB    3 MB
 Any moment after the first of these can be restored: pgha copy "<moment>"
-files sent again from the leader's disk: 64; 
+files sent again from the leader's disk: 52; 
 PASS: status names a missing stretch (no)
-ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 00:49:35.140938 UTC
-PASS: the latest moment can be restored (100 rows, e363f7ffade59b39b8676fe1750efb23)
+ready: port 5433 at site c has the database as of latest; its last change is from 2026-12-30 06:49:18.574688 UTC
+PASS: the latest moment can be restored (100 rows, 2220e86cf331348f9f367307f9db48ca)
