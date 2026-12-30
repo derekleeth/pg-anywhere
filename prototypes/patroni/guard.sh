@@ -23,7 +23,7 @@ since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 started=$(sql "$old" "SELECT pg_postmaster_start_time()")
 for x in a b; do
   hosts=1,2,3; [ $x = b ] && hosts=2,1,3
-  dc exec -T client-$x python /app/writer.py ${WRITE:-55} "/logs/$name-$x.csv" --hosts $hosts --workers 1 --drivers psycopg,asyncpg,sa-psycopg &
+  dc exec -T client-$x python /app/writer.py ${WRITE:-55} "/logs/$name-$x.csv" --hosts $hosts --workers 1 --drivers psycopg,asyncpg,sa-psycopg ${WRITER_ARGS:-} &
 done
 sleep 5
 # Freezes each Patroni as soon as it appears, until the file is gone.

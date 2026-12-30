@@ -1,19 +1,21 @@
 ## 2. pgha frozen at C
 at a:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
   site c (10.77.100.13): not working
-  site d (10.77.100.14): backup storage, disk 15% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:52:51 UTC, last backup 2026-12-30 16:20:23
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+  backups: can restore 2026-12-30 20:19:19 to 2026-12-30 21:39:56 UTC, last backup 2026-12-30 21:33:47
   PROBLEMS:
     site c: pgha has stopped reporting
 at b:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
   site c (10.77.100.13): not working
-  site d (10.77.100.14): backup storage, disk 15% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:52:51 UTC, last backup 2026-12-30 16:20:23
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+  backups: can restore 2026-12-30 20:19:19 to 2026-12-30 21:39:56 UTC, last backup 2026-12-30 21:33:47
   PROBLEMS:
     site c: pgha has stopped reporting
