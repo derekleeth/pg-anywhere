@@ -45,6 +45,16 @@ if any(ALL[s] != a for s, a in STORAGE.items()):
     sys.exit("pgha: a site that is in both SITES and STORAGE must have the same address in both")
 if STORAGE and len(STORAGE) != 3:
     sys.exit("pgha: STORAGE needs three sites, each of which keeps a full copy; with fewer, losing one would stop the backups")
+try:
+    ALLOW = [ipaddress.ip_network(r, strict=False) for r in conf.get("ALLOW", "").split()]
+except ValueError as e:
+    sys.exit(f"pgha: ALLOW in /etc/pgha.conf needs address ranges with spaces between them, such as \"10.1.0.0/16 10.2.0.0/16\": {e}")
+for s, a in SITES.items():
+    try:
+        if not any(ipaddress.ip_address(a) in r for r in ALLOW):
+            sys.exit(f"pgha: ALLOW in /etc/pgha.conf must include the address of site {s}, {a}")
+    except ValueError:
+        pass  # a name instead of an address
 if len(conf.get("CLUSTER_KEY", "")) < 32:
     sys.exit("pgha: set CLUSTER_KEY in /etc/pgha.conf, the same at every site; `pgha key` prints new ones")
 
@@ -194,7 +204,7 @@ def write_patroni():
     ttl = int(conf.get("TTL", 20))
     step = ttl // 4
     no_vote = conf.get("LAST_RESORT", "").split()
-    ca, crt, key, allow = TLS + "/ca.crt", TLS + "/site.crt", TLS + "/site.key", conf["ALLOW"]
+    ca, crt, key = TLS + "/ca.crt", TLS + "/site.crt", TLS + "/site.key"
     login = {"sslmode": "verify-full", "sslrootcert": ca, "sslcert": crt, "sslkey": key}
     y = {
         "scope": "main", "name": ME, "namespace": "/patroni/",
@@ -229,9 +239,9 @@ def write_patroni():
             # Between sites only certificates, no passwords. Apps need TLS and a password. Nobody can log in as postgres from
             # another machine with a password.
             "pg_hba": ["local all postgres peer map=pgha", "local replication all peer map=pgha", "local all all scram-sha-256",
-                       f"hostssl replication replicator {allow} cert map=pgha", f"hostssl all postgres {allow} cert map=pgha",
+                       *(f"hostssl {who} {r} cert map=pgha" for r in ALLOW for who in ("replication replicator", "all postgres")),
                        "host all postgres all reject", "host all replicator all reject",
-                       f"hostssl all all {allow} scram-sha-256"],
+                       *(f"hostssl all all {r} scram-sha-256" for r in ALLOW)],
             "pg_ident": ["pgha postgres postgres", "pgha postgres replicator", "pgha pgha-site postgres", "pgha pgha-site replicator"],
             "authentication": {"superuser": {"username": "postgres", **login}, "replication": {"username": "replicator", **login}}}}
     if conf.get("AFTER_CREATE"):
@@ -483,7 +493,7 @@ data_dir = "{STORE}/data"
 db_engine = "sqlite"
 metadata_auto_snapshot_interval = "6h"
 replication_factor = 3
-rpc_bind_addr = "[::]:3901"
+rpc_bind_addr = "0.0.0.0:3901"
 rpc_public_addr = "{STORAGE[ME]}:3901"
 rpc_secret = "{derive("storage rpc 1", "BACKUP_KEY").hex()}"
 bootstrap_peers = [{peers}]

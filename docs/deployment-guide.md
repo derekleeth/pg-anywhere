@@ -83,7 +83,7 @@ Standbys copy mistakes too: a wrong `DELETE` reaches all three sites within mill
 
 ## Plan the servers
 
-The layout in this guide needs four Linux servers. It is a proposal, not a final decision.
+The layout is databases at A, B and C, and backups at A, B and D. It needs four Linux servers.
 
 | Server | Holds | Notes |
 | :--- | :--- | :--- |
@@ -97,7 +97,6 @@ Each server needs:
 - **Linux on an x86-64 processor, with Docker.** The package isn't built for ARM.
 - **A fixed IP address** that the other servers can reach. Use addresses in the config file, not names.
 - **A synchronized clock** (NTP). A site whose clock is off by 15 seconds or more can be reported as not working.
-- **IPv6 not switched off in the kernel** at the storage sites. It needn't be set up, but `ls /proc/net/if_inet6` must find the file. Without it, Garage crashes at every start.
 - **Disk space.** For the database: its own size, about 15 GB of room for waiting changes, and as much again as the database if you want to restore copies there. For backups: roughly three to four compressed full copies plus the daily changes, at *each* storage server. That is an estimate, not a measurement. Put the backups on their own disk, so that they can't fill the database's.
 
 ### Open these ports
@@ -111,7 +110,7 @@ Each server needs:
 
 Everything on these ports is encrypted and needs a key or a password. Still, let the firewall block all but the above.
 
-`ALLOW` in the config file takes **one** address range, and every server and app that connects to Postgres must be in it. If the sites have separate ranges, use one that covers them all, such as `10.0.0.0/8`, and let the firewall do the finer work.
+`ALLOW` in the config file is a second check, by Postgres itself. It takes one or more address ranges with spaces between them, and every database server and app must be in one of them.
 
 ## Set it up
 
@@ -151,7 +150,7 @@ SITE=a
 SITES="a@10.1.0.10 b@10.2.0.10 c@10.3.0.10"
 HOME=a
 LAST_RESORT="c"
-ALLOW=10.0.0.0/8
+ALLOW="10.1.0.0/24 10.2.0.0/24 10.3.0.0/24"
 CLUSTER_KEY=<from step 2>
 BACKUP_KEY=<from step 2>
 STORAGE="a@10.1.0.10 b@10.2.0.10 d@10.4.0.10"
@@ -164,7 +163,7 @@ BACKUP_AT=02:00
 | `SITES` | The three database sites |
 | `HOME` | The site that creates the empty database the first time |
 | `LAST_RESORT` | Sites that should lead only when no other can |
-| `ALLOW` | From where servers and apps may connect to Postgres |
+| `ALLOW` | The address ranges from which servers and apps may connect to Postgres. A single address works too |
 | `STORAGE` | The three sites that keep the backups. A site that is also in `SITES` needs the same address in both |
 | `BACKUP_AT` | When the daily backup starts, in UTC |
 
@@ -445,11 +444,10 @@ In the test, all three sites were whole again about two minutes after the loss, 
 - [ ] Recovering from the loss of two database sites with one command instead of six steps
 - [ ] A watchdog, which restarts a server whose Patroni has frozen
 - [ ] Changing `CLUSTER_KEY` without stopping all sites
-- [ ] More than one address range in `ALLOW`, and Garage on servers without IPv6
 
 **To be decided:**
 
-- [ ] Which servers to use, and whether the backups go to A, B and D as in this guide
+- [ ] Which servers to use
 - [ ] Where alerts go, and who acts on them
 - [ ] Who keeps the copy of the keys
 
@@ -461,6 +459,6 @@ What differed from this guide:
 
 - The servers were containers with a network of their own in place of `--network host`. With `--network host`, only a start was tried.
 - The package couldn't be built there from its Dockerfile, so a stand-in with the same Patroni, etcd, Garage and Caddy versions was used, but with PostgreSQL 18.7 and pgBackRest 2.58.0 from Ubuntu. Saving and loading the package wasn't tried.
-- The machine had no IPv6, so Garage crashed until one address in `pgha` was changed. That is how the IPv6 requirement was found.
+- The machine had no IPv6. Garage crashed there at first, which is fixed: the bundle uses only IPv4 now.
 
 The numbers behind this guide: [failover](patroni-results.md), [encryption and backups](patroni-security-and-backups.md), [backup storage](garage-backups.md).
