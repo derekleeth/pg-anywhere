@@ -1,25 +1,27 @@
 ## 7. Backup storage frozen at all three sites
 at a:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
-  site d (10.77.100.14): backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:55:47 UTC, last backup 2026-12-30 16:20:23
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+  backups: can restore 2026-12-30 20:19:19 to 2026-12-30 21:43:46 UTC, last backup 2026-12-30 21:33:47
   PROBLEMS:
-    backups: the leader, site a, can't send changes to the storage
+    backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900
     backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down
 at b:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
-  site d (10.77.100.14): backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:55:47 UTC, last backup 2026-12-30 16:20:23
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+  backups: can restore 2026-12-30 20:19:19 to 2026-12-30 21:43:46 UTC, last backup 2026-12-30 21:33:47
   PROBLEMS:
-    backups: the leader, site a, can't send changes to the storage
+    backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900
     backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down

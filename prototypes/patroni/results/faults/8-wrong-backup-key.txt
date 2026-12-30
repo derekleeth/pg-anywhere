@@ -1,23 +1,25 @@
-## 8. Wrong BACKUP_KEY at the leader, site a
+## 8. Wrong BACKUP_KEY at the leader, site b
 at a:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
-  site d (10.77.100.14): backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
   backups: none yet
   PROBLEMS:
-    backups: failing at the leader, site a: the storage refuses the key made from BACKUP_KEY
-    backup storage at site a (10.77.100.11): its Garage runs, but can't reach enough of the other storage sites
-    site a: BACKUP_KEY in its /etc/pgha.conf differs from the other sites
+    backups: failing at the leader, site b: the storage refuses the key made from BACKUP_KEY
+    backup storage at site b (10.77.100.12): its Garage runs, but can't reach enough of the other storage sites
+    site b: BACKUP_KEY in its /etc/pgha.conf differs from the other sites
 at b:
-  site a (10.77.100.11): leader, backup storage, disk 15% full
-  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
-  site c (10.77.100.13): standby, up to date, disk 15% full
-  site d (10.77.100.14): backup storage, disk 15% full
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
   connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
   backups: none yet
   PROBLEMS:
-    backups: failing at the leader, site a: the storage refuses the key made from BACKUP_KEY
-    backup storage at site a (10.77.100.11): its Garage runs, but can't reach enough of the other storage sites
-    site a: BACKUP_KEY in its /etc/pgha.conf differs from the other sites
+    backups: failing at the leader, site b: the storage refuses the key made from BACKUP_KEY
+    backup storage at site b (10.77.100.12): its Garage runs, but can't reach enough of the other storage sites
+    site b: BACKUP_KEY in its /etc/pgha.conf differs from the other sites
