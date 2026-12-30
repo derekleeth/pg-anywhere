@@ -1,0 +1,21 @@
+fault: freeze; leader before: a, after: b; fault from 1798645045.370 to 1798645082.626; whole again after: 19 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,796,0,0,0,0,33,3,18.5,19.0,158,2258
+a,psycopg plain,596,0,0,4,0,0,23,36.6,37.1,107,4995
+a,asyncpg plain,587,0,0,4,0,0,24,36.8,37.3,108,5193
+a,psycopg-async tuned,856,0,0,0,0,38,2,18.5,19.0,129,2215
+a,psycopg tuned,852,0,3,1,0,32,4,18.5,19.0,129,2214
+b,psycopg tuned,1088,0,1,0,0,34,4,18.5,19.0,47,211
+b,psycopg plain,643,0,0,4,0,0,23,36.5,37.0,56,4795
+b,psycopg-async tuned,1087,0,0,0,0,32,5,18.5,19.0,49,223
+b,asyncpg plain,636,0,0,4,0,0,23,36.7,37.2,57,4924
+b,asyncpg tuned,1067,0,0,0,0,32,5,18.5,19.0,48,260
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg tuned: 65 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  psycopg tuned: 64 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 4 x 404 
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: server closed the connection unexpectedly
+  psycopg-async tuned: 69 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #

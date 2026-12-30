@@ -1,0 +1,10 @@
+before:
+  version 0001, column note: 0, index: 
+leader a killed
+new leader b after 23 s
+Alembic said: sqlalchemy.exc.OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading
+after:
+  version 0001, column note: 0, index: 
+after running it again:
+  version 0002, column note: 1, index: 
+whole again

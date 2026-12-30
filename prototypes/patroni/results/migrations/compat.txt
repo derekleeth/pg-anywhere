@@ -1,0 +1,36 @@
+PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2)
+PASS: psycopg: write, then read it
+PASS: psycopg: a read-only transaction reads
+PASS: psycopg: a read-only transaction refuses to write
+PASS: psycopg: pool_pre_ping replaces a connection that the server closed
+PASS: psycopg2: write, then read it
+PASS: psycopg2: a read-only transaction reads
+PASS: psycopg2: a read-only transaction refuses to write
+PASS: psycopg2: pool_pre_ping replaces a connection that the server closed
+PASS: asyncpg: write, then read it
+PASS: asyncpg: a read-only transaction reads
+PASS: asyncpg: a read-only transaction refuses to write
+PASS: asyncpg: pool_pre_ping replaces a connection that the server closed
+PASS: Alembic: tables and a filled column, each in a transaction
+PASS: Alembic: CREATE INDEX CONCURRENTLY outside a transaction
+PASS: Alembic: downgrade to nothing
+PASS: Alembic: two instances at once, with an advisory lock
+all passed
+PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1)
+PASS: psycopg: write, then read it
+PASS: psycopg: a read-only transaction reads
+PASS: psycopg: a read-only transaction refuses to write
+PASS: psycopg: pool_pre_ping replaces a connection that the server closed
+PASS: psycopg2: write, then read it
+PASS: psycopg2: a read-only transaction reads
+PASS: psycopg2: a read-only transaction refuses to write
+PASS: psycopg2: pool_pre_ping replaces a connection that the server closed
+PASS: asyncpg: write, then read it
+PASS: asyncpg: a read-only transaction reads
+PASS: asyncpg: a read-only transaction refuses to write
+PASS: asyncpg: pool_pre_ping replaces a connection that the server closed
+PASS: Alembic: tables and a filled column, each in a transaction
+PASS: Alembic: CREATE INDEX CONCURRENTLY outside a transaction
+PASS: Alembic: downgrade to nothing
+PASS: Alembic: two instances at once, with an advisory lock
+all passed

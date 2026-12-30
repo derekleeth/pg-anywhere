@@ -247,12 +247,12 @@ engine = create_engine(
 What the unusual parts do:
 
 - **`target_session_attrs=read-write`** skips the standbys and finds the leader.
-- **`tcp_user_timeout=5000`** gives up on a silent server after 5 seconds. Without it, an app can hang long after a new leader is ready. With asyncpg, use `command_timeout` instead.
+- **`tcp_user_timeout=5000`** gives up on a silent server after 5 seconds. Without it, an app can hang long after a new leader is ready. asyncpg needs [other settings](app-test-results.md#settings-an-app-needs).
 - **`pool_pre_ping=True`** drops dead connections before they are used.
 
-Apps must be ready to run a failed transaction again. If the connection breaks during `COMMIT`, the app can't know whether the write was saved, so it should check before it repeats the write. [More on that](failure-modes.md#client-disconnects-or-cancels-during-commit).
+Apps must be ready to run a failed transaction again. If the connection breaks during `COMMIT`, the app can't know whether the write was saved, and a retry can save it twice. Give each request a unique key that is saved with it. **Finding that key afterwards isn't proof that the write is safe:** the app must write to that row and commit before it confirms. [Example](app-test-results.md#retries-can-confirm-something-that-gets-lost).
 
-Alembic migrations use the same address and run once. They reach the standbys like any other change.
+Alembic migrations use the same address and run once. They reach the standbys like any other change. If several app instances migrate when they start, they need a lock, and [the usual one can deadlock](app-test-results.md#migrations).
 
 ## Look after it
 
@@ -438,7 +438,7 @@ In the test, all three sites were whole again about two minutes after the loss, 
 **Still to be built or tested:**
 
 - [ ] Alerts when a site, a backup or a failover needs attention
-- [ ] A real app going through leader failures
+- [ ] One of the real apps going through leader failures. A [test app](app-test-results.md) has
 - [ ] A trial on real servers with test data, including a real power cut
 - [ ] Installing a newer version, including Garage
 - [ ] Recovering from the loss of two database sites with one command instead of six steps
