@@ -238,6 +238,9 @@ def write_patroni():
             "parameters": {
                 "ssl": "on", "ssl_ca_file": ca, "ssl_cert_file": crt, "ssl_key_file": key, "ssl_min_protocol_version": "TLSv1.3",
                 "unix_socket_directories": "/var/run/postgresql", "password_encryption": "scram-sha-256",
+                # When an app's or PgDog's server is cut off or dies, close its sessions here after about 20 s instead of 2
+                # hours. Until then an open transaction keeps its locks, and at a standby it can hold up new data.
+                "tcp_keepalives_idle": 10, "tcp_keepalives_interval": 3, "tcp_keepalives_count": 3, "tcp_user_timeout": 20000,
                 # Always on, because changing it needs a restart. A standby doesn't archive.
                 "archive_mode": "on", "archive_timeout": "60s" if BACKUPS else "0",
                 "archive_command": f"{ARCHIVE} %p" if BACKUPS else "/bin/true"},
