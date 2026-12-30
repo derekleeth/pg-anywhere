@@ -1,0 +1,464 @@
+# Deployment guide
+
+How the [Patroni bundle](../prototypes/patroni/README.md) works, and how to set it up, use it and look after it on real servers.
+
+**This is a working draft, and the bundle isn't ready for real data yet.** It has only run on simulated servers, never on real ones. The guide changes along with the bundle. Last checked against the code on 2026-12-30.
+
+| | What it covers |
+| :--- | :--- |
+| **Tested** | Losing the leader (nothing acknowledged was lost in 78 leader failures), replacing a site, encryption, restoring backups, losing storage sites. All simulated on one laptop. |
+| **Tried once for this guide** | The commands in [Set it up](#set-it-up), [Change a setting](#change-a-postgres-setting), [When something breaks](#when-something-breaks) and [Restore](#restore-from-backups), on four simulated servers. [How](#how-the-commands-were-checked). |
+| **Never tried** | Real servers, a real power cut, installing a newer version, automatic alerts |
+
+Contents: [How it works](#how-it-works) · [Plan](#plan-the-servers) · [Set it up](#set-it-up) · [Connect an app](#connect-an-app) · [Look after it](#look-after-it) · [When something breaks](#when-something-breaks) · [Restore](#restore-from-backups) · [Before real use](#before-real-use)
+
+## How it works
+
+There are three database sites, A, B and C. Each has a full copy of the database. One of them is the **leader** and takes all writes. The other two are **standbys**, which follow it. Three storage servers keep the backups. This guide puts those at A, B and a fourth site, D, that has no database.
+
+```mermaid
+flowchart TB
+  apps["Apps at any site"]
+  subgraph A["Site A"]
+    pgA[("Database<br/>leader")]
+    stA["Backup storage"]
+  end
+  subgraph B["Site B"]
+    pgB[("Database<br/>standby")]
+    stB["Backup storage"]
+  end
+  subgraph C["Site C"]
+    pgC[("Database<br/>standby")]
+  end
+  subgraph D["Site D"]
+    stD["Backup storage"]
+  end
+  apps -->|"reads and writes"| pgA
+  pgA ==>|"every change"| pgB
+  pgA ==>|"every change"| pgC
+  pgA -.->|"backups, a full copy at each"| stA
+  pgA -.-> stB
+  pgA -.-> stD
+```
+
+### One package per server
+
+Every server runs the same container with one config file, and only the `SITE` line differs. A script called `pgha` starts the parts inside, restarts them if they stop, and reports on all of them. You normally deal only with `pgha`.
+
+| Part | Its job | Runs at |
+| :--- | :--- | :--- |
+| PostgreSQL 18 | The database, unmodified | A, B, C |
+| Patroni | Decides when a standby takes over, and carries it out | A, B, C |
+| etcd | The shared record of who leads. It needs two of the three sites to agree | A, B, C |
+| pgBackRest | Makes, encrypts and restores backups. Runs only when needed | A, B, C |
+| Garage | The backup storage, which speaks the S3 protocol | A, B, D |
+| Caddy | HTTPS in front of Garage | A, B, D |
+
+### What happens to a write
+
+1. The app sends the write to the leader, wherever the app is.
+2. The leader saves it and sends it to both standbys.
+3. As soon as **one** standby has it on disk too, the app is told that the commit succeeded.
+
+So a confirmed write is always at two sites, and losing any one site can't lose it. The price is one round trip between the leader and its nearest standby per commit. Apps at another site also pay a round trip to the leader for every statement, so the leader belongs where the busiest apps are.
+
+### What happens when the leader dies
+
+1. The other two sites hear nothing for 20 seconds.
+2. If both agree, the one with the most data becomes the leader. When they are level, a site in `LAST_RESORT` comes last.
+3. Apps reconnect and find the new leader. In the tests, writes stopped for about 20 to 30 seconds in most cases, and for up to a minute when a server went silent and the app had no timeout.
+4. When the old leader comes back, it becomes a standby by itself.
+
+Transactions that were open at that moment fail, and the app has to run them again. **The leader doesn't move back by itself.** [One command](#move-the-leader) does that.
+
+With only one database site left, there is no second site to confirm a write, so writes stop until another site is back. That is on purpose.
+
+### What the backups are for
+
+Standbys copy mistakes too: a wrong `DELETE` reaches all three sites within milliseconds. Backups let you go back to any moment of the last 14 days or more.
+
+- The leader sends its changes to the storage at least once a minute, takes a backup every day, and a full one every week.
+- Each storage server keeps a full copy, and any two of the three are enough to work.
+- Backups are encrypted before they leave the database server.
+
+## Plan the servers
+
+The layout is databases at A, B and C, and backups at A, B and D. It needs four Linux servers.
+
+| Server | Holds | Notes |
+| :--- | :--- | :--- |
+| A | Database and backups | The first leader. Put it where the busiest apps are |
+| B | Database and backups | Best close to A, since every commit waits for the nearest standby |
+| C | Database | Leads only when A and B can't, if listed in `LAST_RESORT` |
+| D | Backups | Needs no apps and no database |
+
+Each server needs:
+
+- **Linux on an x86-64 processor, with Docker.** The package isn't built for ARM.
+- **A fixed IP address** that the other servers can reach. Use addresses in the config file, not names.
+- **A synchronized clock** (NTP). A site whose clock is off by 15 seconds or more can be reported as not working.
+- **Disk space.** For the database: its own size, about 15 GB of room for waiting changes, and as much again as the database if you want to restore copies there. For backups: roughly three to four compressed full copies plus the daily changes, at *each* storage server. That is an estimate, not a measurement. Put the backups on their own disk, so that they can't fill the database's.
+
+### Open these ports
+
+| Port | Used by | Open to |
+| ---: | :--- | :--- |
+| 5432 | Postgres | All four servers, and the apps |
+| 2379, 2380 | etcd | All four servers |
+| 8008 | Patroni | All four servers |
+| 3900, 3901 | Backup storage | All four servers |
+
+Everything on these ports is encrypted and needs a key or a password. Still, let the firewall block all but the above.
+
+`ALLOW` in the config file is a second check, by Postgres itself. It takes one or more address ranges with spaces between them, and every database server and app must be in one of them.
+
+## Set it up
+
+### 1. Build the package, once
+
+On any x86-64 computer with Docker and internet access, in a clone of this repository:
+
+```bash
+docker build -t pgha:1 prototypes/patroni/node
+docker save pgha:1 | gzip > pgha-1.tar.gz
+```
+
+Copy `pgha-1.tar.gz` to all four servers. Build it once and use that same file everywhere, since a later build can pick up a newer PostgreSQL 18 release.
+
+### 2. Make the keys, once
+
+```bash
+docker run --rm --entrypoint pgha pgha:1 key
+```
+
+This prints a `CLUSTER_KEY`, which protects the connections between the sites, and a `BACKUP_KEY`, which encrypts the backups.
+
+> **Keep a copy of both keys away from these servers, such as in a password manager.** Without `BACKUP_KEY`, no backup can ever be read. It also can't be changed later. Anyone who has the keys can take over the database.
+
+### 3. Load the package at each server
+
+```bash
+docker load -i pgha-1.tar.gz
+```
+
+### 4. Write the config file at each server
+
+Save this as `/etc/pgha.conf`. **Only the `SITE` line differs between servers.** The addresses are examples.
+
+```bash
+SITE=a
+SITES="a@10.1.0.10 b@10.2.0.10 c@10.3.0.10"
+HOME=a
+LAST_RESORT="c"
+ALLOW="10.1.0.0/24 10.2.0.0/24 10.3.0.0/24"
+CLUSTER_KEY=<from step 2>
+BACKUP_KEY=<from step 2>
+STORAGE="a@10.1.0.10 b@10.2.0.10 d@10.4.0.10"
+BACKUP_KEEP_DAYS=14
+BACKUP_AT=02:00
+```
+
+| Setting | Meaning |
+| :--- | :--- |
+| `SITES` | The three database sites |
+| `HOME` | The site that creates the empty database the first time |
+| `LAST_RESORT` | Sites that should lead only when no other can |
+| `ALLOW` | The address ranges from which servers and apps may connect to Postgres. A single address works too |
+| `STORAGE` | The three sites that keep the backups. A site that is also in `SITES` needs the same address in both |
+| `BACKUP_AT` | When the daily backup starts, in UTC |
+
+Then make it private, since it holds the keys:
+
+```bash
+chmod 600 /etc/pgha.conf
+```
+
+### 5. Start each server
+
+The same command everywhere, in any order:
+
+```bash
+docker run -d --name pgha --network host --init --restart unless-stopped \
+  --stop-timeout 60 --shm-size 1g --log-opt max-size=50m --log-opt max-file=5 \
+  -v /etc/pgha.conf:/etc/pgha.conf:ro \
+  -v /srv/pgha/db:/var/lib/postgresql \
+  -v /srv/pgha/backups:/var/lib/pgha-storage \
+  pgha:1
+```
+
+The database is then in `/srv/pgha/db` and the backups are in `/srv/pgha/backups`, so mount your disks there first. After a reboot, the container starts by itself.
+
+### 6. Check it
+
+At any server:
+
+```bash
+docker exec pgha pgha status
+```
+
+After about a minute it should look like this:
+
+```
+site a (10.1.0.10): leader, backup storage, disk 12% full
+site b (10.2.0.10): standby, up to date, backup storage, disk 12% full
+site c (10.3.0.10): standby, up to date, disk 9% full
+site d (10.4.0.10): backup storage, disk 4% full
+backups: can restore 2026-12-30 14:45:20 to 2026-12-30 14:45:21 UTC, last backup 2026-12-30 14:45:20
+all good
+```
+
+Until then it lists what isn't ready yet, such as storage that "is new and is being filled".
+
+### 7. Create a database for an app
+
+Only at the leader. The standbys copy it.
+
+```bash
+docker exec -it -u postgres pgha psql
+```
+
+```sql
+CREATE ROLE app LOGIN PASSWORD 'a long random password';
+CREATE DATABASE app OWNER app;
+```
+
+## Connect an app
+
+There is no proxy. The app lists all three servers, and its driver picks the one that accepts writes.
+
+First save the certificate with which apps check that they reach the right servers. Run this at any database server, and give the file to the apps. It isn't secret.
+
+```bash
+docker exec pgha pgha ca > ca.crt
+```
+
+SQLAlchemy with psycopg:
+
+```python
+engine = create_engine(
+    "postgresql+psycopg://app:PASSWORD@/app"
+    "?host=10.1.0.10:5432&host=10.2.0.10:5432&host=10.3.0.10:5432"
+    "&target_session_attrs=read-write&connect_timeout=2&tcp_user_timeout=5000"
+    "&sslmode=verify-full&sslrootcert=/path/to/ca.crt",
+    pool_pre_ping=True,
+)
+```
+
+What the unusual parts do:
+
+- **`target_session_attrs=read-write`** skips the standbys and finds the leader.
+- **`tcp_user_timeout=5000`** gives up on a silent server after 5 seconds. Without it, an app can hang long after a new leader is ready. With asyncpg, use `command_timeout` instead.
+- **`pool_pre_ping=True`** drops dead connections before they are used.
+
+Apps must be ready to run a failed transaction again. If the connection breaks during `COMMIT`, the app can't know whether the write was saved, so it should check before it repeats the write. [More on that](failure-modes.md#client-disconnects-or-cancels-during-commit).
+
+Alembic migrations use the same address and run once. They reach the standbys like any other change.
+
+## Look after it
+
+### Every day: is it healthy?
+
+```bash
+docker exec pgha pgha status
+```
+
+It works at any server and names the site and the part at fault. **There are no alerts yet, so nobody is told when something breaks.** Until there are, a scheduled job or an existing monitoring system can run this command: it ends with exit code 0 when all is good, and 1 when there is a problem. Run it at two sites, so that one of them can report the loss of the other.
+
+For details, every part writes to one log:
+
+```bash
+docker logs --since 1h pgha
+```
+
+### Move the leader
+
+```bash
+docker exec pgha pgha switch b
+```
+
+Writes pause for about 3 to 4 seconds, and open transactions fail. Use this before maintenance at the leader, or to bring the leader home after a failure.
+
+### Restart or reboot a server
+
+One server at a time:
+
+1. If it is the leader, move the leader away first.
+2. Reboot, or run `docker restart pgha`.
+3. Wait until `pgha status` says "all good" before you go on to the next server.
+
+Never stop two database sites at once, since writes stop then.
+
+### Install a newer version
+
+**Never tried with a different version.** The plan is to replace the container at one server after the other, in the order D, C, B, and A last, after moving the leader to B. The data stays on the disk:
+
+```bash
+docker load -i pgha-2.tar.gz
+docker stop pgha && docker rm pgha
+# then the start command from step 5, with pgha:2
+```
+
+Replacing containers this way worked with the same version. Try a new version on test servers first. A new major version, such as PostgreSQL 19, needs work on the bundle itself.
+
+### Change a Postgres setting
+
+Postgres starts with 256 MB of `shared_buffers` and 100 connections, which is small for a real server. A common starting point for `shared_buffers` is a quarter of the server's memory. Run at any database server:
+
+```bash
+docker exec -u postgres pgha patronictl -c /var/lib/postgresql/patroni.yml \
+  edit-config --force -s postgresql.parameters.shared_buffers=8GB -s postgresql.parameters.max_connections=200
+```
+
+This applies to all three sites. Some settings, like these two, also need a restart of Postgres. Do the standbys first and the leader last, and wait for "all good" in between:
+
+```bash
+docker exec -u postgres pgha patronictl -c /var/lib/postgresql/patroni.yml restart main c --force
+```
+
+### Change the config file
+
+Edit it at every server, then restart them one at a time as above. Not everything can be changed:
+
+| Setting | Can it be changed later? |
+| :--- | :--- |
+| `ALLOW` | Yes |
+| `LAST_RESORT`, `BACKUP_KEEP_DAYS`, `BACKUP_AT` | It should work the same way, but wasn't tested |
+| `CLUSTER_KEY` | Only by stopping all sites |
+| `BACKUP_KEY`, the names in `STORAGE` | No |
+| Addresses, or adding a site | Not tested |
+
+## When something breaks
+
+Start with `docker exec pgha pgha status` at any working server.
+
+| What happened | What the bundle does | What you do |
+| :--- | :--- | :--- |
+| The leader's server or site is down | Another site leads after about 20 to 30 seconds | Repair it. Then move the leader home if you like |
+| A standby is down | Writes go on with the other one. **One more loss stops writes** | Repair it soon |
+| One part stopped or froze | Restarts it if it stopped. A frozen one is only reported | If it stays frozen, `docker restart pgha` at that server |
+| A server is gone for good | Goes on without it | [Replace it](#replace-a-dead-server) |
+| The link between two sites is cut | Usually nothing changes, but apps that can't reach the leader can't write | Repair the link, or move the leader to a site that all can reach |
+| One storage site is down | Backups and restores go on | Repair it. It catches up by itself |
+| Two storage sites are down | The database goes on, and backups wait | Repair one soon. After 8 GB of waiting changes, the oldest are dropped, and some moments can't be restored |
+| Two database sites are down | Writes stop. Nothing confirmed is lost if they come back | Bring one back. If both are gone for good, **don't just start two empty replacements**. Follow [these steps](#if-two-database-servers-are-gone-for-good) |
+| Everything is gone except two storage sites | | [Rebuild from the backups](#rebuild-after-losing-every-database) |
+| Someone deleted or changed the wrong rows | Copies the mistake to all sites | [Bring back the rows](#bring-back-lost-rows) |
+| A disk is full | Reports it at 95%, or 90% for backup storage | Make room. Never delete files inside `/srv/pgha` by hand |
+
+### Replace a dead server
+
+Set up an empty server with the **same address and the same config file** as the dead one: install Docker, then do steps 3 to 5 of [Set it up](#set-it-up). There is nothing to do at the other servers.
+
+It copies the database and the backups by itself. With small test databases, that took about a minute; it takes longer with more data. Make sure that the old server can't come back with the same address.
+
+This works for one database server at a time.
+
+### If two database servers are gone for good
+
+Two empty replacements can't join the surviving server by themselves. When that was tried, nothing was lost, but the database stayed down. These steps worked, **once, on simulated servers**. The example has C as the survivor.
+
+1. Make sure that the two dead servers can't come back.
+2. At C, stop the bundle and save a copy of its database:
+
+   ```bash
+   docker stop pgha && docker rm pgha
+   cp -a /srv/pgha/db /srv/pgha/db-saved
+   ```
+
+3. Still at C, make it forget the old group of three. The database itself stays:
+
+   ```bash
+   rm -rf /srv/pgha/db/etcd /srv/pgha/db/generation
+   ```
+
+4. Set `HOME=c` in the config file at every site. **This matters:** the home site is the one whose database the others copy.
+5. Start C with the command from step 5 of [Set it up](#set-it-up), then set up the two new servers (steps 3 to 5).
+6. Check with `pgha status`, and look at the newest rows.
+
+If C was a standby, it can lack the very last writes that only the two lost servers had. The design protects against losing one site, not two.
+
+## Restore from backups
+
+A restore never touches the live database at first. It makes a **separate copy** next to it, which you can look at before you decide.
+
+### Bring back lost rows
+
+At the leader, with a moment just before the mistake. Times are in UTC:
+
+```bash
+docker exec pgha pgha copy "2026-12-31 14:05:00"
+```
+
+The copy runs on port 5433 of that server. Look at it:
+
+```bash
+docker exec -it -u postgres pgha psql -p 5433 -d app
+```
+
+Then bring over what is missing. This example copies rows of one table back into the live database:
+
+```bash
+docker exec -u postgres pgha sh -c '
+  psql -p 5433 -d app -c "COPY (SELECT * FROM orders WHERE id <= 300) TO STDOUT" |
+  psql -d app -c "COPY orders FROM STDIN"'
+```
+
+Remove the copy when you are done, since it takes as much disk space as the database:
+
+```bash
+docker exec pgha pgha drop-copy
+```
+
+`pgha backups` lists the backups and the moments that can be restored.
+
+### Put the whole database back
+
+If the entire database should return to an earlier moment, make a copy as above, check it, and then:
+
+```bash
+docker exec pgha pgha use-copy --yes
+```
+
+**This replaces the database at every site and disconnects all apps.** Changes made since that moment are then only in the backups, and `pgha` prints the command with which you can still look at them.
+
+### Rebuild after losing every database
+
+At least two storage servers and the config file with `BACKUP_KEY` must have survived.
+
+1. Set up new, empty database servers with the same config file (steps 3 to 5). Leave the surviving storage in place.
+2. `pgha status` says "BACKUP_TO holds the backups of another database". That is expected.
+3. At site A, run `docker exec pgha pgha copy latest`, look at the copy, and then run `docker exec pgha pgha use-copy --yes`.
+
+In the test, all three sites were whole again about two minutes after the loss, with a small database.
+
+**Practice this.** Restore a copy once a month and look at it. A backup that nobody has restored is only a hope.
+
+## Before real use
+
+**Still to be built or tested:**
+
+- [ ] Alerts when a site, a backup or a failover needs attention
+- [ ] A real app going through leader failures
+- [ ] A trial on real servers with test data, including a real power cut
+- [ ] Installing a newer version, including Garage
+- [ ] Recovering from the loss of two database sites with one command instead of six steps
+- [ ] A watchdog, which restarts a server whose Patroni has frozen
+- [ ] Changing `CLUSTER_KEY` without stopping all sites
+
+**To be decided:**
+
+- [ ] Which servers to use
+- [ ] Where alerts go, and who acts on them
+- [ ] Who keeps the copy of the keys
+
+## How the commands were checked
+
+On 2026-12-30, the commands above ran on four simulated servers, each with its own address, one config file and empty directories. The database, the storage and the first backup were ready 57 seconds after the start. An app connected with the SQLAlchemy settings above, 300 deleted rows came back from a copy, every container was replaced one after the other, and an emptied site B was whole again after 46 seconds. After all three databases were deleted, everything was back from the backups in 80 seconds. After two were deleted, the third one kept every row and the others copied it.
+
+What differed from this guide:
+
+- The servers were containers with a network of their own in place of `--network host`. With `--network host`, only a start was tried.
+- The package couldn't be built there from its Dockerfile, so a stand-in with the same Patroni, etcd, Garage and Caddy versions was used, but with PostgreSQL 18.7 and pgBackRest 2.58.0 from Ubuntu. Saving and loading the package wasn't tried.
+- The machine had no IPv6. Garage crashed there at first, which is fixed: the bundle uses only IPv4 now.
+
+The numbers behind this guide: [failover](patroni-results.md), [encryption and backups](patroni-security-and-backups.md), [backup storage](garage-backups.md).

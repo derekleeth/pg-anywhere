@@ -4,8 +4,8 @@ SITES="a@192.0.2.11 b@192.0.2.12 c@192.0.2.13"
 # The site that creates the database the first time, and sites that should lead only when no other can.
 HOME=a
 LAST_RESORT="c"
-# From where servers and apps may connect to Postgres.
-ALLOW=192.0.2.0/24
+# From where servers and apps may connect to Postgres: one or more address ranges, with spaces between them.
+ALLOW="192.0.2.0/24"
 # `pgha key` prints both keys.
 CLUSTER_KEY=
 BACKUP_KEY=
