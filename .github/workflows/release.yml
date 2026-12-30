@@ -68,5 +68,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "it is published already, such as by hand"; exit 0; fi
           sed "s/@VERSION@/$VERSION/g" $R/notes.md >notes.md
           gh release create "v$VERSION" --verify-tag --prerelease --title "pg-anywhere $VERSION" --notes-file notes.md files/*
