@@ -1,0 +1,20 @@
+leader after: a; whole again after the empty server started: 20 s
+site a (10.77.100.11): leader, backup storage, disk 15% full
+site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+site c (10.77.100.13): standby, up to date, disk 15% full
+site d (10.77.100.14): backup storage, disk 15% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:49:50 UTC, last backup 2026-12-30 16:20:23
+all good
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+164846-replace-a.csv,asyncpg,7936,0,0,0,0,0,18.4,0.11
+164846-replace-a.csv,psycopg,8060,0,0,0,0,0,18.1,0.11
+164846-replace-a.csv,psycopg2,8261,0,0,0,0,0,17.7,0.11
+164846-replace-a.csv,sa-asyncpg,7134,0,0,0,0,0,20.2,0.11
+164846-replace-a.csv,sa-psycopg,7810,0,0,0,0,0,18.7,0.11
+164846-replace-b.csv,asyncpg,2452,0,0,0,0,0,60.5,0.17
+164846-replace-b.csv,psycopg,2464,0,0,0,0,0,60.2,0.17
+164846-replace-b.csv,psycopg2,2472,0,0,0,0,0,60.0,0.16
+164846-replace-b.csv,sa-asyncpg,1134,0,0,0,0,0,119.1,0.41
+164846-replace-b.csv,sa-psycopg,1977,0,0,0,0,0,75.0,0.30
+total lost: 0

@@ -1,5 +1,5 @@
 == login, leader a
-a new app could log in after 5 s
+a new app could log in after 2 s
 PASS: its password is checked (yes)
 PASS: another app's database is refused (yes)
 PASS: the superuser is refused (yes)

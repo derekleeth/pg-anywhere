@@ -1,24 +1,26 @@
 ## 6. Wrong key in C's config file
 at a:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
   site c (10.77.100.13): not working
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:21:39 UTC, last backup 2026-12-30 06:17:01
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:54:47 UTC, last backup 2026-12-30 16:20:23
   PROBLEMS:
     site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
 at b:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
   site c (10.77.100.13): not working
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:21:39 UTC, last backup 2026-12-30 06:17:01
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:54:47 UTC, last backup 2026-12-30 16:20:23
   PROBLEMS:
     site c: CLUSTER_KEY in its /etc/pgha.conf differs from the other sites
   site a (10.77.100.11): not working, backup storage
   site b (10.77.100.12): not working, backup storage
   site c (10.77.100.13): not working
-  site d (10.77.100.14): backup storage
+  site d (10.77.100.14): backup storage, not working
   PROBLEMS:
     etcd has no majority: at least two sites are down or cut off, so no writes are accepted
     site c: CLUSTER_KEY in /etc/pgha.conf differs from the other sites

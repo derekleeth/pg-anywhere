@@ -1,17 +1,19 @@
 ## 2. etcd frozen at C
 at a:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:18:02 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:50:50 UTC, last backup 2026-12-30 16:20:23
   PROBLEMS:
     site c: etcd is stopped or frozen
 at b:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 17% full
-  site b (10.77.100.12): leader, backup storage, disk 17% full
-  site c (10.77.100.13): standby, up to date, disk 17% full
-  site d (10.77.100.14): backup storage, disk 17% full
-  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:18:02 UTC, last backup 2026-12-30 06:17:01
+  site a (10.77.100.11): leader, backup storage, disk 15% full
+  site b (10.77.100.12): standby, up to date, backup storage, disk 15% full
+  site c (10.77.100.13): standby, up to date, disk 15% full
+  site d (10.77.100.14): backup storage, disk 15% full
+  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+  backups: can restore 2026-12-30 16:20:23 to 2026-12-30 16:51:50 UTC, last backup 2026-12-30 16:20:23
   PROBLEMS:
     site c: etcd is stopped or frozen

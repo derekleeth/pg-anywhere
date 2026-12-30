@@ -1,6 +1,6 @@
 == many, leader a
 max_connections: 100
-port 5432: 500 connections wanted, 73 worked, 1095 commits, p50 2 ms, p99 57 ms; errors: {'remaining connection slots are reserved for roles with the SUPERUSER attribute': 100, 'sorry, too many clients already': 327}
-  the most database connections by apps at the leader: 89
-port 6432: 500 connections wanted, 500 worked, 7488 commits, p50 2 ms, p99 72 ms; errors: none
-  the most database connections by apps at the leader: 17
+port 5432: 500 connections wanted, 89 worked, 1335 commits, p50 20 ms, p99 126 ms; errors: {'remaining connection slots are reserved for roles with the SUPERUSER attribute': 42, 'sorry, too many clients already': 369}
+  the most database connections by apps at the leader: 95
+port 6432: 500 connections wanted, 500 worked, 7367 commits, p50 19 ms, p99 166 ms; errors: none
+  the most database connections by apps at the leader: 29
