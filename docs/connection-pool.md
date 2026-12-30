@@ -1,6 +1,6 @@
 # Connection pool results
 
-**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 38 failure runs, 17 of them on the laptop. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
+**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 40 failure runs, 19 of them on the laptop. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
 
 Tested on 2026-12-30 with PgDog 0.1.69, PostgreSQL 18, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13 and asyncpg 0.32.0. **Two setups:** the real bundle on one laptop with simulated distances between the sites (*laptop*), and the same program versions on one cloud server without distances (*cloud*). No real servers yet.
 
@@ -24,7 +24,7 @@ Five drivers wrote from apps at A (the leader) and B. Every confirmed write was 
 
 | What failed | Pool, laptop | Directly, laptop | Pool, cloud |
 | :--- | :--- | :--- | :--- |
-| The leader's server is killed or stays dead | 21 to 31; asyncpg at A 39 to 55 | 24; asyncpg at A 49 | 15 to 35; asyncpg at A up to 49 |
+| The leader's server is killed or stays dead | 21 to 31; asyncpg at A 37 to 55 | 24; asyncpg at A 49 | 15 to 35; asyncpg at A up to 49 |
 | The leader's server freezes, but its network still answers | asyncpg at B 22 to 26, the others 56 | asyncpg at B 22, the others 49 | asyncpg at B 20, the others 48 |
 | The database server at A is cut off: apps at B | 21 to 26 | 24; asyncpg 44 | 20 to 21 |
 | The same: apps at A, which still reach all servers | **50 to 62** | **23** | 48 |
@@ -89,7 +89,8 @@ It still passes all four checks, counted with the pool turned on.
 
 ## Limits
 
-- **Not run yet:** real servers. The last change to how a site's pool closes ran only in the cloud.
+- **Not run yet:** real servers.
+- **Most laptop runs used earlier versions of this code,** because fixes were made along the way. The final version, with the alerts, was built there from scratch. On it ran the alerts test, two failovers (link A to B cut, leader killed) and one restore. The security and troubleshooting tests, most failovers, the app and the storage tests weren't repeated on it.
 - **Reads from a standby can be old,** usually by less than a moment, but see [above](#the-shop-app). Read from the leader where that matters.
 - `LISTEN` and `NOTIFY` need port 5432. So does anything that must keep session state between transactions.
 - **Apps on a database server itself have to use port 6432** when the pool is on. Port 5432 asks them for a certificate, because the pool logs in from the same address.

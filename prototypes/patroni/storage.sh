@@ -87,6 +87,7 @@ case $t in
         grep -q 'status: ok' <<<"$a" && ok=$((ok + 1)) || { bad=$((bad + 1)); echo "at $y after $((SECONDS - s)) s: $(sed -n 2,4p <<<"$a" | xargs)"; }; done
     done; echo "reads while $x came back: $ok worked, $bad failed"; [ $bad = 0 ] || echo "FAIL: a storage site was used before it was ready"; clean_status 150 ;;
   replace)
+    [[ "$x" = [abd] ]] || { echo "which site? a, b or d"; exit 1; }
     o=$([ "$x" = a ] && echo b || echo a); lose "$x"; settled "$x"; L=; for i in $(seq 60); do leader >/dev/null && break; sleep 1; done
     # A request that Garage was sending to the dead server can hang for 5 minutes. A new server that comes sooner than that
     # is filled only afterwards (HASTE=1).

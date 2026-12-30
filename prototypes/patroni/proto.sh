@@ -61,6 +61,6 @@ case ${1:-help} in
   status) status_at a ;;
   reset) [ ! -f "$HERE/run/env" ] || dc down -v --remove-orphans -t 2 >/dev/null 2>&1; up ;;
   wipe) dc rm -sf pg-a pg-b pg-c >/dev/null 2>&1; docker volume rm pg-anywhere-pat_pg-a pg-anywhere-pat_pg-b pg-anywhere-pat_pg-c >/dev/null; up ;;
-  down) dc down -v --remove-orphans ;;
+  down) docker rm -f pg-anywhere-pat-inbox >/dev/null 2>&1 || true; dc down -v --remove-orphans ;; # the first is from alerts.sh
   *) sed -n '2,/^set/{/^set/d;s/^# \{0,1\}//;p;}' "$0" ;;
 esac
