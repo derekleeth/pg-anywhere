@@ -26,7 +26,7 @@ RUN dnf install -yq systemd podman iproute procps-ng tar gzip" ;;
 boot() {
   node_image "$1"
   docker run -d --name "vm-$1" --hostname "site-$1" --privileged --cgroupns private --network vms --ip "${IP[$1]}" --stop-signal SIGRTMIN+3 \
-    --tmpfs /run --tmpfs /tmp -v /var/lib/docker -v /var/lib/containers -v /srv -e container=docker "vm-$1" /sbin/init >/dev/null
+    --tmpfs /run --tmpfs /tmp -v /var/lib/docker -v /var/lib/containerd -v /var/lib/containers -v /srv -e container=docker "vm-$1" /sbin/init >/dev/null
 }
 install() { # server, package
   on "$1" mkdir -p /root/package; on "$1" tar xz -C /root/package <"$2"
