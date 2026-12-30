@@ -90,7 +90,7 @@ It still passes all four checks, counted with the pool turned on.
 ## Limits
 
 - **Not run yet:** real servers.
-- **Most laptop runs used earlier versions of this code,** because fixes were made along the way. The final version, with the alerts, was built there from scratch. On it ran the alerts test, two failovers (link A to B cut, leader killed) and one restore. The security and troubleshooting tests, most failovers, the app and the storage tests weren't repeated on it.
+- **Most laptop runs used earlier versions of this code,** because fixes were made along the way. A version with all fixes but one, and with the alerts, was built there from scratch. On it ran the alerts test, two failovers (link A to B cut, leader killed) and one restore. The last fix only adds a line to `pgha status` for a standby that stops receiving changes. After it, the troubleshooting faults 1 to 4, 6 and 12 were run again in the cloud, and the security test just before it. The app and storage tests weren't repeated.
 - **Reads from a standby can be old,** usually by less than a moment, but see [above](#the-shop-app). Read from the leader where that matters.
 - `LISTEN` and `NOTIFY` need port 5432. So does anything that must keep session state between transactions.
 - **Apps on a database server itself have to use port 6432** when the pool is on. Port 5432 asks them for a certificate, because the pool logs in from the same address.
