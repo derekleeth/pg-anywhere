@@ -14,6 +14,7 @@ bash proto.sh down     # remove the containers and their data
 | :--- | :--- |
 | `test.sh failover kill\|dead\|isolate\|uneven\|freeze\|hang\|cut` | One failure while apps write, then looks for every acknowledged row |
 | `test.sh steady 60` | No fault. `AB`, `AC` and `BC` set the round trips in ms at `proto.sh reset` |
+| `alerts.sh start`, then `alerts.sh switch\|leader\|cut\|two\|...` | Which alerts arrive in Slack and by email, using stand-ins for both. Needs `ALERTS=on` at `proto.sh up` or `reset` |
 | `test.sh replace`, `test.sh wal` | Replacing a dead site; how much WAL the leader keeps |
 | `switch.sh` | Moving the leader on purpose while apps write |
 | `security.sh` | Getting in without the key or a password |

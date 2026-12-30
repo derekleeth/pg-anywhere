@@ -1,0 +1,20 @@
+## sender (a problem must last 60 s)
+freezing pgha at d, the sender
+thawed after 161 s
+all good after 162 s
+--- after 80 s, Slack from site a
+    [test database] site d: pgha has stopped reporting
+    *PROBLEM*
+    - site d: pgha has stopped reporting (since 2026-12-30 18:17:26 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 18:18:26 UTC.
+--- after 80 s, email from site a: [test database] site d: pgha has stopped reporting
+--- after 283 s, Slack from site a
+    [test database] solved: site d: pgha has stopped reporting
+    *SOLVED*
+    - site d: pgha has stopped reporting (it lasted 2 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 18:21:49 UTC.
+--- after 283 s, email from site a: [test database] solved: site d: pgha has stopped reporting
+=== arrived: 2 in Slack, 2 emails

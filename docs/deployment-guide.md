@@ -8,7 +8,7 @@ How the [Patroni bundle](../prototypes/patroni/README.md) works, and how to set 
 | :--- | :--- |
 | **Tested** | Losing the leader (nothing acknowledged was lost in 78 leader failures), replacing a site, encryption, restoring backups, losing storage sites. All simulated on one laptop. |
 | **Tried once for this guide** | The commands in [Set it up](#set-it-up), [Change a setting](#change-a-postgres-setting), [When something breaks](#when-something-breaks) and [Restore](#restore-from-backups), on four simulated servers. [How](#how-the-commands-were-checked). |
-| **Never tried** | Real servers, a real power cut, installing a newer version, automatic alerts |
+| **Never tried** | Real servers, a real power cut, installing a newer version, alerts through the real Slack and a real mail server |
 
 Contents: [How it works](#how-it-works) · [Plan](#plan-the-servers) · [Set it up](#set-it-up) · [Connect an app](#connect-an-app) · [Look after it](#look-after-it) · [When something breaks](#when-something-breaks) · [Restore](#restore-from-backups) · [Before real use](#before-real-use)
 
@@ -203,13 +203,45 @@ site a (10.1.0.10): leader, backup storage, disk 12% full
 site b (10.2.0.10): standby, up to date, backup storage, disk 12% full
 site c (10.3.0.10): standby, up to date, disk 9% full
 site d (10.4.0.10): backup storage, disk 4% full
+alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
 backups: can restore 2026-12-30 14:45:20 to 2026-12-30 14:45:21 UTC, last backup 2026-12-30 14:45:20
 all good
 ```
 
 Until then it lists what isn't ready yet, such as storage that "is new and is being filled".
 
-### 7. Create a database for an app
+### 7. Turn on alerts
+
+The sites watch each other, and one of them sends a message to Slack, to email or to both when something needs attention. Add these lines to `/etc/pgha.conf`, the same at every server, and leave out what you don't use:
+
+```bash
+ALERT_NAME="orders database"
+ALERT_SLACK=https://hooks.slack.com/services/...
+ALERT_EMAIL="oncall@example.com team@example.com"
+ALERT_FROM=pgha@example.com
+ALERT_SMTP=smtp.example.com:587
+ALERT_SMTP_USER=pgha
+ALERT_SMTP_PASSWORD=<password>
+```
+
+| Setting | Meaning |
+| :--- | :--- |
+| `ALERT_NAME` | What the messages call this database, which helps when you have several |
+| `ALERT_SLACK` | The address of an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) for one channel. Create a Slack app, turn on incoming webhooks, and add one for the channel. Whoever has the address can post there, so treat it like a password |
+| `ALERT_EMAIL`, `ALERT_FROM` | Who gets the emails, and the sender. Without `ALERT_FROM`, the first address is also the sender |
+| `ALERT_SMTP` | Your mail server and its port, 587 or 465. An internal server that takes mail without encryption on port 25 works too |
+| `ALERT_SMTP_USER`, `ALERT_SMTP_PASSWORD` | Only if the mail server wants a login. The password is only sent encrypted, and only to a server with a valid certificate |
+| `ALERT_SMTP_CA` | Only if that certificate is from your own authority: the path of its certificate inside the container |
+
+**Every server must be able to reach Slack (`hooks.slack.com`, port 443) or the mail server**, since any of them may have to send the alert.
+
+If the servers run already, restart them [one at a time](#restart-or-reboot-a-server). Then send a test message from each one:
+
+```bash
+docker exec pgha pgha test-alert
+```
+
+### 8. Create a database for an app
 
 Only at the leader. The standbys copy it.
 
@@ -271,7 +303,18 @@ Alembic migrations use the same address and run once. They reach the standbys li
 docker exec pgha pgha status
 ```
 
-It works at any server and names the site and the part at fault. **There are no alerts yet, so nobody is told when something breaks.** Until there are, a scheduled job or an existing monitoring system can run this command: it ends with exit code 0 when all is good, and 1 when there is a problem. Run it at two sites, so that one of them can report the loss of the other.
+It works at any server and names the site and the part at fault. With [alerts](#7-turn-on-alerts) on, you don't have to look, because a message comes when:
+
+- `pgha status` has reported the same problem for a minute. That covers sites, their parts, links between sites, full disks, backups and the backup storage.
+- another site has become the leader, or Patroni froze at a site and the bundle dealt with it
+- a problem is solved. This one waits two minutes, in case it comes back.
+- a problem is still open a day later
+
+One site sends each message, and another takes over if it can't. Expect the message about a dead site one to three minutes after it died. A site that is cut off from the others, but not from Slack or the mail server, also sends a message of its own, because it can't know whether the others still work.
+
+Every hour, each site checks that it can still reach Slack and the mail server. If not, `pgha status` says so, and a message goes out the other way if you have set up both.
+
+**If nothing can send, nobody is told**, such as when all sites are down or the only mail server is. An existing monitoring system can cover that: let it run `pgha status`, which ends with exit code 0 when all is good and 1 when there is a problem.
 
 For details, every part writes to one log:
 
@@ -330,7 +373,7 @@ Edit it at every server, then restart them one at a time as above. Not everythin
 
 | Setting | Can it be changed later? |
 | :--- | :--- |
-| `ALLOW` | Yes |
+| `ALLOW`, the `ALERT` lines | Yes. While the `ALERT` lines differ between servers, `pgha status` says so |
 | `LAST_RESORT`, `BACKUP_KEEP_DAYS`, `BACKUP_AT` | It should work the same way, but wasn't tested |
 | `CLUSTER_KEY` | Only by stopping all sites |
 | `BACKUP_KEY`, the names in `STORAGE` | No |
@@ -446,7 +489,7 @@ In the test, all three sites were whole again about two minutes after the loss, 
 
 **Still to be built or tested:**
 
-- [ ] Alerts when a site, a backup or a failover needs attention
+- [ ] Alerts through your real Slack and mail server. They are built, but were only tested with stand-ins
 - [ ] One of the real apps going through leader failures. A [test app](app-test-results.md) has
 - [ ] A trial on real servers with test data, including a real power cut
 - [ ] Installing a newer version, including Garage
@@ -456,7 +499,7 @@ In the test, all three sites were whole again about two minutes after the loss, 
 **To be decided:**
 
 - [ ] Which servers to use
-- [ ] Where alerts go, and who acts on them
+- [ ] Which Slack channel and mail addresses get the alerts, and who acts on them
 - [ ] Who keeps the copy of the keys
 
 ## How the commands were checked
@@ -468,5 +511,7 @@ What differed from this guide:
 - The servers were containers with a network of their own in place of `--network host`. With `--network host`, only a start was tried.
 - The package couldn't be built there from its Dockerfile, so a stand-in with the same Patroni, etcd, Garage and Caddy versions was used, but with PostgreSQL 18.7 and pgBackRest 2.58.0 from Ubuntu. Saving and loading the package wasn't tried.
 - The machine had no IPv6. Garage crashed there at first, which is fixed: the bundle uses only IPv4 now.
+
+The alerts were tested the same day in the same way, with stand-ins for Slack and for a mail server that insists on encryption and a login. In 10 kinds of failure, one message per channel came when it began and one when it was over, except where new trouble was added or a cut-off site also spoke for itself. The first message came 77 to 105 seconds after the failure. It also arrived when only site D was left, when the site that sends was frozen, and when that site couldn't reach Slack or the mail server. [What arrived](../prototypes/patroni/results/alerts). Nothing has been sent through the real Slack or a real mail server yet.
 
 The numbers behind this guide: [failover](patroni-results.md), [encryption and backups](patroni-security-and-backups.md), [backup storage](garage-backups.md).

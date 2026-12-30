@@ -17,6 +17,19 @@ BACKUP_KEEP_DAYS=14
 # When the daily backup starts, in UTC.
 BACKUP_AT=02:00
 
+# Alerts, to Slack, to email or to both. `pgha test-alert` tries them. Without these lines, alerts are off.
+# What the messages call this database:
+# ALERT_NAME="orders database"
+# The address of an incoming webhook, which Slack gives you for one channel. Whoever has it can post there.
+# ALERT_SLACK=https://hooks.slack.com/services/...
+# One or more addresses, with spaces between them, and the mail server. Port 465 or 587; without a port it's 587.
+# ALERT_EMAIL="oncall@example.com"
+# ALERT_FROM=pgha@example.com
+# ALERT_SMTP=smtp.example.com:587
+# Only if the mail server wants a login:
+# ALERT_SMTP_USER=
+# ALERT_SMTP_PASSWORD=
+
 # Or, instead of STORAGE, an S3 service that you have already. It must survive the loss of these servers.
 # BACKUP_TO=s3://bucket/folder
 # BACKUP_S3_ENDPOINT=s3.example.com

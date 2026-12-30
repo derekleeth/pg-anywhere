@@ -1,0 +1,20 @@
+## last (a problem must last 60 s)
+killing: a b c
+starting again after 135 s
+all good after 149 s
+--- after 104 s, Slack from site d
+    [test database] site d can't reach any other site: either it is cut off and the others go on, or they are all down
+    *PROBLEM*
+    - site d can't reach any other site: either it is cut off and the others go on, or they are all down (since 2026-12-30 16:59:54 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 17:01:09 UTC.
+--- after 104 s, email from site d: [test database] site d can't reach any other site: either it is cut off and the others go on, or they are all down
+--- after 277 s, Slack from site b
+    [test database] solved: site d can't reach any other site: either it is cut off and the others go on, or they are all down
+    *SOLVED*
+    - site d can't reach any other site: either it is cut off and the others go on, or they are all down (it lasted 2 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site b at 2026-12-30 17:04:02 UTC.
+--- after 277 s, email from site b: [test database] solved: site d can't reach any other site: either it is cut off and the others go on, or they are all down
+=== arrived: 2 in Slack, 2 emails
