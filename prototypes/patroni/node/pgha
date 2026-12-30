@@ -1318,7 +1318,15 @@ def copy(moment, timeline=None):
     print("copying from the backups", flush=True)
     os.makedirs(COPY, mode=0o700)
     shutil.chown(COPY, "postgres", "postgres")
-    pgbackrest("restore", "--pg1-path=" + COPY, "--archive-mode=off", *args)
+    for tries in range(20):
+        try:
+            pgbackrest("restore", "--pg1-path=" + COPY, "--archive-mode=off", *args)
+            break
+        except RuntimeError as e:
+            # In a new empty cluster the leader keeps trying to set up its backups, and that takes the same lock for a moment.
+            if "acquire lock" not in str(e) or tries == 19:
+                raise
+            time.sleep(3)
     print("replaying changes up to that moment", flush=True)
     # The copy must never archive, follow a leader or wait for a standby.
     opts = "-c port=5433 -c archive_mode=off -c synchronous_standby_names= -c primary_conninfo= -c primary_slot_name= -c cluster_name=copy"
