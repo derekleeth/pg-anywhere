@@ -1,0 +1,13 @@
+status at the end of the fault:
+site a (10.77.100.11): not working, backup storage
+site b (10.77.100.12): leader, backup storage, disk 15% full
+site c (10.77.100.13): not working
+site d (10.77.100.14): backup storage, not working
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+backups: none yet
+PROBLEMS:
+  site a: nothing there answers; the server is down, frozen or cut off from every site
+  site c: pgha has stopped reporting
+  backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
+  site d: pgha has stopped reporting

@@ -1,0 +1,11 @@
+status at the end of the fault:
+site a (10.77.100.11): standby, up to date, backup storage, disk 15% full
+site b (10.77.100.12): not working, backup storage
+site c (10.77.100.13): leader, disk 15% full
+site d (10.77.100.14): backup storage, disk 15% full
+connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
+alerts: off; set ALERT_SLACK or ALERT_EMAIL to turn them on
+backups: none yet
+PROBLEMS:
+  site b: nothing there answers; the server is down, frozen or cut off from every site
+  backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down

@@ -1,0 +1,12 @@
+case: load 64; leader before: b, after: b; whole again: after 5 s
+Postgres at b kept running
+site a: Patroni froze at 2026-12-30 20:31:24 UTC and was started again; Postgres kept running
+site b: Patroni froze at 2026-12-30 20:29:06 UTC and was started again; Postgres was stopped, so that another site could take over safely
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+204220-guard-load64-a.csv,asyncpg,678,0,0,0,0,0,77.0,0.20
+204220-guard-load64-a.csv,psycopg,677,0,0,0,0,0,76.5,0.22
+204220-guard-load64-a.csv,sa-psycopg,556,0,0,0,0,0,93.6,0.33
+204220-guard-load64-b.csv,asyncpg,1718,0,0,0,0,0,24.3,0.23
+204220-guard-load64-b.csv,psycopg,1754,0,0,0,0,0,23.5,0.21
+204220-guard-load64-b.csv,sa-psycopg,1683,0,0,0,0,0,25.1,0.17
+total lost: 0
