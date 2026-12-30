@@ -1,0 +1,34 @@
+## cut (a problem must last 60 s)
+cutting off site a, the leader; it still reaches Slack and mail
+healing after 135 s
+all good after 153 s
+--- after 83 s, Slack from site a
+    [test database] site a can't reach any other site: either it is cut off and the others go on, or they are all down
+    *PROBLEM*
+    - site a can't reach any other site: either it is cut off and the others go on, or they are all down (since 2026-12-30 16:49:33 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 16:50:44 UTC.
+--- after 83 s, email from site a: [test database] site a can't reach any other site: either it is cut off and the others go on, or they are all down
+--- after 103 s, Slack from site b
+    [test database] site a: nothing there answers; the server is down, frozen or cut off from every site, and 2 more
+    *PROBLEMS*
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 16:49:58 UTC)
+    - backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900 (since 2026-12-30 16:50:20 UTC)
+    - backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 16:49:58 UTC)
+    *CHANGED*
+    - site b is the leader now, instead of site a
+    For the current state, run `pgha status` at any working server.
+    Sent by site b at 2026-12-30 16:51:04 UTC.
+--- after 103 s, email from site b: [test database] site a: nothing there answers; the server is down, frozen or cut off from every site, and 2 more
+--- after 247 s, Slack from site b
+    [test database] solved: site a can't reach any other site: either it is cut off and the others go on, or they are all down, and 3 more
+    *SOLVED*
+    - site a can't reach any other site: either it is cut off and the others go on, or they are all down (it lasted 2 min)
+    - backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down (it lasted 2 min)
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    - backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900 (it lasted 1 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site b at 2026-12-30 16:53:28 UTC.
+--- after 248 s, email from site b: [test database] solved: site a can't reach any other site: either it is cut off and the others go on, or they are all down, and 3 more
+=== arrived: 3 in Slack, 3 emails

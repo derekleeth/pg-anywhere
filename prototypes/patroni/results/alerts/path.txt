@@ -1,0 +1,32 @@
+## path (a problem must last 60 s)
+c, the sender, reaches neither Slack nor mail, and site a dies
+both back after 136 s
+all good after 206 s
+--- after 96 s, Slack from site b
+    [test database] site a: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+    *PROBLEMS*
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (since 2026-12-30 17:33:10 UTC)
+    - backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 17:33:10 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 17:34:26 UTC.
+--- after 96 s, email from site b: [test database] site a: nothing there answers; the server is down, frozen or cut off from every site, and 1 more
+--- after 203 s, Slack from site c
+    [test database] alerts: Slack can't be sent from site c: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081), and 1 more
+    *PROBLEMS*
+    - alerts: Slack can't be sent from site c: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081) (since 2026-12-30 17:35:13 UTC)
+    - alerts: email can't be sent from site c: Connection unexpectedly closed (since 2026-12-30 17:35:13 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 17:36:13 UTC.
+--- after 203 s, email from site c: [test database] alerts: Slack can't be sent from site c: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081), and 1 more
+--- after 263 s, Slack from site c
+    [test database] solved: backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down, and 3 more
+    *SOLVED*
+    - backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down (it lasted 2 min)
+    - site a: nothing there answers; the server is down, frozen or cut off from every site (it lasted 2 min)
+    - alerts: Slack can't be sent from site c: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081) (it lasted 1 min)
+    - alerts: email can't be sent from site c: Connection unexpectedly closed (it lasted 1 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site c at 2026-12-30 17:37:14 UTC.
+--- after 263 s, email from site c: [test database] solved: backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down, and 3 more
+=== arrived: 3 in Slack, 3 emails

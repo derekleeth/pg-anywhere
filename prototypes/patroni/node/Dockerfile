@@ -14,7 +14,7 @@ ARG PGDOG_SHA256=607a44d0a78a97ef84aaa2a36b12403fd5de53d2b93bde0dcdaf1b242b6efdf
 ADD --checksum=sha256:${PGDOG_SHA256} \
   https://github.com/pgdogdev/pgdog/releases/download/${PGDOG}/pgdog-${PGDOG}-x86_64-unknown-linux-gnu.tar.gz /tmp/pgdog.tgz
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends patroni=${PATRONI} pgbackrest=${PGBACKREST} python3-etcd python3-psycopg2 iproute2 iputils-ping procps && \
+  apt-get install -y --no-install-recommends patroni=${PATRONI} pgbackrest=${PGBACKREST} python3-etcd python3-psycopg2 ca-certificates iproute2 iputils-ping procps && \
   tar -xzf /tmp/etcd.tgz -C /usr/local/bin --strip-components=1 --no-same-owner --wildcards '*/etcd' '*/etcdctl' && \
   tar -xzf /tmp/pgdog.tgz -C /usr/local/bin --strip-components=1 --no-same-owner --wildcards '*/pgdog' && \
   rm -rf /var/lib/apt/lists/* /tmp/etcd.tgz /tmp/pgdog.tgz

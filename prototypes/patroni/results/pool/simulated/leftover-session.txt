@@ -1,0 +1,6 @@
+An app at A opens a read-only transaction directly at C and is then cut off from C. B leads and changes a table every few seconds.
+
+Before the fix: C showed the old row until the leftover session was ended after 27 to 31 s, with
+  FATAL:  terminating connection due to conflict with recovery
+  DETAIL:  User query might have needed to see row versions that must be removed.
+With tcp_keepalives_idle=10, interval=3, count=3 and tcp_user_timeout=20000: C showed new rows again after 18 to 22 s.

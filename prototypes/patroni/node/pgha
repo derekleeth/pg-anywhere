@@ -13,6 +13,8 @@ Postgres with Patroni, etcd and pgBackRest, and with POOL=on also PgDog, or Gara
     pgha drop-copy           remove that copy
     pgha use-copy --yes      replace the database at every site with that copy
 
+    pgha test-alert          send a test message from this site to Slack and email, as set up in the config file
+
     pgha key                 print new random keys for the config file
     pgha ca                  print the certificate with which apps can check that they reach the right servers
 
@@ -21,6 +23,7 @@ It reads /etc/pgha.conf and nothing else.
 import base64, collections, datetime, functools, hashlib, hmac, ipaddress, json, os, pwd, re, secrets, select, shutil, signal, socket, ssl, subprocess, sys, tempfile
 import threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
+import smtplib, email.message as email_message, email.utils as email_utils
 
 if sys.argv[1:] == ["key"]:
     print("CLUSTER_KEY=" + secrets.token_hex(32) + "\nBACKUP_KEY=" + secrets.token_hex(32))
@@ -150,8 +153,9 @@ def etcd(path, body, timeout=2):
 b64 = lambda s: base64.b64encode(s.encode()).decode()
 
 
-def get(key, prefix=False):
-    body = {"key": b64(key)}
+def get(key, prefix=False, serializable=False):
+    """With serializable, any one etcd answers with what it knows, also without a majority."""
+    body = {"key": b64(key), "serializable": serializable}
     if prefix:
         body["range_end"] = b64(key[:-1] + chr(ord(key[-1]) + 1))
     return {base64.b64decode(kv["key"]).decode(): base64.b64decode(kv["value"]).decode()
@@ -374,16 +378,35 @@ def keep_pool(procs, start, command):
         time.sleep(5)
 
 
+leader_lost = {}  # the leader that this site can't reach, and since when
+
+
 def others_do_better():
     """Whether PgDog at another site reaches the leader, and this one can't."""
-    try:
-        leader = get("/patroni/main/leader").get("/patroni/main/leader")
-        reports = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True).items()}
-    except Exception:  # Cut off from the majority. The others may be down, so stay open for reads.
+    body = {"key": b64("/pgha/site/"), "range_end": b64("/pgha/site0"), "serializable": True}
+
+    def ask(site):  # each etcd by itself: with a cut link, this site's own can be the one that knows nothing new
+        try:
+            return http(f"https://{SITES[site]}:2379/v3/kv/range", body).get("kvs", [])
+        except Exception:
+            return []
+    others = [s for s in SITES if s != ME]
+    with ThreadPoolExecutor(len(SITES)) as pool:
+        reports = [json.loads(base64.b64decode(kv["value"])) for kvs in pool.map(ask, others) for kv in kvs
+                   if base64.b64decode(kv["key"]).decode().rsplit("/", 1)[1] in others]
+    claims = [r for r in reports if time.time() - r["t"] < 10 and r.get("pool", {}).get("leader") in others]
+    if not claims:  # Perhaps no site reaches a leader, or this one is cut off from all others. Stay open for reads.
+        leader_lost.clear()
         return False
-    if leader not in SITES or leader == ME or subprocess.run([BIN + "/pg_isready", "-q", "-t", "2", "-h", SITES[leader]]).returncode in (0, 1):
+    leader = max(claims, key=lambda r: r["t"])["pool"]["leader"]
+    if subprocess.run([BIN + "/pg_isready", "-q", "-t", "2", "-h", SITES[leader]]).returncode in (0, 1):
+        leader_lost.clear()
         return False
-    return any(s != ME and time.time() - r["t"] < 10 and r.get("pool", {}).get("leader") == leader for s, r in reports.items())
+    if leader not in leader_lost:
+        leader_lost.clear()
+        leader_lost[leader] = time.time()
+    # Only what another site saw after this one lost the leader counts. Before that, the leader may just have died.
+    return any(r["t"] > leader_lost[leader] + 2 and r["pool"]["leader"] == leader and r["sees"][leader].get("Postgres") for r in claims)
 
 
 def close_pool(procs):
@@ -391,10 +414,14 @@ def close_pool(procs):
     while another site's reaches the leader, and the app goes there. restart_dead starts it again."""
     changes = 0
     while True:
-        time.sleep(2)
+        time.sleep(1)
         closed = bool(pool_state.get("closed"))
-        changes = changes + 1 if others_do_better() != closed else 0
-        if changes < 3:  # just after a failure, the reports of the others can still name a dead leader
+        try:
+            changes = changes + 1 if others_do_better() != closed else 0
+        except Exception as e:
+            print("pgha: connection pool:", str(e)[:200], flush=True)
+            continue
+        if changes < (3 if closed else 1):
             continue
         changes = 0
         pool_state["closed"] = not closed
@@ -484,7 +511,8 @@ def report():
             u = shutil.disk_usage(BASE)
             r = {"t": time.time(), "disk": round(100 * (u.total - u.free) / u.total),
                  "sees": dict(zip(SITES, pool.map(answers, SITES))), "stores": dict(store_state),
-                 "backup_key": derive("check 1", "BACKUP_KEY")[:6].hex() if BACKUPS else None}
+                 "backup_key": derive("check 1", "BACKUP_KEY")[:6].hex() if BACKUPS else None,
+                 "alerts": {"settings": alert_settings(), "errors": {c: e for c, e in channel_error.items() if e}}}
             if ME in STORAGE:
                 u = shutil.disk_usage(STORE)
                 r.update(storage_disk=round(100 * (u.total - u.free) / u.total), storage=dict(storage_state))
@@ -734,6 +762,9 @@ def run():
         for n, cmd in commands.items():
             start(n, cmd)
         threading.Thread(target=keep_storage, daemon=True).start()
+    if CHANNELS:
+        threading.Thread(target=watch_channels, daemon=True).start()
+        threading.Thread(target=alerts, daemon=True).start()
     if ME not in SITES:  # only storage here
         threading.Thread(target=report, daemon=True).start()
         threading.Thread(target=watch_stores, daemon=True).start()
@@ -1061,8 +1092,11 @@ exit 1
 
 
 def pgbackrest(*args, timeout=None):
-    p = subprocess.run(["gosu", "postgres", "pgbackrest", "--config=" + BR_CONF, "--stanza=main", *args],
-                       capture_output=True, text=True, timeout=timeout)
+    try:
+        p = subprocess.run(["gosu", "postgres", "pgbackrest", "--config=" + BR_CONF, "--stanza=main", *args],
+                           capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"no answer from the storage at {conf.get('BACKUP_S3_ENDPOINT') or conf['BACKUP_TO']} within {timeout} s")
     if p.returncode:
         out = p.stdout + p.stderr
         for sign, meaning in (("403 (Forbidden)", "the storage refuses " + ("the key made from BACKUP_KEY" if STORAGE else "BACKUP_S3_KEY and BACKUP_S3_SECRET")),
@@ -1403,15 +1437,309 @@ def use_copy():
     print("done; the other sites are copying it now." + (f" To look at what was replaced: pgha copy latest {old}" if same else ""))
 
 
+# ---- alerts ----
+# Every site keeps an eye on what `pgha status` would say, since a dead site can't report itself. Through etcd, one of
+# them is chosen to write the messages and one to send them, usually the same. If it dies, another takes over, and if it
+# can't reach Slack or the mail server, another tries. What was told is in etcd too, so nobody tells it twice.
+#
+# Without a majority of etcd, the sites can't agree on anything. Then the first one in the config file that still works
+# sends, as far as the others can see.
+
+CHANNELS = [c for c, keys in (("Slack", ("ALERT_SLACK",)), ("email", ("ALERT_EMAIL", "ALERT_SMTP"))) if any(conf.get(k) for k in keys)]
+WAIT = int(conf.get("ALERT_AFTER", 60))  # seconds that a problem must last; most failovers and restarts are over by then
+JOINED = (BASE if ME in SITES else STORE) + "/joined"  # exists once this site has been part of a working cluster
+channel_error, check_at = {}, {}
+
+
+def alert_settings():
+    """A fingerprint, to find sites whose settings differ. None when alerts are off."""
+    s = sorted((k, v) for k, v in conf.items() if k.startswith("ALERT_") and v)
+    return derive("alerts " + json.dumps(s))[:6].hex() if CHANNELS else None
+
+
+def slack(text):
+    """Without a text, this only tests the address: Slack then answers that the text is missing."""
+    if not conf["ALERT_SLACK"].startswith("https://"):
+        raise RuntimeError("ALERT_SLACK must be a webhook address that starts with https://")
+    text = text and re.sub(r"(?m)^([A-Z ]+)$", r"*\1*", text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    data = json.dumps({"text": text} if text else {}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request(conf["ALERT_SLACK"], data, {"Content-Type": "application/json"}), timeout=15,
+                               context=ssl.create_default_context()).close()
+    except urllib.error.HTTPError as e:
+        answer = e.read(100).decode(errors="replace").strip()
+        if text or answer not in ("no_text", "invalid_payload"):
+            raise RuntimeError(f"Slack answers {e.code} {answer}")
+
+
+def email(subject, text):
+    """Without a text, this only asks the mail server whether it would accept a message."""
+    for k in ("ALERT_EMAIL", "ALERT_SMTP"):
+        if not conf.get(k):
+            raise RuntimeError(k + " is missing in /etc/pgha.conf")
+    host, _, port = conf["ALERT_SMTP"].partition(":")
+    to, user = conf["ALERT_EMAIL"].split(), conf.get("ALERT_SMTP_USER")
+    sender = conf.get("ALERT_FROM") or to[0]
+    c = ssl.create_default_context(cafile=conf.get("ALERT_SMTP_CA") or None)
+    if not user and not conf.get("ALERT_SMTP_CA"):  # no password to protect, and internal mail servers often have a certificate of their own
+        c.check_hostname, c.verify_mode = False, ssl.CERT_NONE
+    direct = port == "465"
+    with smtplib.SMTP_SSL(host, 465, timeout=15, context=c) if direct else smtplib.SMTP(host, int(port or 587), timeout=15) as s:
+        s.ehlo()
+        if not direct and s.has_extn("starttls"):
+            s.starttls(context=c)
+            s.ehlo()
+        elif not direct and user:
+            raise RuntimeError("the mail server offers no encryption, so the password wasn't sent")
+        if user:
+            s.login(user, conf.get("ALERT_SMTP_PASSWORD", ""))
+        if not text:
+            for code, answer in [s.mail(sender)] + [s.rcpt(a) for a in to]:
+                if code >= 400:
+                    raise RuntimeError(f"the mail server answers {code} {answer.decode(errors='replace')}")
+            s.rset()
+            return
+        m = email_message.EmailMessage()
+        m["Subject"], m["From"], m["To"], m["Date"] = subject, sender, ", ".join(to), email_utils.formatdate()
+        m["Message-ID"], m["Auto-Submitted"] = email_utils.make_msgid(domain=sender.rpartition("@")[2].strip(">") or "pgha"), "auto-generated"
+        m.set_content(text)
+        for a, (code, answer) in s.send_message(m).items():  # the others got it, so it isn't sent again
+            print(f"pgha: alerts: the mail server refused {a}: {code}", flush=True)
+
+
+def send(channel, subject=None, text=None):
+    """Returns what went wrong, or None. Without a text, nothing is sent and only the way there is tested."""
+    try:
+        slack(text and subject + "\n\n" + text) if channel == "Slack" else email(subject, text)
+    except Exception as e:
+        if isinstance(e, smtplib.SMTPResponseException):
+            e = f"the mail server answers {e.smtp_code} {e.smtp_error.decode(errors='replace') if isinstance(e.smtp_error, bytes) else e.smtp_error}"
+        why = getattr(e, "reason", None) or getattr(e, "strerror", None) or str(e) or type(e).__name__
+        return re.sub(r"\s+", " ", str(why))[:200]
+
+
+def watch_channels():
+    """Tests the way to Slack and to the mail server every hour, so that `pgha status` knows before an alert is lost."""
+    fails = collections.Counter()
+    while True:
+        for c in CHANNELS:
+            if time.time() >= check_at.get(c, 0):
+                error = send(c)
+                fails[c] = fails[c] + 1 if error else 0
+                check_at[c] = time.time() + (3600 if not error else 30 if fails[c] == 1 else 300)
+                if fails[c] != 1:  # one bad try can be chance
+                    channel_error[c] = error
+        time.sleep(5)
+
+
+def problem_key(p):
+    """The same for the same problem, also when its numbers or details change."""
+    p = p.split("; last error")[0]
+    if p.startswith("backups:"):
+        return "backups"
+    p = re.sub(r"^(alerts: \w+ can't be sent).*", r"\1", p)
+    p = re.sub(r"(doesn't answer|filled from the other storage sites).*", r"\1", p)
+    return re.sub(r"\d+(?=%| MB)", "#", p)
+
+
+def chosen(job):
+    """Whether this site has the job now. The one that has it loses it 45 seconds after it was last here."""
+    key, me = "/pgha/alerter/" + job, b64(ME)
+    if get(key).get(key, ME) != ME:
+        return False
+    lease = etcd("lease/grant", {"TTL": 45})["ID"]
+    for only_if in ({"target": "CREATE", "create_revision": "0"}, {"target": "VALUE", "value": me}):
+        if etcd("kv/txn", {"compare": [{"key": b64(key), "result": "EQUAL", **only_if}],
+                           "success": [{"requestPut": {"key": b64(key), "value": me, "lease": lease}}]}).get("succeeded"):
+            return True
+    return False
+
+
+def write_message(new, moved=(), solved=(), still=(), all_good=False):
+    """Each list has texts. Returns the subject and the text."""
+    first = (new or moved or ["solved: " + s for s in solved] or ["still open: " + s for s in still])[0]
+    n = len(new or moved or solved or still) - 1
+    subject = f"[{conf.get('ALERT_NAME') or 'pgha'}] " + re.split(r" \((?:since|it lasted) ", first)[0][:150] + (f", and {n} more" if n else "")
+    parts = [("PROBLEM" + "S" * (len(new) > 1), new), ("CHANGED", moved), ("SOLVED", solved), ("STILL OPEN", still)]
+    text = "\n\n".join(title + "\n" + "\n".join("- " + t for t in texts) for title, texts in parts if texts)
+    if all_good:
+        text += "\n\nNothing else is wrong now."
+    return subject, text + f"\n\nFor the current state, run `pgha status` at any working server.\nSent by site {ME} at {utc(time.time())} UTC."
+
+
+def alerts():
+    seen, gone, told_here, outbox_here = {}, {}, {}, {}  # the last two are for as long as etcd has no majority
+    pause, next_try = {}, {}  # per channel, after a failure
+    said = None
+    while True:
+        time.sleep(10)
+        try:
+            alert_round(seen, gone, told_here, outbox_here, pause, next_try)
+            said = None
+        except Exception as e:
+            if str(e) != said:
+                said = str(e)
+                print("pgha: alerts:", said[:300], flush=True)
+
+
+def alert_round(seen, gone, told_here, outbox_here, pause, next_try):
+    problems, fresh, leaders, majority, here = look()
+    now = time.time()
+    order = list(SITES) + [s for s in STORAGE if s not in SITES]
+    works = lambda s: any(v is True for k, v in here[s].items() if k != "wrong key") if s in SITES else store_state.get(s) in (True, "alone")
+    first = True  # is this the first site that works?
+    if not majority:
+        if not os.path.exists(JOINED) or any(v.get("wrong key") for v in here.values()):
+            return  # still being set up, or the others see that this site has a wrong key
+        if not any(works(s) for s in order if s != ME):
+            problems = [f"site {ME} can't reach any other site: either it is cut off and the others go on, or they are all down"]
+        try:
+            old = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True, serializable=True).items()}
+        except Exception:
+            old = {}
+        can_send = lambda s: set(CHANNELS) - set((old.get(s, {}).get("alerts") or {}).get("errors", {}))
+        first = not any(works(s) and can_send(s) for s in order[:order.index(ME)])
+    items = {problem_key(p): p for p in problems}
+    leader = leaders[0] if len(leaders) == 1 else None
+    if leader:
+        items["leader " + leader] = None
+    for k in [k for k in seen if k not in items]:
+        del seen[k]
+    for k in items:
+        seen.setdefault(k, now)
+
+    if majority:
+        if not os.path.exists(JOINED) and get("/pgha/formed"):
+            open(JOINED, "w").close()
+        if told_here or outbox_here:  # from now on, whoever is chosen looks after these
+            etcd("kv/txn", {"success": [{"requestPut": {"key": b64(k), "value": b64(json.dumps(v))}} for k, v in {**told_here, **outbox_here}.items()]}, 5)
+            told_here.clear()
+            outbox_here.clear()
+        if chosen("write"):
+            froze = {s: r["froze"] for s, r in fresh.items() if r.get("froze")}
+            write_alerts(items, leader, froze, seen, gone, now)
+        else:
+            gone.clear()
+    else:
+        gone.clear()
+        if first:
+            try:
+                told = {k: json.loads(v) for k, v in get("/pgha/alert/", True, serializable=True).items()}
+            except Exception:
+                told = {}
+            changes = new_alerts(items, seen, {**told, **told_here}, now)
+            if changes:
+                told_here.update(changes)
+                add_to(outbox_here, *write_message([v["text"] + since(v) for v in changes.values()]))
+
+    for c in CHANNELS:
+        if now < next_try.get(c, 0) or not majority and not first:
+            continue
+        prefix = f"/pgha/outbox/{c}/"
+        waiting = get(prefix, True) if majority else {k: json.dumps(v) for k, v in outbox_here.items() if k.startswith(prefix)}
+        for k in sorted(waiting):
+            if majority and not chosen(c):
+                break
+            m = json.loads(waiting[k])
+            error = None if now - m["at"] > 86400 else send(c, m["subject"], m["text"])
+            if error:
+                print(f"pgha: alerts: {c} can't be sent from here: {error}", flush=True)
+                check_at[c] = 0
+                pause[c] = min(2 * pause.get(c, 30), 900)
+                next_try[c] = time.time() + pause[c]
+                if majority:  # another site tries it
+                    etcd("kv/deleterange", {"key": b64("/pgha/alerter/" + c)})
+                break
+            pause.pop(c, None)
+            channel_error[c] = None
+            if majority:
+                etcd("kv/deleterange", {"key": b64(k)})
+            else:
+                del outbox_here[k]
+
+
+since = lambda v: f" (since {utc(v['since'])} UTC)"
+
+
+def add_to(outbox, subject, text):
+    for c in CHANNELS:
+        outbox[f"/pgha/outbox/{c}/{time.time():.3f}-{ME}"] = {"at": time.time(), "subject": subject, "text": text}
+
+
+def new_alerts(items, seen, told, now):
+    """The problems to tell now, as {etcd key: record}. Together with one that has lasted long enough go those that began a
+    little later, since one fault often shows in several places."""
+    new = {"/pgha/alert/" + hashlib.sha256(k.encode()).hexdigest()[:16]: {"text": p, "since": seen[k], "told": now} for k, p in items.items() if p}
+    new = {k: v for k, v in new.items() if k not in told}
+    if not any(now - v["since"] >= WAIT for v in new.values()):
+        return {}
+    return {k: v for k, v in new.items() if now - v["since"] >= WAIT / 3}
+
+
+def write_alerts(items, leader, froze, seen, gone, now):
+    told = {k: json.loads(v) for k, v in get("/pgha/alert/", True).items()}
+    led = get("/pgha/alert-leader").get("/pgha/alert-leader")
+    puts, drops, moved, solved, still = {}, [], [], [], []
+    puts.update(new_alerts(items, seen, told, now))
+    new = [v["text"] + since(v) for v in puts.values()]
+    if leader and leader != led and (not led or new or now - seen["leader " + leader] >= WAIT):
+        if led:
+            moved.append(f"site {leader} is the leader now, instead of site {led}")
+        puts["/pgha/alert-leader"] = leader
+    known = get("/pgha/alert-froze/", True)
+    for s, f in froze.items():  # it can be over before a problem lasts long enough to be told
+        k = "/pgha/alert-froze/" + s
+        if known.get(k) != str(f["t"]) and (new or moved or now - f["t"] >= WAIT):
+            moved.append(f"site {s}: Patroni froze at {utc(f['t'])} UTC, and " + ("Postgres there was stopped to be safe" if f.get("stopped") else "a new one took over"))
+            puts[k] = str(f["t"])
+    current = {"/pgha/alert/" + hashlib.sha256(k.encode()).hexdigest()[:16] for k in items}
+    for k in list(gone):
+        if k in current or k not in told:
+            del gone[k]
+    for k in told:
+        if k not in current:
+            gone.setdefault(k, now)
+    # Longer than for a new problem, so that one that comes and goes doesn't cause a stream of messages.
+    if any(now - t >= 2 * WAIT for t in gone.values()):
+        for k in sorted([k for k, t in gone.items() if now - t >= WAIT / 3], key=lambda k: (told[k]["since"], told[k]["text"])):
+            hours, minutes = divmod(max(1, round((gone[k] - told[k]["since"]) / 60)), 60)
+            solved.append(f"{told[k]['text']} (it lasted {f'{hours} h ' if hours else ''}{minutes} min)")
+            drops.append(k)
+    open_ones = {k: v for k, v in told.items() if k not in gone}
+    remind = any(now - v["told"] >= 86400 for v in open_ones.values())
+    if new or moved or solved or remind:
+        still = [v["text"] + since(v) for v in open_ones.values()]
+        if remind:
+            puts.update({k: {**v, "told": now} for k, v in open_ones.items()})
+        add_to(puts, *write_message(new, moved, solved, still, not any(items.values())))
+    if puts or drops:
+        etcd("kv/txn", {"success": [{"requestPut": {"key": b64(k), "value": b64(v if isinstance(v, str) else json.dumps(v))}} for k, v in puts.items()]
+                        + [{"requestDeleteRange": {"key": b64(k)}} for k in drops]}, 5)
+
+
+def test_alert():
+    if not CHANNELS:
+        sys.exit("alerts are off; set ALERT_SLACK, or ALERT_EMAIL and ALERT_SMTP, in /etc/pgha.conf")
+    failed = False
+    for c in CHANNELS:
+        error = send(c, f"[{conf.get('ALERT_NAME') or 'pgha'}] test from site {ME}", "This is a test. Alerts from this site arrive here.")
+        print(f"{c}: " + (f"can't be sent: {error}" if error else "sent"))
+        failed |= bool(error)
+    sys.exit(failed)
+
+
 # ---- status ----
 
-def status():
-    now, problems, reports = time.time(), [], {}
+def look():
+    """What is wrong, as a list of texts, and what that is based on: the sites' fresh reports, the leaders, whether etcd has a
+    majority, and which parts of each site answer from here."""
+    now, problems, reports, majority = time.time(), [], {}, True
     with ThreadPoolExecutor(8) as pool:
         here = dict(zip(SITES, pool.map(answers, SITES)))
     try:
         reports = {k.rsplit("/", 1)[1]: json.loads(v) for k, v in get("/pgha/site/", True).items()}
     except Exception:
+        majority = False
         problems.append("etcd has no majority: at least two sites are down or cut off, so no writes are accepted")
     try:
         if get("/pgha/pause"):
@@ -1449,14 +1777,19 @@ def status():
             elif ok and not any(v.get(part, True) for v in ok):
                 problems.append(f"site {s}: {part} is stopped or frozen{why}")
         if not r:
-            problems.append(f"site {s}: pgha has stopped reporting")
+            if majority:  # without one, no site can store its report
+                problems.append(f"site {s}: pgha has stopped reporting")
             continue
         if r.get("disk", 0) >= 95:
             problems.append(f"site {s}: the disk is {r['disk']}% full")
         if ok and any(v["Postgres"] for v in ok) and not r.get("leader") and r.get("streaming") is False:
             problems.append(f"site {s}: its Postgres doesn't receive changes from the leader{why}")
     leaders = [s for s, r in fresh.items() if r.get("leader")]
-    if len(leaders) != 1:
+    try:  # the leader's report can be missing although it still leads
+        unheard = get("/patroni/main/leader").get("/patroni/main/leader")
+    except Exception:
+        unheard = None
+    if len(leaders) != 1 and (leaders or not unheard or unheard in fresh and "t" in fresh[unheard]):
         problems.append("no site is the leader" if not leaders else "more than one leader: " + ", ".join(leaders))
     for l in leaders:
         for s, lag in fresh[l].get("lag", {}).items():
@@ -1490,12 +1823,28 @@ def status():
         elif not all(seen.values()):
             problems.append(f"backup storage at site {x} ({a}): doesn't answer" + (
                 " to site " + ", ".join(s for s in seen if not seen[s]) if any(seen.values()) else "; the server, Garage or its HTTPS is down"))
+        if majority and x in STORAGE and x not in SITES and "t" not in fresh.get(x, {}) and any(seen.values()):
+            problems.append(f"site {x}: pgha has stopped reporting")
         if fresh.get(x, {}).get("storage_disk", 0) >= 90:
             problems.append(f"backup storage at site {x} ({a}): the disk is {fresh[x]['storage_disk']}% full")
     keys = collections.Counter(r["backup_key"] for r in fresh.values() if r.get("backup_key"))
     if len(keys) > 1:
         odd = [s for s, r in fresh.items() if r.get("backup_key") and r["backup_key"] != keys.most_common(1)[0][0]]
         problems.append(f"site {', '.join(odd)}: BACKUP_KEY in its /etc/pgha.conf differs from the other sites")
+    told_by = {s: r["alerts"] for s, r in fresh.items() if r.get("alerts")}
+    for c in ("Slack", "email"):
+        bad = {s: a["errors"][c] for s, a in told_by.items() if c in a["errors"]}
+        if bad:
+            problems.append(f"alerts: {c} can't be sent from site {', '.join(sorted(bad))}: {bad[min(bad)]}")
+    settings = collections.Counter(a["settings"] for a in told_by.values())
+    if len(settings) > 1:
+        odd = [s for s, a in told_by.items() if a["settings"] != settings.most_common(1)[0][0]]
+        problems.append(f"site {', '.join(sorted(odd))}: the ALERT settings in its /etc/pgha.conf differ from the other sites")
+    return problems, fresh, leaders, majority, here
+
+
+def status():
+    problems, fresh, leaders, *_ = look()
     for s in SITES:
         r = fresh.get(s, {})
         role = "leader" if r.get("leader") else "standby, up to date" if r.get("streaming") else "not working"
@@ -1508,6 +1857,7 @@ def status():
     if POOL and p:
         print(f"connection pool: port 6432 at each database site; {p['users']} app logins with up to {p['size']} database connections each per site"
               if p["users"] else "connection pool: no app can use it yet; it needs a role with a password that owns a database")
+    print("alerts: " + (" and ".join(CHANNELS) if CHANNELS else "off; set ALERT_SLACK or ALERT_EMAIL to turn them on"))
     b = next((fresh[l].get("backup") or {} for l in leaders), {})
     if not BACKUPS:
         print("backups: off; set STORAGE or BACKUP_TO to turn them on")
@@ -1545,6 +1895,8 @@ elif cmd == ["status"]:
     status()
 elif cmd[0] == "switch" and len(cmd) == 2 and cmd[1] in SITES:
     switch(cmd[1])
+elif cmd == ["test-alert"]:
+    test_alert()
 elif cmd == ["ca"]:
     with tempfile.TemporaryDirectory() as tmp:
         make_ca(tmp)

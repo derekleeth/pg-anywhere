@@ -1,0 +1,11 @@
+## switch (a problem must last 60 s)
+moving the leader from a to b
+--- after 68 s, Slack from site d
+    [test database] site b is the leader now, instead of site a
+    *CHANGED*
+    - site b is the leader now, instead of site a
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site d at 2026-12-30 16:43:51 UTC.
+--- after 68 s, email from site d: [test database] site b is the leader now, instead of site a
+=== arrived: 1 in Slack, 1 emails
