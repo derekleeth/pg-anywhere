@@ -1,15 +1,16 @@
 # Connection pool results
 
-**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 17 failure runs. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
+**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 29 failure runs, 12 of them on the laptop. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
 
-Tested on 2026-12-30 with PgDog 0.1.69, PostgreSQL 18, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13 and asyncpg 0.32.0. These results come from simulated servers without distances between the sites, and from a stand-in image with the same program versions on another Linux. The run with the real image and simulated distances isn't in here yet.
+Tested on 2026-12-30 with PgDog 0.1.69, PostgreSQL 18, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13 and asyncpg 0.32.0. **Two setups:** the real bundle on one laptop with simulated distances between the sites (*laptop*), and the same program versions on one cloud server without distances (*cloud*). No real servers yet.
 
 ## What it does for an app
 
 | 500 app connections at once, `max_connections` = 100 | Directly | Through the pool |
 | :--- | ---: | ---: |
-| Got a connection | 73 | **500** |
-| Most database connections in use | 89 | 17 |
+| Got a connection, on the laptop | 89 | **500** |
+| Got a connection, in the cloud | 73 | **500** |
+| Most database connections in use, on the laptop | 95 | 29 |
 
 The apps wrote one short transaction per second each. The pool helps with many connections that are mostly idle. It can't help when all of them work at the same time: then they wait, and after 5 seconds they get an error.
 
@@ -19,28 +20,34 @@ The apps wrote one short transaction per second each. The pool helps with many c
 
 PgDog's own documentation warns that [it can't protect against two leaders](https://docs.pgdog.dev/features/load-balancer/replication-failover/). In the bundle it doesn't have to: a commit is confirmed only when a second site has it, and an old leader without a second site can't confirm any. PgDog only has to pass on what Postgres says, and to find the new leader. When two servers claim to lead, it takes the one that was promoted last.
 
-Five drivers wrote from apps at A (the leader) and B, once through the pool and once directly. Every confirmed write was looked up afterwards, and none was missing. This is the longest time without writes, in seconds. The faults lasted 32 to 48 seconds.
+Five drivers wrote from apps at A (the leader) and B. Every confirmed write was looked up afterwards, and none was missing. This is the longest time without writes, in seconds. The faults lasted 32 to 48 seconds in the cloud and 45 to 62 on the laptop.
 
-| What failed | Through the pool | Directly |
-| :--- | :--- | :--- |
-| The leader's server is killed | 15 to 35; asyncpg at A 45 in one of 3 runs | 19 to 45 |
-| The leader's server freezes, but its network still answers | asyncpg at B 20, the others 48 | The same |
-| The database server at A is cut off from the other sites: apps at B | 20 to 21 | 20; asyncpg 48 |
-| The same: apps at A, which still reach all servers | **48** | **19** |
-| The link between A and B is cut: apps at B | **5 to 11** | **34** |
-| The link between B and C is cut | Under 1 | Not measured |
-| Patroni at the leader freezes | 10 to 17; none with [the guard](patroni-guard.md) | Not measured |
-| A planned switch | 2 | Not measured |
+| What failed | Pool, laptop | Pool, cloud | Directly, cloud |
+| :--- | :--- | :--- | :--- |
+| The leader's server is killed or stays dead | 21 to 31; asyncpg at A 39 to 55 | 15 to 35; asyncpg at A up to 45 | 19 to 45 |
+| The leader's server freezes, but its network still answers | asyncpg at B 22 to 26, the others 56 | asyncpg at B 20, the others 48 | The same |
+| The database server at A is cut off: apps at B | 21 to 22 | 20 to 21 | 20; asyncpg 48 |
+| The same: apps at A, which still reach all servers | 62 | **48** | **19** |
+| The link between A and B is cut: apps at B | 45 before the fix below, not repeated yet | **5 to 11** | **34** |
+| The link between B and C is cut | Under 1 | Under 1 | Not measured |
+| Patroni at the leader freezes | 10 to 25 without [the guard](patroni-guard.md) | 10 to 17 without the guard, none with it | Not measured |
+| A planned switch | 3 to 4 | 2 | Not measured |
 
-- **The pool is better when only one link breaks.** When PgDog at one site can't reach the leader but another site's can, `pgha` closes the first one after 5 to 10 seconds, and the apps go to the other. It opens again by itself. Before this was built, the pause was 34 seconds.
+- **The pool is better when only one link breaks.** When PgDog at one site can't reach the leader but another site's can, `pgha` closes the first one after 5 to 10 seconds, and the apps go to the other. It opens again by itself. Before this was built, the pause lasted as long as the fault.
 - **The pool is worse when a database server is cut off and its apps aren't.** Such a server can't tell whether the others are down or only out of reach. So its pool stays open, which keeps reads going when two sites are down. An app that lists it first can't write until the link is back.
 - **An app must not ask the pool for `target_session_attrs=read-write`.** After a failover the pool can go on calling itself read-only, because it remembers what a server said when it was still a standby. Apps with that setting stayed without a leader for 54 seconds instead of 21.
+
+## The shop app
+
+The [shop app](app-test-results.md) ran on the laptop through the pool, with its order pages reading from a standby. **No confirmed order was lost in 8 runs with a fault and one planned switch.** Its tuned versions could take orders again after 20 to 23 seconds when the leader died, froze or was cut off with its site; at the cut-off site, only when the link was back. A planned switch took 3 seconds.
+
+**A standby can show old data for longer than a moment.** In one of two runs in which the whole site A was cut off, users at B didn't find about 500 of 690 orders for each version of the app right after placing them. Likely cause: Postgres kept the open transactions of the cut-off site for up to 2 hours, and such a transaction can hold up new data at a standby. The bundle now ends them after about 20 seconds. The case itself hasn't come back in the cloud, and the laptop hasn't repeated it yet.
 
 ## Canceled commits
 
 A commit that is canceled while it waits for a second site [stays on the leader alone](app-test-results.md#retries-can-confirm-something-that-gets-lost). With shared connections there is one more danger: the cancel of one app could hit the commit of another, which would then be told that its write is safe.
 
-That didn't happen. While both standbys were frozen, 12 apps canceled 3,695 statements in 20 seconds beside 5 apps that waited for their commits. None of those commits was confirmed. An app that disconnects during its commit doesn't cancel it either: the row stayed invisible until a standby had it, both directly and through the pool.
+That didn't happen. While both standbys were frozen, 12 apps canceled 3,695 statements in 20 seconds (in the cloud; the laptop run had the same outcome) beside 5 apps that waited for their commits. None of those commits was confirmed. An app that disconnects during its commit doesn't cancel it either: the row stayed invisible until a standby had it, both directly and through the pool.
 
 **The advice for retries stays the same:** write before you confirm. An app that looks up an earlier write must not do that on a standby.
 
@@ -72,13 +79,13 @@ It still passes all four checks, counted with the pool turned on.
 | :--- | :--- |
 | Install | Pass. No extra step: `POOL=on` is one line in the same config file |
 | Running parts | Pass. PgDog is in the same package, and is started, stopped, upgraded, logged and checked with the rest |
-| Replace a dead site | Pass, as nothing is added: PgDog keeps no data. Not run again with the pool |
-| Troubleshoot | Pass. A stopped or frozen PgDog is named with its site, and so is a pool that is full or closed. The other faults were run again with the pool on, except the full disk |
+| Replace a dead site | Pass, as nothing is added: PgDog keeps no data. An empty server at C was whole after 20 seconds |
+| Troubleshoot | Pass. A stopped or frozen PgDog is named with its site, and so is a pool that is full or closed. The other faults were run again on the laptop with the pool on, the full disk included |
 
 ## Limits
 
-- **Not run yet:** real servers, the real image, and distances between sites. Backups and storage faults weren't repeated with the pool.
-- **Reads from a standby can be slightly old.** In the [shop app](app-test-results.md), 4 of about 5,150 looks at an order that was just placed found nothing. Read from the leader where that matters.
+- **Not run yet:** real servers. On the laptop: the failovers with the latest version, and the storage faults and one of the restores with the pool.
+- **Reads from a standby can be old,** usually by less than a moment, but see [above](#the-shop-app). Read from the leader where that matters.
 - `LISTEN` and `NOTIFY` need port 5432. So does anything that must keep session state between transactions.
 - **Apps on a database server itself have to use port 6432** when the pool is on. Port 5432 asks them for a certificate, because the pool logs in from the same address.
 - More app logins mean fewer connections for each, because the room is shared evenly.

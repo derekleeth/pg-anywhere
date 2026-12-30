@@ -93,7 +93,7 @@ The [compatibility check](../prototypes/patroni/app/compat.py) passed all 16 che
 ## What this says about the bundle
 
 - **No proxy is needed for an app like this**, but the app has to be able to change its settings.
-- The largest risk is a frozen Patroni whose Postgres keeps running. A watchdog that stops such a Postgres would shorten the time in which an app can be misled. The bundle doesn't have one yet.
+- The largest risk is a frozen Patroni whose Postgres keeps running. A watchdog that stops such a Postgres would shorten the time in which an app can be misled. The bundle had none in these tests, and [has one since](patroni-guard.md).
 
 ## Limits
 
