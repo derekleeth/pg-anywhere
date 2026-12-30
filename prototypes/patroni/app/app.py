@@ -4,6 +4,8 @@ LOOKUP is what it does when an order with the same idempotency key has been save
 write   touches that order and commits, so that the answer waits for a second site, like that of a new order
 read    only reads it. That is what one would write first, and it can confirm an order that is lost later: the order may
         be saved on the leader alone, if the first try was given up while its commit waited for a second site
+
+READS=standby shows orders from a standby, through the connection pool. That is the only change that an app needs for it.
 """
 import asyncio, os
 
@@ -20,6 +22,7 @@ from models import Item, Order, Product
 
 DRIVER, STYLE, LOOKUP = os.environ["DRIVER"], os.environ["STYLE"], os.environ.get("LOOKUP", "write")
 engine = make_engine(DRIVER, STYLE)
+for_reading = engine.execution_options(postgresql_readonly=True) if os.environ.get("READS") == "standby" else engine
 app = FastAPI()
 
 
@@ -53,7 +56,7 @@ def read_order(s: Session, order_id: int):
 
 
 if DRIVER == "psycopg":
-    def call(f, *args):
+    def call(f, *args, engine=engine):
         with Session(engine) as s:
             return f(s, *args)
 
@@ -63,9 +66,9 @@ if DRIVER == "psycopg":
 
     @app.get("/orders/{order_id}")
     def get_order(order_id: int):
-        return found(call(read_order, order_id))
+        return found(call(read_order, order_id, engine=for_reading))
 else:
-    async def call(f, *args):
+    async def call(f, *args, engine=engine):
         async with asyncio.timeout(GIVE_UP if STYLE == "tuned" else None):
             async with AsyncSession(engine) as s:
                 return await s.run_sync(f, *args)
@@ -76,7 +79,7 @@ else:
 
     @app.get("/orders/{order_id}")
     async def get_order(order_id: int):
-        return found(await call(read_order, order_id))
+        return found(await call(read_order, order_id, engine=for_reading))
 
 
 def found(ref):

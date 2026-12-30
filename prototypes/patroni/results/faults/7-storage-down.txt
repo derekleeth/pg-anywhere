@@ -1,23 +1,21 @@
 ## 7. Backup storage frozen at all three sites
 at a:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 79% full
-  site b (10.77.100.12): leader, backup storage, disk 79% full
-  site c (10.77.100.13): standby, up to date, disk 79% full
-  site d (10.77.100.14): backup storage, disk 79% full
-  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 15:35:52 to 2026-12-30 16:05:21 UTC, last backup 2026-12-30 15:35:52
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
+  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:21:39 UTC, last backup 2026-12-30 06:17:01
   PROBLEMS:
     backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900
     backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down
     backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down
 at b:
-  site a (10.77.100.11): standby, up to date, backup storage, disk 79% full
-  site b (10.77.100.12): leader, backup storage, disk 79% full
-  site c (10.77.100.13): standby, up to date, disk 79% full
-  site d (10.77.100.14): backup storage, disk 79% full
-  connection pool: port 6432 at each database site; 1 app logins with up to 25 database connections each per site
-  backups: can restore 2026-12-30 15:35:52 to 2026-12-30 16:05:21 UTC, last backup 2026-12-30 15:35:52
+  site a (10.77.100.11): standby, up to date, backup storage, disk 16% full
+  site b (10.77.100.12): leader, backup storage, disk 16% full
+  site c (10.77.100.13): standby, up to date, disk 16% full
+  site d (10.77.100.14): backup storage, disk 16% full
+  backups: can restore 2026-12-30 05:54:15 to 2026-12-30 06:21:39 UTC, last backup 2026-12-30 06:17:01
   PROBLEMS:
     backups: failing at the leader, site b: no answer from the storage at storage.pgha:3900
     backup storage at site a (10.77.100.11): doesn't answer; the server, Garage or its HTTPS is down

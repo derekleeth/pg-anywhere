@@ -9,7 +9,8 @@
 #   app.sh run hang          only Patroni freezes at the leader
 #   app.sh run nostandby     both standbys stop receiving, so no commit can be confirmed
 # WRITE (65) is how long the users keep going. LOOKUP (write, or read) is explained in app/app.py; GIVE_UP (10) is the seconds
-# after which the tuned apps stop waiting for the database. The leader is at A when a run starts.
+# after which the tuned apps stop waiting for the database. DB_PORT=6432 goes through the connection pool, and READS=standby
+# also shows orders from a standby. The leader is at A when a run starts.
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
 dc() { docker compose --project-directory "$HERE" -f "$HERE/compose.yml" -f "$HERE/compose.app.yml" "$@"; }
@@ -25,8 +26,8 @@ case ${1:-} in
     ;;
   run)
     what=${2:?}
-    LOOKUP=${LOOKUP:-write} GIVE_UP=${GIVE_UP:-10}; export LOOKUP GIVE_UP
-    name="$(date -u +%H%M%S)-app-$what-$LOOKUP"; [ "$GIVE_UP" = 10 ] || name+="-give-up-$GIVE_UP"; out="$HERE/results/$name"
+    LOOKUP=${LOOKUP:-write} GIVE_UP=${GIVE_UP:-10} DB_PORT=${DB_PORT:-5432} READS=${READS:-leader}; export LOOKUP GIVE_UP DB_PORT READS
+    name="$(date -u +%H%M%S)-app-$what-$LOOKUP"; [ "$GIVE_UP" = 10 ] || name+="-give-up-$GIVE_UP"; [ $DB_PORT = 5432 ] || name+="-pool"; [ $READS = leader ] || name+="-reads-$READS"; out="$HERE/results/$name"
     wait_healthy 90 && to_a; [ "$(leader)" = a ] || { echo "needs a whole cluster with the leader at A"; exit 1; }
     mkdir -p "$out"
     dc up -d --no-deps --force-recreate -t 1 client-a client-b >/dev/null 2>&1; sleep 5 # every run starts with new apps and empty pools
