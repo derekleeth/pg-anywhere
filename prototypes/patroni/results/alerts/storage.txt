@@ -1,0 +1,35 @@
+## storage (a problem must last 60 s)
+freezing the storage at b and d
+thawed after 161 s
+all good after 168 s
+--- after 77 s, Slack from site a
+    [test database] backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down, and 1 more
+    *PROBLEMS*
+    - backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 18:04:52 UTC)
+    - backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 18:04:52 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 18:05:53 UTC.
+--- after 77 s, email from site a: [test database] backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down, and 1 more
+--- after 138 s, Slack from site a
+    [test database] backups: failing at the leader, site a: no answer from the storage at storage.pgha:3900, and 1 more
+    *PROBLEMS*
+    - backups: failing at the leader, site a: no answer from the storage at storage.pgha:3900 (since 2026-12-30 18:05:53 UTC)
+    - backup storage at site a (10.77.100.11): its Garage runs, but can't reach enough of the other storage sites (since 2026-12-30 18:06:13 UTC)
+    *STILL OPEN*
+    - backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 18:04:52 UTC)
+    - backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down (since 2026-12-30 18:04:52 UTC)
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 18:06:54 UTC.
+--- after 138 s, email from site a: [test database] backups: failing at the leader, site a: no answer from the storage at storage.pgha:3900, and 1 more
+--- after 289 s, Slack from site a
+    [test database] solved: backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down, and 3 more
+    *SOLVED*
+    - backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down (it lasted 3 min)
+    - backup storage at site d (10.77.100.14): doesn't answer; the server, Garage or its HTTPS is down (it lasted 3 min)
+    - backups: failing at the leader, site a: no answer from the storage at storage.pgha:3900 (it lasted 2 min)
+    - backup storage at site a (10.77.100.11): its Garage runs, but can't reach enough of the other storage sites (it lasted 1 min)
+    Nothing else is wrong now.
+    For the current state, run `pgha status` at any working server.
+    Sent by site a at 2026-12-30 18:09:25 UTC.
+--- after 290 s, email from site a: [test database] solved: backup storage at site b (10.77.100.12): doesn't answer; the server, Garage or its HTTPS is down, and 3 more
+=== arrived: 3 in Slack, 3 emails

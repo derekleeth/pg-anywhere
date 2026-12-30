@@ -5,7 +5,7 @@ Phases match the [GitHub milestones](https://github.com/derekleeth/pg-anywhere/m
 ## Next: make the bundle ready for real use
 
 1. **App test on the laptop:** done, see the [results](docs/app-test-results.md).
-2. **Alerts:** a message when a site, a backup or a failover needs attention.
+2. **Alerts:** done, to Slack and email ([how to turn them on](docs/deployment-guide.md#7-turn-on-alerts)). They still need a try with the real Slack and a real mail server.
 3. **Real servers, with test data:** three sites with a database and three with backup storage. This covers what a laptop can't: a real power cut, real links, and upgrades.
 
 ## [Phase 0: Docs and baseline benchmarks](https://github.com/derekleeth/pg-anywhere/milestone/1)

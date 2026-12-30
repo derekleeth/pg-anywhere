@@ -1,0 +1,30 @@
+## test (a problem must last 60 s)
+at a:
+Slack: sent
+email: sent
+at b:
+Slack: sent
+email: sent
+at c:
+Slack: sent
+email: sent
+at d:
+Slack: sent
+email: sent
+--- after 0 s, Slack from site a
+    [test database] test from site a
+    This is a test. Alerts from this site arrive here.
+--- after 0 s, email from site a: [test database] test from site a
+--- after 0 s, Slack from site b
+    [test database] test from site b
+    This is a test. Alerts from this site arrive here.
+--- after 0 s, email from site b: [test database] test from site b
+--- after 1 s, Slack from site c
+    [test database] test from site c
+    This is a test. Alerts from this site arrive here.
+--- after 1 s, email from site c: [test database] test from site c
+--- after 1 s, Slack from site d
+    [test database] test from site d
+    This is a test. Alerts from this site arrive here.
+--- after 1 s, email from site d: [test database] test from site d
+=== arrived: 4 in Slack, 4 emails
