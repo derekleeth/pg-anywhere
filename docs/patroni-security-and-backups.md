@@ -89,7 +89,7 @@ It has the MIT license, comes from the same package source as Postgres and does 
 
 ## Missing before real use
 
-- No alerts: someone has to run `pgha status`. No watchdog, and upgrades weren't tried.
+- No alerts: someone has to run `pgha status`. Upgrades weren't tried. A watchdog was missing too and [has been added since](patroni-guard.md).
 - The daily schedule and the removal of old backups weren't tested over real days.
 - The numbers on this page are from a single S3 server on the same machine. Since then, the bundle has [its own backup storage](garage-backups.md) at three sites. Not tried: a real provider or a shared folder.
 - `pgha use-copy` needs all working sites to stop for a moment, and free disk space for a second copy.
