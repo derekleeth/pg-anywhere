@@ -383,7 +383,7 @@ Start with `docker exec pgha pgha status` at any working server.
 | :--- | :--- | :--- |
 | The leader's server or site is down | Another site leads after about 20 to 30 seconds | Repair it. Then move the leader home if you like |
 | A standby is down | Writes go on with the other one. **One more loss stops writes** | Repair it soon |
-| One part stopped or froze | Restarts it if it stopped. A frozen one is only reported | If it stays frozen, `docker restart pgha` at that server |
+| One part stopped or froze | Restarts it if it stopped. If Patroni freezes at the leader, it is [replaced, or Postgres is stopped](patroni-guard.md) before another site leads. Any other frozen part is only reported | If it stays frozen, `docker restart pgha` at that server |
 | A server is gone for good | Goes on without it | [Replace it](#replace-a-dead-server) |
 | The link between two sites is cut | Usually nothing changes, but apps that can't reach the leader can't write | Repair the link, or move the leader to a site that all can reach |
 | One storage site is down | Backups and restores go on | Repair it. It catches up by itself |
@@ -490,7 +490,6 @@ In the test, all three sites were whole again about two minutes after the loss, 
 - [ ] A trial on real servers with test data, including a real power cut
 - [ ] Installing a newer version, including Garage
 - [ ] Recovering from the loss of two database sites with one command instead of six steps
-- [ ] A watchdog, which restarts a server whose Patroni has frozen
 - [ ] Changing `CLUSTER_KEY` without stopping all sites
 
 **To be decided:**

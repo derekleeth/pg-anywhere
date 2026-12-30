@@ -18,7 +18,7 @@ Postgres with Patroni, etcd and pgBackRest, and with POOL=on also PgDog, or Gara
 
 It reads /etc/pgha.conf and nothing else.
 """
-import base64, collections, datetime, functools, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, signal, socket, ssl, subprocess, sys, tempfile
+import base64, collections, datetime, functools, hashlib, hmac, ipaddress, json, os, pwd, re, secrets, select, shutil, signal, socket, ssl, subprocess, sys, tempfile
 import threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 
@@ -29,6 +29,7 @@ BASE = "/var/lib/postgresql"
 DATA, ETCD, YML, TLS = BASE + "/18/docker", BASE + "/etcd", BASE + "/patroni.yml", BASE + "/tls"
 COPY, COPY_INFO, GENERATION, BR_CONF, ARCHIVE = BASE + "/18/copy", BASE + "/copy.json", BASE + "/generation", BASE + "/pgbackrest.conf", BASE + "/pgbackrest-push.sh"
 BIN = "/usr/lib/postgresql/18/bin"
+GUARD, FROZE = "/dev/shm/pgha-guard", BASE + "/froze.json"  # the first in memory, since a guard must not wait for a disk
 STORE = "/var/lib/pgha-storage"  # can be a disk of its own, so that backups never fill the database's disk
 conf = {}
 for line in open("/etc/pgha.conf"):
@@ -216,6 +217,8 @@ def write_patroni():
         "etcd3": {"hosts": [a + ":2379" for a in sorted(SITES.values(), key=lambda a: a != SITES[ME])],
                   "protocol": "https", "cacert": ca, "cert": crt, "key": key},
         "tags": {"failover_priority": 1 if ME in no_vote else 2},
+        # Without a guard to stop it, no site may lead. This driver writes to a pipe instead of a watchdog device. See guard.
+        "watchdog": {"mode": "required", "driver": "testing", "device": GUARD + "/pipe", "safety_margin": step},
         "bootstrap": {
             "dcs": {
                 "ttl": ttl, "loop_wait": step, "retry_timeout": step, "maximum_lag_on_failover": 1 << 40,
@@ -500,6 +503,12 @@ def report():
             except Exception:
                 pass
             try:
+                f = json.load(open(FROZE))
+                if time.time() - f["t"] < 86400:
+                    r["froze"] = f
+            except Exception:
+                pass
+            try:
                 r["leader"] = psql("SELECT NOT pg_is_in_recovery()") == "t"
                 r["streaming"] = psql("SELECT count(*) FROM pg_stat_wal_receiver WHERE status = 'streaming'") == "1"
                 r["lag"] = dict(x.split("|") for x in psql(
@@ -529,6 +538,158 @@ def report():
         time.sleep(3)
 
 
+# ---- the guard ----
+# If Patroni freezes at the leader, its Postgres would keep running while another site takes over, and apps there would see
+# an old database. So a process of its own expects a sign of life from Patroni each time that Patroni has renewed its hold on
+# the leader key (every TTL/4), and stops Postgres before the others may elect a new leader. It takes the place of a hardware
+# watchdog, which most containers and many servers lack, and which restarts the whole machine.
+
+def guard_clock():
+    return time.clock_gettime(time.CLOCK_BOOTTIME)  # also counts while the machine is suspended
+
+
+def guard_state():
+    try:
+        return json.load(open(GUARD + "/state"))
+    except Exception:
+        return {"tick": None, "last": None, "timeout": 0}
+
+
+def start_guard():
+    shutil.rmtree(GUARD, ignore_errors=True)
+    os.mkdir(GUARD, 0o700)
+    os.mkfifo(GUARD + "/pipe", 0o600)
+    subprocess.run(["chown", "-R", "postgres:postgres", GUARD], check=True)
+    keep = os.open(GUARD + "/pipe", os.O_RDWR)  # so that Patroni can always write, also while the guard is started again
+    threading.Thread(target=keep_guard, args=(keep,), daemon=True).start()
+
+
+def keep_guard(_):
+    p, tick, still = None, None, 0
+    while True:
+        if not p or p.poll() is not None or still >= 10:
+            if p:
+                print("pgha: the guard has stopped or frozen; starting it again", flush=True)
+                p.kill()
+                p.wait()
+            p, still = subprocess.Popen([sys.executable, os.path.abspath(__file__), "guard"]), 0
+        time.sleep(1)
+        was, tick = tick, guard_state()["tick"]
+        still = still + 1 if tick == was else 0
+
+
+def postgres_processes():
+    """The processes of this site's database (not of a copy), as {pid: parent}. Reads nothing from the disk."""
+    r, real = {}, os.path.realpath(DATA)
+    for p in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            if os.readlink(f"/proc/{p}/cwd") == real and os.readlink(f"/proc/{p}/exe").split(" ")[0].endswith("/postgres"):
+                r[int(p)] = int(open(f"/proc/{p}/stat").read().rsplit(")", 1)[1].split()[1])
+        except OSError:
+            pass  # it has just ended
+    return r
+
+
+def kill(pids, sig):
+    for p in pids:
+        try:
+            os.kill(p, sig)
+        except ProcessLookupError:
+            pass
+
+
+def stop_postgres():
+    """Stops it at once, like pg_ctl -m immediate. Returns whether nothing of it is left."""
+    for sig in (signal.SIGQUIT, signal.SIGKILL):
+        found = postgres_processes()
+        kill([p for p, parent in found.items() if sig == signal.SIGKILL or parent not in found], sig)
+        end = time.monotonic() + 1
+        while postgres_processes():
+            if time.monotonic() > end:
+                break
+            time.sleep(0.02)
+        else:
+            return True
+    return False
+
+
+def kill_patroni():
+    """pgha then starts it again. There is no pid while pgha itself stops Patroni."""
+    try:
+        kill([int(open(GUARD + "/patroni.pid").read())], signal.SIGKILL)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def note(what, stopped):
+    print("pgha: " + what, flush=True)
+    with open(FROZE, "w") as f:
+        json.dump({"t": time.time(), "stopped": stopped}, f)
+
+
+def noted(*args):
+    threading.Thread(target=note, args=args, daemon=True).start()  # the disk may be what froze
+
+
+def guard():
+    pg = pwd.getpwnam("postgres")
+    os.setgroups([])
+    os.setgid(pg.pw_gid)
+    os.setuid(pg.pw_uid)
+    pipe = os.open(GUARD + "/pipe", os.O_RDWR | os.O_NONBLOCK)
+    s = guard_state()  # what an earlier guard knew
+    s["tick"] = s["tick"] or guard_clock()
+    woke, excused, asked = 0, None, None
+
+    def try_patroni(last):
+        """If Patroni doesn't even answer, a new one can often take over the running Postgres in time, and no app notices."""
+        try:
+            http(f"https://{SITES[ME]}:8008/liveness", timeout=2)
+        except Exception as e:
+            if isinstance(e, urllib.error.HTTPError) or isinstance(getattr(e, "reason", e), ConnectionRefusedError):
+                return  # it answered, or it is just starting
+            if s["last"] == last and kill_patroni():
+                noted("Patroni was frozen; starting it again while Postgres keeps running", False)
+
+    while True:
+        select.select([pipe], [], [], 0.25)
+        try:
+            data = os.read(pipe, 65536)
+        except BlockingIOError:
+            data = b""
+        # Signs of life count from the last look at the pipe, since they can have waited there while the whole server stood still.
+        for m in re.finditer(rb"Ctimeout=(\d+)\n|1|V", data):
+            s["last"] = None if m[0] == b"V" else s["tick"]
+            s["timeout"] = int(m[1] or s["timeout"])
+        now = guard_clock()
+        if now - s["tick"] > 1 and excused != s["last"]:  # once for each sign of life
+            woke, excused = now, s["last"]
+        s["tick"] = now
+        with open(GUARD + "/state.new", "w") as f:
+            json.dump(s, f)
+        os.rename(GUARD + "/state.new", GUARD + "/state")
+        if s["last"] is None:
+            continue
+        silent = now - s["last"]
+        if silent > s["timeout"] * 0.4 and asked != s["last"]:
+            asked = s["last"]
+            threading.Thread(target=try_patroni, args=(asked,), daemon=True).start()
+        # If the whole server stood still, Patroni gets 2 s to act by itself. It renews its hold or stops Postgres, and it tells
+        # candidates that there still is a leader. Killing it in the middle of their election cost confirmed writes in a test.
+        if silent < s["timeout"] or now - woke < 2:
+            continue
+        if postgres_processes() and os.path.exists(DATA + "/standby.signal"):
+            continue  # a standby; if it was just being promoted, this file disappears at the end of that
+        found = bool(postgres_processes())
+        if stop_postgres():
+            s["last"] = None
+        if found:
+            kill_patroni()
+        if found and s["last"] is None:
+            noted(f"no sign of life from Patroni for {silent:.0f} s; stopped Postgres, since another site may take over", True)
+
+
 def run():
     os.makedirs(BASE + "/18", exist_ok=True)
     os.makedirs(ETCD, mode=0o700, exist_ok=True)
@@ -540,6 +701,7 @@ def run():
 
     def stop(*_):
         stopping.append(1)
+        forget_patroni()
         # PgDog first, so that apps can go to another site. Then Patroni: it stops Postgres, which sends its last changes to the storage, and releases the leader key in etcd.
         for n in ("pgdog", "patroni", "etcd", "caddy", "garage"):
             if n in procs and procs[n].poll() is None:
@@ -549,12 +711,19 @@ def run():
                 except subprocess.TimeoutExpired:
                     procs[n].kill()
         os._exit(0)
+
+    def forget_patroni():  # so that the guard leaves it alone while it stops
+        if os.path.exists(GUARD + "/patroni.pid"):
+            os.remove(GUARD + "/patroni.pid")
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
 
     def start(name, cmd):
         env = {**os.environ, "PATH": BIN + ":" + os.environ["PATH"], "RUST_LOG": "garage=warn", "NO_COLOR": "1", "HOME": BASE}
         procs[name] = subprocess.Popen(["gosu", "postgres"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        if name == "patroni":
+            with open(GUARD + "/patroni.pid", "w") as f:
+                f.write(str(procs[name].pid))
         threading.Thread(target=follow, args=(procs[name], name), daemon=True).start()
 
     if ME in STORAGE:
@@ -569,6 +738,7 @@ def run():
             time.sleep(1)
             restart_dead(procs, commands, start)
     write_patroni()
+    start_guard()
     etcd_cmd = start_etcd()
     start("etcd", etcd_cmd)
     while not stopping:  # Only the home site creates the database; the others wait for it.
@@ -599,6 +769,7 @@ def run():
             pause = get("/pgha/pause").get("/pgha/pause")
             if pause and not paused:
                 print("pgha: stopping the database, because it is being replaced by a copy", flush=True)
+                forget_patroni()
                 procs["patroni"].send_signal(signal.SIGTERM)
                 procs["patroni"].wait(120)
             if pause and pause != paused:
@@ -1339,6 +1510,9 @@ def status():
     elif b:
         print("backups: " + ("the first one is running" if b.get("running") else "none yet"))
     for s, r in fresh.items():
+        if r.get("froze"):
+            print(f"site {s}: Patroni froze at {utc(r['froze']['t'])} UTC and was started again; Postgres "
+                  + ("was stopped, so that another site could take over safely" if r["froze"]["stopped"] else "kept running"))
         if r.get("copy"):
             print(f"site {s}: a copy of the database from {r['copy']} runs on port 5433")
     print("\n".join(["PROBLEMS:"] + ["  " + p for p in problems]) if problems else "all good")
@@ -1354,6 +1528,8 @@ def switch(to):
 cmd = sys.argv[1:] or ["help"]
 if cmd == ["run"]:
     run()
+elif cmd == ["guard"]:  # started by pgha run
+    guard()
 elif cmd == ["status"]:
     status()
 elif cmd[0] == "switch" and len(cmd) == 2 and cmd[1] in SITES:

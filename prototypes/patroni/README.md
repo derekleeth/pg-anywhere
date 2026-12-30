@@ -22,6 +22,7 @@ bash proto.sh down     # remove the containers and their data
 | `app.sh run switch\|kill\|site\|freeze\|hang\|nostandby` | What a FastAPI app and its users notice, with five ways to connect. `app.sh up` first |
 | `migrate.sh together\|transaction\|index\|compat` | Alembic: two instances at once, a leader failure halfway, and the compatibility check |
 | `pool.sh many\|apps\|login\|cancel\|limit` | The connection pool: 500 connections, SQLAlchemy and Alembic, logins, canceled commits, and what `status` says when it is full |
+| `guard.sh once\|hold\|pgha\|short\|pause\|wake\|dead\|crash\|load` | [Stopping Postgres when Patroni freezes](../../docs/patroni-guard.md) |
 | `faults.sh` | The troubleshooting check of the [simplicity test](../../docs/simplicity-test.md) |
 
 `test.sh` runs the scripts of the [pg_replica prototype](../pg-replica/README.md), so both took the same tests. The app of [app/](app/) takes the place of the test clients: run `proto.sh reset` before going back to the other tests.

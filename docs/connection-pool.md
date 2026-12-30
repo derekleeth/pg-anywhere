@@ -1,6 +1,6 @@
 # Connection pool results
 
-**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 15 failure runs. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
+**The [Patroni bundle](patroni-results.md) can run [PgDog](https://github.com/pgdogdev/pgdog), so that many app connections share a few database connections.** It lost no confirmed write in 17 failure runs. It is off by default, and one line in the config file turns it on. How to use it: [deployment guide](deployment-guide.md#use-the-connection-pool).
 
 Tested on 2026-12-30 with PgDog 0.1.69, PostgreSQL 18, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.11, psycopg2 2.9.13 and asyncpg 0.32.0. These results come from simulated servers without distances between the sites, and from a stand-in image with the same program versions on another Linux. The run with the real image and simulated distances isn't in here yet.
 
@@ -27,12 +27,12 @@ Five drivers wrote from apps at A (the leader) and B, once through the pool and 
 | The leader's server freezes, but its network still answers | asyncpg at B 20, the others 48 | The same |
 | The database server at A is cut off from the other sites: apps at B | 20 to 21 | 20; asyncpg 48 |
 | The same: apps at A, which still reach all servers | **48** | **19** |
-| The link between A and B is cut: apps at B | **5** | **34** |
+| The link between A and B is cut: apps at B | **5 to 11** | **34** |
 | The link between B and C is cut | Under 1 | Not measured |
-| Postgres at the leader hangs | 10 to 17 | Not measured |
+| Patroni at the leader freezes | 10 to 17; none with [the guard](patroni-guard.md) | Not measured |
 | A planned switch | 2 | Not measured |
 
-- **The pool is better when only one link breaks.** When PgDog at one site can't reach the leader but another site's can, `pgha` closes the first one within about 5 seconds, and the apps go to the other. It opens again by itself. Before this was built, the pause was 34 seconds.
+- **The pool is better when only one link breaks.** When PgDog at one site can't reach the leader but another site's can, `pgha` closes the first one after 5 to 10 seconds, and the apps go to the other. It opens again by itself. Before this was built, the pause was 34 seconds.
 - **The pool is worse when a database server is cut off and its apps aren't.** Such a server can't tell whether the others are down or only out of reach. So its pool stays open, which keeps reads going when two sites are down. An app that lists it first can't write until the link is back.
 - **An app must not ask the pool for `target_session_attrs=read-write`.** After a failover the pool can go on calling itself read-only, because it remembers what a server said when it was still a standby. Apps with that setting stayed without a leader for 54 seconds instead of 21.
 
