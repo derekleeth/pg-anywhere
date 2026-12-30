@@ -1,0 +1,10 @@
+case: pause 17; leader before: a, after: a; whole again: after 3 s
+Postgres at a kept running
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+162214-guard-pause17-a.csv,asyncpg,6335,0,0,0,0,0,3.7,17.13
+162214-guard-pause17-a.csv,psycopg,6537,0,0,0,0,0,3.6,17.13
+162214-guard-pause17-a.csv,sa-psycopg,5501,0,0,0,0,0,4.3,17.12
+162214-guard-pause17-b.csv,asyncpg,6316,0,0,0,0,0,3.8,17.12
+162214-guard-pause17-b.csv,psycopg,6618,0,0,0,0,0,3.6,17.12
+162214-guard-pause17-b.csv,sa-psycopg,5480,0,0,0,0,0,4.3,17.13
+total lost: 0

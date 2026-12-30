@@ -1,0 +1,10 @@
+case: wake 1.7; leader before: a, after: a; whole again: after 2 s
+Postgres at a kept running
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+162304-guard-wake1.7-a.csv,asyncpg,7210,0,0,0,0,0,4.1,19.93
+162304-guard-wake1.7-a.csv,psycopg,7457,0,0,0,0,0,4.0,19.93
+162304-guard-wake1.7-a.csv,sa-psycopg,6228,0,0,0,0,0,4.8,19.93
+162304-guard-wake1.7-b.csv,asyncpg,7179,0,0,0,0,0,4.1,19.93
+162304-guard-wake1.7-b.csv,psycopg,7418,0,0,0,0,0,4.0,19.92
+162304-guard-wake1.7-b.csv,sa-psycopg,6223,0,0,0,0,0,4.8,19.93
+total lost: 0

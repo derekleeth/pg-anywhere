@@ -1,0 +1,31 @@
+fault: hang; leader before: a, after: b; fault from 1798648662.813 to 1798648694.110; whole again after: 12 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,psycopg tuned,301,0,0,0,0,64,0,7.8,21.1,354,1401
+a,psycopg-async tuned,297,0,0,0,0,38,0,8.9,22.3,346,1872
+a,psycopg plain,310,0,0,0,0,60,0,7.8,21.0,354,1537
+a,asyncpg tuned,298,0,0,0,0,33,0,8.2,21.2,391,1488
+a,asyncpg plain,309,0,0,0,0,29,0,8.1,21.3,354,1611
+b,psycopg-async tuned,276,0,0,0,0,51,0,8.0,21.3,397,1966
+b,psycopg tuned,293,0,0,0,0,60,0,7.7,21.2,370,1445
+b,asyncpg tuned,274,0,0,0,0,46,0,7.9,21.3,394,2106
+b,psycopg plain,311,0,0,0,0,44,0,7.7,21.0,337,1534
+b,asyncpg plain,290,0,0,0,0,33,0,7.7,21.0,388,2078
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 60 x 500 ConnectionRefusedError: [Errno #] Connect call failed ('#', #)
+  asyncpg plain: 3 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg plain: 2 x 500 ConnectionResetError: [Errno #] Connection reset by peer
+  asyncpg tuned: 61 x 500 ConnectionError: no server accepts writes: TargetServerAttributeNotMatched: None of the hosts match the target
+  asyncpg tuned: 16 x no answer ConnectError
+  asyncpg tuned: 3 x 500 OperationalError: (sqlalchemy.dialects.postgresql.asyncpg.OperationalError) connection was closed in the middl
+  asyncpg tuned: 1 x no answer ReadError
+  psycopg plain: 89 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg plain: 16 x no answer ConnectError
+  psycopg plain: 2 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: server closed the connection unexpectedly
+  psycopg plain: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg tuned: 91 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg tuned: 36 x no answer ConnectError
+  psycopg tuned: 1 x 500 OperationalError: (psycopg.OperationalError) consuming input failed: SSL error: unexpected eof while reading #
+  psycopg-async tuned: 68 x 500 OperationalError: (psycopg.OperationalError) connection failed: connection to server at "#", port # failed: se
+  psycopg-async tuned: 24 x no answer ConnectError
+  psycopg-async tuned: 1 x 500 OperationalError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block 

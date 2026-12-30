@@ -1,0 +1,19 @@
+fault: hang; leader before: a, after: a; fault from 1798648503.068 to 1798648535.170; whole again after: 4 s
+site,app,orders_ok,lost,missing,doubled,doubled_key,failed_tries,gave_up,pause_s,pause_from_fault_s,p50_ms,p99_ms
+a,asyncpg tuned,251,0,0,0,0,2,0,2.7,-2.3,579,2374
+a,psycopg plain,264,0,0,0,0,16,0,2.9,-1.9,543,2862
+a,psycopg-async tuned,246,0,0,0,0,4,0,2.7,-2.0,562,2597
+a,psycopg tuned,272,0,0,0,0,0,0,1.1,-3.6,560,2384
+a,asyncpg plain,263,0,0,0,0,0,0,1.8,-3.0,550,2585
+b,asyncpg plain,255,0,0,0,0,6,0,1.4,-4.1,541,2350
+b,asyncpg tuned,247,0,0,0,0,7,0,1.3,34.4,536,2702
+b,psycopg-async tuned,249,0,0,0,0,11,0,3.9,-1.3,549,3058
+b,psycopg tuned,263,0,0,0,0,16,0,3.7,-1.5,511,2211
+b,psycopg plain,267,0,0,0,0,8,0,2.0,-3.1,544,2328
+total lost: 0; saved twice despite a key: 0; stock differs from the orders by 0; orders without their item: 0
+errors:
+  asyncpg plain: 6 x no answer ConnectError
+  asyncpg tuned: 9 x no answer ConnectError
+  psycopg plain: 24 x no answer ConnectError
+  psycopg tuned: 16 x no answer ConnectError
+  psycopg-async tuned: 15 x no answer ConnectError

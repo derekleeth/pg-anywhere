@@ -29,7 +29,7 @@ Patroni runs with `synchronous_mode: quorum` and `synchronous_mode_strict`, so a
 
 ### When only Patroni freezes
 
-This is the riskiest case. The old Postgres keeps running and still calls itself leader, while a new one is elected. Nothing was lost in 4 runs, since the standbys leave the old leader and it can't confirm commits alone. *Not measured:* there may be a short moment between the election and the last standby leaving. Patroni recommends a hardware or kernel watchdog, which restarts such a server. The test didn't use one.
+This is the riskiest case. The old Postgres keeps running and still calls itself leader, while a new one is elected. Nothing was lost in 4 runs, since the standbys leave the old leader and it can't confirm commits alone. *Not measured:* there may be a short moment between the election and the last standby leaving. Patroni recommends a hardware or kernel watchdog, which restarts such a server. The test didn't use one. Since then, the bundle has [a guard](patroni-guard.md) that stops such a Postgres.
 
 ### How long writes stop
 
@@ -99,7 +99,7 @@ In the same output, a site with a frozen etcd or Patroni still shows as "standby
 
 Encryption, passwords and backups were missing here and [have been added since](patroni-security-and-backups.md).
 
-- No watchdog, monitoring or alerts, and upgrades weren't tried.
+- No monitoring or alerts, and upgrades weren't tried. A watchdog was missing too and [has been added since](patroni-guard.md).
 - Patroni's own [warning about canceled commits](failure-modes.md#client-disconnects-or-cancels-during-commit) applies here too.
 - `pgha` is new code that this project would have to maintain.
 

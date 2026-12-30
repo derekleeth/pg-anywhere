@@ -1,0 +1,14 @@
+case: once ; leader before: b, after: b; whole again: after 4 s
+Postgres at b kept running
+16:32:03.734718505Z pgha: Patroni was frozen; starting it again while Postgres keeps running
+16:32:04.152006487Z pgha: patroni exited with -9; starting it again
+site a: Patroni froze at 2026-12-30 16:29:06 UTC and was started again; Postgres was stopped, so that another site could take over safely
+site b: Patroni froze at 2026-12-30 16:32:03 UTC and was started again; Postgres kept running
+log,driver,acked,lost,unknown,unknown_but_saved,failed,failed_but_saved,p50_ms,longest_gap_s
+163149-guard-once-a.csv,asyncpg,10384,0,0,0,0,0,4.4,0.09
+163149-guard-once-a.csv,psycopg,10885,0,0,0,0,0,4.2,0.14
+163149-guard-once-a.csv,sa-psycopg,8999,0,0,0,0,0,5.1,0.15
+163149-guard-once-b.csv,asyncpg,10496,0,0,0,0,0,4.3,0.11
+163149-guard-once-b.csv,psycopg,10949,0,0,0,0,0,4.1,0.12
+163149-guard-once-b.csv,sa-psycopg,9038,0,0,0,0,0,5.0,0.13
+total lost: 0
