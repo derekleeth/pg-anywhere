@@ -32,6 +32,7 @@ Three sites each run stock Postgres. One is the leader and executes every write;
 | Document | About |
 | :--- | :--- |
 | [Deployment guide](docs/deployment-guide.md) | Draft: how the Patroni bundle works, and how to set it up, manage and restore it on real servers |
+| [Package for download](prototypes/patroni/release/README.md) | Installs the bundle on servers without internet access. Built and tested by GitHub for each [release](https://github.com/derekleeth/pg-anywhere/releases) |
 | [Architecture](docs/architecture.md) | Design, diagram, and the read, write and failover flows |
 | [Decisions](docs/decisions/) | Why single leader, physical replication and quorum commit; what is still proposed |
 | [Failure modes](docs/failure-modes.md) | Expected behavior for each kind of failure |
